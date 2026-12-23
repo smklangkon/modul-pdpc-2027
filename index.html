@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul PdPc 2027</title>
+<meta name="description" content="Modul Matematik SPM 2027 untuk murid Tingkatan 4 dan 5 SMK Langkon: soalan ikut bab dan nota beranimasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14100e);--ink:light-dark(#1d1613,#f6eee6);--mute:light-dark(#6b5d55,#b9aaa0);--card:light-dark(#fff,#1f1815);--line:light-dark(#eadfd5,#3a2e28);--sun:#ffc23d;--red:#8c1d2c;--teal:#0f6e6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0}
+button,.b{font:inherit;font-weight:700;min-height:44px;border-radius:10px;border:0;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff6ea;padding:28px 0 24px}
+header h1{font-size:clamp(30px,5vw,46px)}header p{margin:8px 0 0;max-width:60ch}
+.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.tab,.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.tab[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:none}
+.babs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px;margin-bottom:40px}
+.bab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-content:space-between}
+.bab b{font:700 30px/1 Fraunces,Georgia,serif;color:light-dark(#8c1d2c,#ffc23d)}
+.bab span{font-weight:700;line-height:1.3}.bab .a{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.go{background:var(--red);color:#fff}.nota{background:var(--teal);color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+#tt{font-size:clamp(22px,3.4vw,32px)}
+.jj{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.jj button{flex:none;min-height:40px;padding:0 14px}
+.mod{background:#fff;color:#1d1613;color-scheme:light;border-radius:12px;padding:clamp(12px,3vw,28px);overflow-x:auto;line-height:1.5;margin-bottom:24px}
+.mod table{border-collapse:collapse;width:100%;margin:10px 0}.mod th,.mod td{border:1px solid #d8ccc0;padding:6px 8px;vertical-align:top;text-align:left;font-weight:400}
+.mod table table th,.mod table table td{border-color:#eee}
+.mod img{max-width:100%;height:auto!important}.mod p{margin:6px 0}
+.mod .jenis{background:#8c1d2c;color:#fff;padding:8px 12px;border-radius:8px;margin-top:22px;scroll-margin-top:70px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0}
+@media print{@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, kemudian cuba soalan modul bab itu.</p></div></header>
+<main class="wrap">
+<section id="utama">
+<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button></div>
+<div class="babs" id="babs"></div>
+</section>
+<section id="baca" hidden>
+<div class="bar"><a class="b ghost" href="#t4" id="balik">← Semua bab</a><a class="b nota" id="nota">Nota bab ini</a><button type="button" class="go" id="cetak">Cetak / Simpan PDF</button></div>
+<h2 id="tt"></h2>
+<div class="jj" id="jj" role="group" aria-label="Jenis soalan"></div>
+<div class="mod" id="mod"></div>
+</section>
+</main>
+<footer><div class="wrap">Matematik KSSM · SMK Langkon · Sesi 2027</div></footer>
+<script>
+{
+const BAB={t4:["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
+t5:["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"]};
+const JENIS={"t4": {"1": "ABC", "2": "ABC", "3": "ABCDEFGH", "4": "ABCDEF", "5": "ABCDE", "6": "ABCD", "7": "ABCD", "8": "ABC", "9": "ABCD", "10": "AB"}, "t5": {"1": "ABC", "2": "ABCDE", "3": "ABCDE", "4": "ABCDE", "5": "ABCDE", "6": "ABCD", "7": "ABCD"}};
+const $=s=>document.querySelector(s);let req=0;
+function utama(t){
+  ++req;$("#utama").hidden=false;$("#baca").hidden=true;document.title="Modul PdPc 2027";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  $("#babs").innerHTML=BAB[t].map((n,i)=>`<article class="bab"><b>${i+1}</b><span>${n}</span><div class="a">${JENIS[t][i+1]?`<a class="b go" href="#${t}-${i+1}">Soalan</a>`:""}<a class="b nota" href="nota/#${t}-${i+1}">Nota</a></div></article>`).join("");
+}
+async function baca(t,b){
+  const my=++req,j=JENIS[t][b],nm=`Tingkatan ${t[1]} · Bab ${b}: ${BAB[t][b-1]}`;
+  $("#utama").hidden=true;$("#baca").hidden=false;scrollTo(0,0);
+  $("#tt").textContent=nm;document.title=`Modul PdPc 2027 - T${t[1]} Bab ${b}`;
+  $("#balik").href="#"+t;$("#nota").href=`nota/#${t}-${b}`;$("#cetak").disabled=true;
+  $("#jj").innerHTML=[...j].map(x=>`<button type="button" class="ghost" data-j="${x}">Jenis ${x}</button>`).join("");
+  $("#mod").textContent="Memuatkan soalan…";
+  try{const r=await fetch(`modul/${t}-${b}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#cetak").disabled=false}
+  catch{if(my===req)$("#mod").textContent="Soalan tidak dapat dimuatkan. Semak internet, kemudian muat semula laman."}
+}
+function laluan(){const m=location.hash.match(/^#(t4|t5)(?:-(\d+))?$/),t=m?m[1]:"t4";m&&m[2]&&JENIS[t][m[2]]?baca(t,+m[2]):utama(t)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t)location.hash=b.dataset.t;
+  else if(b.dataset.j)$("#mod #j-"+b.dataset.j)?.scrollIntoView({block:"start"});
+  else if(b.id==="cetak")print()});
+addEventListener("hashchange",laluan);laluan();
+}
+</script>
+</body>
+</html>
