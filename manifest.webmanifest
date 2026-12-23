@@ -1,0 +1,22 @@
+{
+  "id": "/modul-pdpc-2027/",
+  "name": "Modul PdPc 2027",
+  "short_name": "Modul PdPc",
+  "description": "Soalan modul dan nota beranimasi Matematik Tingkatan 4 dan 5, SMK Langkon.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#8c1d2c",
+  "categories": ["education"],
+  "icons": [
+    {"src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tingkatan 4", "url": "./#t4"},
+    {"name": "Tingkatan 5", "url": "./#t5"}
+  ]
+}

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modul PdPc 2027</title>
 <meta name="description" content="Modul Matematik SPM 2027 untuk murid Tingkatan 4 dan 5 SMK Langkon: soalan ikut bab dan nota beranimasi.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8c1d2c">
+<link rel="icon" type="image/png" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Modul PdPc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -36,11 +42,22 @@ header h1{font-size:clamp(30px,5vw,46px)}header p{margin:8px 0 0;max-width:60ch}
 .mod img{max-width:100%;height:auto!important}.mod p{margin:6px 0}
 .mod .jenis{background:#8c1d2c;color:#fff;padding:8px 12px;border-radius:8px;margin-top:22px;scroll-margin-top:70px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0}
+.app{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.app button{background:var(--sun);color:#2a1a00}.app .lt{background:transparent;color:#fff6ea;box-shadow:inset 0 0 0 2px #fff6ea}.app small{flex:1 1 100%;font-size:14px}.app small:empty{display:none}
+dialog{border:0;border-radius:16px;padding:22px;width:min(480px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog h2{font-size:24px}dialog p{margin:12px 0}
 @media print{@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, kemudian cuba soalan modul bab itu.</p></div></header>
+<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, kemudian cuba soalan modul bab itu.</p>
+<div class="app" id="app"><button type="button" id="pasang">Pasang app</button><button type="button" class="lt" id="simpan" hidden>Simpan semua bab (7 MB)</button><small id="appN" role="status"></small></div></div></header>
+<dialog id="cara" aria-labelledby="cT"><h2 id="cT">Cara pasang app</h2>
+<p><b>Telefon Android:</b> buka laman ini di Chrome, tekan ⋮ di atas kanan, kemudian pilih <b>Tambah pada Skrin utama</b> atau <b>Pasang apl</b>.</p>
+<p><b>iPhone atau iPad:</b> buka di Safari, tekan butang Kongsi, kemudian pilih <b>Tambah ke Skrin Utama</b>.</p>
+<p><b>Komputer:</b> buka di Chrome atau Edge, kemudian tekan ikon pasang di hujung kotak alamat.</p>
+<p>Jika laman dibuka dari WhatsApp atau Telegram, buka dahulu di Chrome atau Safari.</p>
+<button type="button" class="go" id="tutup">Tutup</button></dialog>
 <main class="wrap">
 <section id="utama">
 <div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button></div>
@@ -81,6 +98,26 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(b.dataset.j)$("#mod #j-"+b.dataset.j)?.scrollIntoView({block:"start"});
   else if(b.id==="cetak")print()});
 addEventListener("hashchange",laluan);laluan();
+
+// App: pasang dan simpan untuk luar talian
+let ajak=null;const N=$("#appN"),SP=$("#simpan");
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)$("#pasang").hidden=true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ajak=e});
+addEventListener("appinstalled",()=>{$("#pasang").hidden=true;N.textContent="App sudah dipasang. Cari ikon Modul PdPc di skrin utama."});
+$("#pasang").onclick=async()=>{if(!ajak){$("#cara").showModal();return}const a=ajak;ajak=null;await a.prompt()};
+$("#tutup").onclick=()=>$("#cara").close();
+const SW=navigator.serviceWorker;
+SW?.register("sw.js").then(()=>SW.ready).then(()=>{let siap;try{siap=localStorage.getItem("luartalian")}catch{}SP.hidden=false;if(siap)SP.textContent="Kemas kini salinan luar talian"}).catch(()=>{});
+SP.onclick=async()=>{
+  SP.disabled=true;
+  try{
+    const f=await(await fetch("fail.json",{cache:"no-cache"})).json(),baris=f.slice();let n=0;
+    const kerja=async()=>{for(let x;x=baris.shift();){const r=await fetch(x,{cache:"no-cache"});if(!r.ok)throw 0;await r.arrayBuffer();N.textContent=`Menyimpan… ${Math.round(++n/f.length*100)}%`}};
+    await Promise.all([1,2,3,4].map(kerja));
+    try{localStorage.setItem("luartalian","1")}catch{}
+    N.textContent="Siap. Semua bab boleh dibuka tanpa internet.";SP.textContent="Kemas kini salinan luar talian";
+  }catch{N.textContent="Belum selesai. Semak internet, kemudian tekan sekali lagi."}
+  SP.disabled=false};
 }
 </script>
 </body>

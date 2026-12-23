@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nota Matematik T4 dan T5</title>
 <meta name="description" content="Nota interaktif bersuara Matematik KSSM Tingkatan 4 dan 5: peta minda, gambar, contoh langkah demi langkah, latihan dan kuiz pantas.">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#8c1d2c">
+<link rel="icon" type="image/png" href="../ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="../ikon/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Modul PdPc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nota.css?v=21">
@@ -172,5 +178,6 @@ fromHash();
 Promise.all(["t4","t5"].map(t=>fetch(`data/nota-${t}.json?v=23`).then(r=>r.json()).then(j=>D[t]=j))).then(()=>show(false,!location.hash)).catch(()=>$("#app").textContent="Nota tidak dapat dimuatkan. Muat semula laman.");
 }
 </script>
+<script>navigator.serviceWorker?.register("../sw.js").catch(()=>{})</script>
 </body>
 </html>
