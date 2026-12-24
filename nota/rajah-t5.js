@@ -130,7 +130,7 @@
       return svg(300, 186, 'Graf harga melawan bilangan roti: garis lurus melalui asalan, 2 roti RM4 dan 4 roti RM8', paksi(46, 150, 292, 10)
         + [[2, 4], [4, 8]].map(([x, y]) => ln(X(x), Y(0), X(x), Y(y), { p: '4 5', w: 1.6 }) + ln(X(0), Y(y), X(x), Y(y), { p: '4 5', w: 1.6 }) + tk(X(x), 168, x) + tk(38, Y(y) + 5, y, { a: 'end' })).join('')
         + ln(X(0), Y(0), X(4.7), Y(9.4), { c: CC, w: 3.4 }) + titik(X(2), Y(4), 5.5) + titik(X(4), Y(8), 5.5)
-        + tk(38, 163, 'O', { a: 'end' }) + tk(56, 20, 'harga (RM), y', { a: 'start' }) + tk(296, 183, 'bilangan roti, x', { a: 'end' }) + tk(X(2.35), Y(7), 'y = 2x', { z: 17, b: 800, c: CC, a: 'end' }));
+        + tk(38, 163, 'O', { a: 'end' }) + tk(56, 20, 'harga (RM), y', { a: 'start' }) + tk(296, 183, 'bilangan roti, x', { a: 'end' }) + tk(X(3.42), Y(4.9), 'y = 2x', { z: 17, b: 800, c: CC }));
     },
     ubahKuasa() { // y = x² : lengkung lawan garis lurus
       const s = (x0, f, nama, xs) => paksi(x0, 108, x0 + 116, 8) + keluk(f, 0, 1, x => x0 + x * 98, y => 108 - y * 88, { c: CC, w: 3.4 }) + tk(x0 - 8, 18, 'y') + tk(x0 + 112, 126, xs) + tk(x0 - 9, 122, 'O') + tk(x0 + 54, 146, nama, { b: 700 });
@@ -222,7 +222,7 @@
     },
     faktorSkala() { // 3 cm → 6 cm
       const s = (x, k, o) => poli([[x, 104], [x + 66 * k, 104], [x + 22 * k, 104 - 44 * k]], o);
-      return svg(300, 152, 'Objek 3 cm, imej 6 cm, faktor skala 2', s(12, 1, { f: '#fff' }) + s(130, 2, { f: CC, fo: .3, c: CC }) + tk(45, 122, '3 cm', { b: 700 }) + tk(196, 122, '6 cm', { b: 700 }) + tk(36, 52, 'objek') + tk(174, 88, 'imej', { b: 800, c: CC, z: 15 }) + panah(88, 78, 124, 78, { h: 8 }) + tk(150, 146, 'k = 6 ÷ 3 = 2', { b: 800, z: 17 }));
+      return svg(300, 164, 'Objek 3 cm, imej 6 cm, faktor skala 2', s(12, 1, { f: '#fff' }) + s(130, 2, { f: CC, fo: .3, c: CC }) + tk(45, 122, '3 cm', { b: 700 }) + tk(196, 122, '6 cm', { b: 700 }) + tk(36, 52, 'objek') + tk(174, 88, 'imej', { b: 800, c: CC, z: 15 }) + panah(88, 78, 124, 78, { h: 8 }) + tk(112, 150, 'k =', { b: 800, z: 17 }) + pec(140, 145, '6', '3', 22, { b: 800, z: 15 }) + tk(172, 150, '= 2', { b: 800, z: 17 }));
     },
     pusatPembesaran() {
       const P = [22, 112], v = [[58, 2], [104, -10], [72, -50]], O = v.map(p => [P[0] + p[0], P[1] + p[1]]), I = v.map(p => [P[0] + 2 * p[0], P[1] + 2 * p[1]]);
@@ -283,9 +283,9 @@
     },
     grafAbc() { // y = 3 sin 2x + 1
       const X = d => 40 + d * .655, Y = v => 116 - v * 19;
-      return svg(300, 216, 'Graf y = 3 sin 2x + 1: amplitud 3, tempoh 180°, garis tengah y = 1', tk(168, 17, 'y = 3 sin 2x + 1', { b: 800, z: 16, c: CC }) + [90, 180, 270, 360].map(d => ln(X(d), Y(0), X(d), 162, { p: '2 5', w: 1.3 })).join('') + panah(40, Y(0), 296, Y(0), { h: 7, w: 1.8 }) + panah(40, 164, 40, 22, { h: 7, w: 1.8 }) + ln(40, Y(4), X(360), Y(4), { p: '2 5', w: 1.3 }) + ln(40, Y(1), X(360), Y(1), { p: '7 5', w: 1.8 }) + [4, 1, -2].map(v => tk(32, Y(v) + 5, String(v).replace('-', '−'), { a: 'end', b: 700 }) + ln(37, Y(v), 43, Y(v), { w: 1.8 })).join('')
+      return svg(300, 220, 'Graf y = 3 sin 2x + 1: amplitud 3, tempoh 180°, garis tengah y = 1', tk(168, 17, 'y = 3 sin 2x + 1', { b: 800, z: 16, c: CC }) + [90, 180, 270, 360].map(d => ln(X(d), Y(0), X(d), 162, { p: '2 5', w: 1.3 })).join('') + panah(40, Y(0), 296, Y(0), { h: 7, w: 1.8 }) + panah(40, 164, 40, 22, { h: 7, w: 1.8 }) + ln(40, Y(4), X(360), Y(4), { p: '2 5', w: 1.3 }) + ln(40, Y(1), X(360), Y(1), { p: '7 5', w: 1.8 }) + [4, 1, -2].map(v => tk(32, Y(v) + 5, String(v).replace('-', '−'), { a: 'end', b: 700 }) + ln(37, Y(v), 43, Y(v), { w: 1.8 })).join('')
         + keluk(d => 3 * Math.sin(2 * d * RAD) + 1, 0, 360, X, Y, { c: CC, w: 3.6 }) + panah(X(112), Y(1), X(112), Y(4), { dua: 1, h: 7 }) + tk(X(118), Y(2.7), 'a = 3', { a: 'start', b: 800 }) + tk(X(315), Y(1) - 7, 'c = 1', { b: 800 })
-        + [0, 90, 180, 270, 360].map(d => tk(X(d), 178, d + '°', { b: d % 180 ? 600 : 800 })).join('') + panah(40, 192, X(180), 192, { dua: 1, h: 7 }) + tk((40 + X(180)) / 2, 210, 'tempoh 180°', { b: 800 }) + tk(X(200), 210, '= 360° ÷ 2', { a: 'start' }));
+        + [0, 90, 180, 270, 360].map(d => tk(X(d), 178, d + '°', { b: d % 180 ? 600 : 800 })).join('') + panah(40, 192, X(180), 192, { dua: 1, h: 7 }) + tk((40 + X(180)) / 2, 210, 'tempoh 180°', { b: 800 }) + tk(X(204), 210, '=', { a: 'start' }) + pec(X(252), 205, '360°', '2', 36, {}));
     },
     // ---------- Bab 7 Data terkumpul ----------
     selangKelas() { // 11–20

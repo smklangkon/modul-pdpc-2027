@@ -34,6 +34,8 @@
     return { s, a: [cx - d - r * .42, cy], i: [cx, cy], b: [cx + d + r * .42, cy], cx, cy, r, d };
   };
   const petak = (X, Y, x1, y1) => { let d = ''; for (let i = 0; i <= x1; i++) d += `M${r1(X(i))} ${r1(Y(0))}V${r1(Y(y1))}`; for (let i = 0; i <= y1; i++) d += `M${r1(X(0))} ${r1(Y(i))}H${r1(X(x1))}`; return g(d, { c: '#d9cbc0', w: 1 }); };
+  // Matriks: D baris (sel teks atau [teks, warna]); l lebar lajur, t tinggi baris
+  const mat = (x, y, D, o = {}) => { const l = o.l || 34, h = o.t || 30, w = D[0].length * l; return kurung(x, x + w + 14, y, y + D.length * h) + D.map((r, i) => r.map((v, j) => { const [s, c] = [].concat(v); return tk(x + 7 + l * (j + .5), y + h * (i + .5) + (o.z || 18) * .36, s, { z: o.z || 18, b: 800, c: c || o.c || G }); }).join('')).join(''); };
 
   const R = {
     // ---------- T4 Bab 3 Penaakulan logik ----------
@@ -316,6 +318,174 @@
     tanggaSimpan() {
       const X = i => 40 + i * 17.4, Y = i => 122 - i * 8.2; let d = `M${X(0)} ${Y(0)}`; for (let i = 1; i <= 12; i++) d += `V${r1(Y(i))}H${r1(X(i))}`;
       return svg(300, 164, 'Simpan RM150 setiap bulan, selepas 12 bulan cukup RM1 800', g(d + `V${Y(0)}Z`, { f: H, fo: .2, c: H, w: 2 }) + panah(40, 122, 296, 122, { h: 7 }) + [1, 6, 12].map(i => tk(X(i) - 9, 139, i, { z: 13 })).join('') + tk(278, 139, 'bulan', { z: 12.5 }) + kr(46, 44, '+ RM150', { z: 14, b: 800, c: O }) + kr(46, 60, 'setiap bulan', { z: 13, b: 700, c: O }) + tk(X(12) - 40, 18, 'RM1 800', { z: 16, b: 800, c: M, a: 'end' }) + panah(X(12) - 36, 13, X(12) - 12, 21, { c: M, h: 7 }) + tk(150, 160, 'RM1 800 ÷ 12 = RM150', { z: 15, b: 800 }));
+    },
+
+    // ---------- T5 Bab 1 Ubahan ----------
+    tercantum() { // y = xz
+      const k = (x, a, b, y, c) => `<rect x="${x}" y="${82 - b * 19}" width="${a * 19}" height="${b * 19}" fill="${c}" fill-opacity=".22" stroke="${c}"/>` + Array.from({ length: a - 1 }, (_, i) => ln(x + (i + 1) * 19, 82 - b * 19, x + (i + 1) * 19, 82, { c, w: 1 })).join('') + Array.from({ length: b - 1 }, (_, i) => ln(x, 82 - (i + 1) * 19, x + a * 19, 82 - (i + 1) * 19, { c, w: 1 })).join('') + tk(x + a * 9.5, 100, `${a} × ${b}`, { z: 14, b: 700 }) + tk(x + a * 9.5, 120, y, { z: 15, b: 800, c });
+      return svg(300, 152, 'Luas y = xz. Apabila x dua kali, y dua kali. Apabila x dan z kedua-duanya dua kali, y empat kali', k(18, 2, 2, 'y = 4', H) + k(98, 4, 2, 'y = 8', O) + k(208, 4, 4, 'y = 16', M) + panah(62, 63, 90, 63, { h: 7 }) + panah(180, 63, 202, 63, { h: 7 }) + tk(150, 146, 'y = xz: x dua kali DAN z dua kali → y 4 kali', { z: 12.5, b: 700 }));
+    },
+    tigaTG() {
+      const b = (x, y, n, s, c) => kt(x, y, 134, 40, [`${n}`, s], c, { z: 14, z2: 13, j: 16, b2: 600, c2: G });
+      return svg(300, 186, '3T: tentukan pemboleh ubah, tulis hubungan dengan simbol berkadar, tulis persamaan. 3G: ganti nilai dapat k, ganti k dapat rumus, ganti nilai baharu dapat jawapan', tk(71, 16, '3T', { z: 18, b: 800, c: H }) + tk(229, 16, '3G', { z: 18, b: 800, c: M }) + b(4, 24, '① Tentukan', 'x, y, z', H) + b(4, 80, '② Tulis', 'y ∝ x', H) + b(4, 136, '③ Tulis', 'y = kx', H) + b(162, 24, '④ Ganti nilai', 'dapat k', M) + b(162, 80, '⑤ Ganti k', 'dapat rumus', M) + b(162, 136, '⑥ Ganti baharu', 'dapat jawapan', M) + [71, 229].map(x => panah(x, 65, x, 79, { h: 6 }) + panah(x, 121, x, 135, { h: 6 })).join('') + g('M139 156H150V44H157', { w: 2 }) + panah(152, 44, 161, 44, { h: 6 }));
+    },
+    contohSongsang() { // 60 = pekerja × hari
+      const b = (x, w, h, a, c) => `<rect x="${x}" y="${96 - h * 7}" width="${w}" height="${h * 7}" fill="${c}" fill-opacity=".25" stroke="${c}"/>` + tk(x + w / 2, 96 - h * 3.5 + 5, h + ' hari', { z: 13, b: 800, c }) + tk(x + w / 2, 114, a, { z: 13, b: 700 });
+      return svg(300, 142, '6 pekerja 10 hari, 10 pekerja 6 hari, 15 pekerja 4 hari. Hasil darab sentiasa 60', b(8, 48, 10, '6 orang', M) + b(74, 80, 6, '10 orang', O) + b(172, 120, 4, '15 orang', H) + tk(150, 136, '6 × 10 = 10 × 6 = 15 × 4 = 60', { z: 15, b: 800 }));
+    },
+    kataSoalan() {
+      const k = (x, a, b, c, isi) => `<rect x="${x}" y="4" width="140" height="118" rx="9" fill="${c}" fill-opacity=".1" stroke="${c}"/>` + tk(x + 70, 26, a, { z: 14, b: 800, c }) + isi + tk(x + 70, 110, b, { z: 13, b: 700 });
+      return svg(300, 128, 'Tulis hubungan: p berkadar dengan q per z, tanpa k. Tulis persamaan: p = 6q per z, dengan nilai k', k(4, '"Tulis hubungan"', 'guna ∝, tanpa k', H, tk(58, 71, 'p ∝', { z: 20, b: 800 }) + pec(98, 65, 'q', 'z', 22, { z: 18, b: 800 })) + k(156, '"Tulis persamaan"', 'guna =, ada nilai k', M, tk(206, 71, 'p =', { z: 20, b: 800 }) + pec(248, 65, `<tspan fill="${M}">6</tspan>q`, 'z', 30, { z: 18, b: 800 })));
+    },
+
+    // ---------- T5 Bab 2 Matriks ----------
+    jadualMatriks() {
+      return svg(300, 122, 'Jadual jualan kedai A dan B bagi pen dan buku ditulis sebagai matriks 2 kali 2', jadual(4, 10, [34, 46, 50], 30, [['', 'Pen', 'Buku'], ['A', ['3', H], ['5', H]], ['B', ['2', H], ['7', H]]], { z: 14 }) + panah(144, 55, 178, 55, { w: 2.4 }) + mat(186, 24, [[3, 5], [2, 7]], { c: H, z: 21, l: 42, t: 36 }) + tk(69, 118, 'jadual jualan', { z: 13, b: 700 }) + tk(236, 118, 'matriks', { z: 13, b: 700, c: H }));
+    },
+    matriksSama() {
+      return svg(300, 122, 'Matriks x 3 5 y sama dengan 2 3 5 7, jadi x = 2 dan y = 7', mat(16, 10, [[['x', M], 3], [5, ['y', O]]], { z: 21, l: 42, t: 36 }) + tk(150, 53, '=', { z: 24, b: 800 }) + mat(182, 10, [[[2, M], 3], [5, [7, O]]], { z: 21, l: 42, t: 36 }) + tk(150, 114, `<tspan fill="${M}">x = 2</tspan>  dan  <tspan fill="${O}">y = 7</tspan>`, { z: 17, b: 800 }));
+    },
+    matriksTambah() {
+      const m = (x, A, c) => mat(x, 26, A, { z: 17, l: 26, t: 30, c });
+      return svg(300, 122, 'Tambah unsur sepadan: 1 tambah 5 ialah 6, 2 tambah 0 ialah 2, 3 tambah 1 ialah 4, 4 tambah 2 ialah 6', m(4, [[[1, M], 2], [3, 4]]) + tk(92, 62, '+', { z: 20, b: 800 }) + m(106, [[[5, M], 0], [1, 2]]) + tk(196, 62, '=', { z: 20, b: 800 }) + m(212, [[[6, M], 2], [4, 6]]) + g('M23 22C40 2 110 2 125 22', { c: M, w: 2 }) + tk(150, 114, `<tspan fill="${M}">1 + 5 = 6</tspan>, unsur di tempat yang sama`, { z: 13, b: 700 }));
+    },
+    matriksSkalar() {
+      return svg(300, 126, '2 darab matriks 3, −1, 0, 4 sama dengan 6, −2, 0, 8', tk(20, 58, '2', { z: 26, b: 800, c: M }) + mat(38, 14, [[3, '−1'], [0, 4]], { z: 19, l: 38, t: 36 }) + tk(150, 58, '=', { z: 22, b: 800 }) + mat(174, 14, [[[6, M], ['−2', M]], [[0, M], [8, M]]], { z: 19, l: 42, t: 36 }) + tk(150, 118, '2 × 3 = 6,  2 × (−1) = −2,  2 × 0 = 0,  2 × 4 = 8', { z: 12, b: 700 }));
+    },
+    matriksI() {
+      const m = (x, A, c) => mat(x, 20, A, { z: 18, l: 28, t: 30, c });
+      return svg(300, 118, 'Matriks A darab matriks identiti I sama dengan A', tk(43, 14, 'A', { z: 15, b: 800, c: H }) + m(4, [[4, 3], [2, 2]], H) + tk(142, 14, 'I', { z: 15, b: 800, c: M }) + m(103, [[[1, M], [0, K]], [[0, K], [1, M]]]) + tk(192, 57, '=', { z: 20, b: 800 }) + tk(249, 14, 'A', { z: 15, b: 800, c: H }) + m(210, [[4, 3], [2, 2]], H) + tk(150, 110, 'macam 5 × 1 = 5, nilai tidak berubah', { z: 13, b: 700 }));
+    },
+    kaedahMatriks() {
+      const m = (x, y, A, o = {}) => mat(x, y, A, { z: 15, l: 23, t: 22, ...o });
+      return svg(300, 204, 'Persamaan 3x + 2y = 12 dan 5x + 4y = 22 ditulis dalam bentuk matriks, kemudian darab dengan matriks songsang', tk(14, 28, '①', { z: 16, b: 800, c: M }) + kr(40, 20, '3x + 2y = 12', { z: 16, b: 800 }) + kr(40, 42, '5x + 4y = 22', { z: 16, b: 800 }) + tk(14, 90, '②', { z: 16, b: 800, c: M }) + m(34, 60, [[3, 2], [5, 4]]) + m(100, 60, [['x'], ['y']], { l: 20 }) + tk(150, 90, '=', { z: 17, b: 800 }) + m(164, 60, [[12], [22]], { l: 28 }) + tk(14, 150, '③', { z: 16, b: 800, c: M }) + m(34, 120, [['x'], ['y']], { l: 20 }) + tk(84, 150, '=', { z: 17, b: 800 }) + pec(102, 145, '1', '2', 14, { z: 15, b: 800, c: H }) + m(116, 120, [[4, '−2'], ['−5', 3]], { c: H, l: 27 }) + m(192, 120, [[12], [22]], { l: 28 }) + tk(247, 150, '=', { z: 17, b: 800 }) + m(256, 120, [[[2, M]], [[3, M]]], { l: 20 }) + tk(150, 197, 'x = 2, y = 3', { z: 16, b: 800, c: M }));
+    },
+
+    // ---------- T5 Bab 3 Insurans ----------
+    istilahIns() {
+      const D = [['Polisi', 'kontrak insurans', B], ['Premium', 'kita bayar, contoh RM100', M], ['Nilai muka', 'jumlah perlindungan', O], ['Tuntutan', 'kita minta bayaran', '#6a3d9a'], ['Pampasan', 'kita terima bayaran', H]];
+      return svg(300, 172, 'Istilah insurans dan maksud mudahnya', D.map(([a, b, c], i) => { const y = 4 + i * 34; return kt(4, y, 98, 28, a, c, { z: 14, r: 7, f: .16 }) + panah(106, y + 14, 124, y + 14, { h: 6, c }) + kr(130, y + 19, b, { z: 13, b: 700 }); }).join(''));
+    },
+    jenisIns() {
+      return svg(300, 178, 'Insurans terbahagi kepada insurans hayat dan insurans am', kt(92, 4, 116, 32, 'Insurans', G, { z: 16 }) + g('M150 36V48M70 60V48H230V60', { w: 2 }) + kt(6, 60, 128, 34, 'Hayat', M, { z: 16 }) + kt(166, 60, 128, 34, 'Am', H, { z: 16 }) + ['kematian', 'hilang upaya', 'penyakit kritikal'].map((s, i) => tk(70, 114 + i * 18, s, { z: 13 })).join('') + ['motor, kebakaran', 'perubatan, perjalanan', 'kemalangan diri'].map((s, i) => tk(230, 114 + i * 18, s, { z: 13 })).join('') + tk(70, 170, 'lindungi nyawa', { z: 12.5, b: 800, c: M }) + tk(230, 170, 'lindungi harta, diri', { z: 12.5, b: 800, c: H }));
+    },
+    premiumHayat() {
+      let s = ''; for (let i = 0; i < 5; i++) s += `<rect x="${8 + i * 40}" y="50" width="37" height="26" rx="4" fill="${H}" fill-opacity=".18" stroke="${H}" stroke-width="1.6"/>` + tk(26.5 + i * 40, 68, '1 000', { z: 12, b: 800, c: H });
+      return svg(300, 150, 'RM200 000 dibahagi kepada 200 unit RM1 000. Setiap unit RM2.15, jadi premium RM430 setahun', kt(8, 4, 284, 32, 'Nilai muka RM200 000', H, { z: 15 }) + s + tk(228, 69, '…', { z: 20, b: 800, c: H }) + kr(246, 60, '200', { z: 15, b: 800 }) + kr(246, 76, 'unit', { z: 13, b: 700 }) + tk(150, 104, 'setiap unit RM1 000 bayar RM2.15', { z: 14, b: 700, c: O }) + tk(150, 138, '200 × 2.15 = RM430 setahun', { z: 17, b: 800, c: M }));
+    },
+    polisiMotor() {
+      const N2 = ['Akta', 'Pihak ketiga', '+ api, curi', 'Komprehensif'], R2 = [['Cedera/mati', 'pihak ketiga'], ['Harta', 'pihak ketiga'], ['Kereta sendiri:', 'api, curi'], ['Kereta sendiri:', 'kemalangan']];
+      const X = [118, 166, 214, 264]; let s = '';
+      R2.forEach((r, j) => { const y = 34 + j * 36; s += kr(2, y + 14, r[0], { z: 12.5, b: 700 }) + kr(2, y + 29, r[1], { z: 12.5 }); X.forEach((x, i) => { const ya = i >= (j === 0 ? 0 : j); s += `<rect x="${x - 22}" y="${y + 2}" width="${i === 3 ? 48 : 44}" height="31" rx="5" fill="${ya ? H : '#b9a99d'}" fill-opacity="${ya ? .22 : .12}" stroke="${ya ? H : '#c9b8aa'}" stroke-width="1.3"/>` + tk(x + (i === 3 ? 2 : 0), y + 23, ya ? '✓' : '✗', { z: 16, b: 800, c: ya ? H : K }); }); });
+      return svg(300, 216, 'Akta: kecederaan dan kematian pihak ketiga sahaja. Pihak ketiga: tambah harta pihak ketiga. Pihak ketiga, kebakaran dan kecurian: tambah kereta sendiri akibat api dan curi. Komprehensif: semua', ['A', 'B', 'C', 'D'].map((h, i) => tk(X[i] + (i === 3 ? 2 : 0), 24, h, { z: 16, b: 800, c: [K, O, B, M][i] })).join('') + s + tk(150, 194, 'A Akta, B Pihak ketiga, D Komprehensif', { z: 12.5, b: 700 }) + tk(150, 208, 'C Pihak ketiga, kebakaran dan kecurian', { z: 12.5, b: 700 }));
+    },
+    premiumMotor() { // Sabah 1 600 cc, RM40 000, NCD 30%
+      const b = (y, a, v, c, o = {}) => kr(8, y + 18, a, { z: 13, b: o.t ? 800 : 700, c: o.t ? c : G }) + tk(292, y + 18, v, { z: 15, b: 800, c, a: 'end' });
+      return svg(300, 172, 'RM1 000 pertama RM220.00, baki 39 kali RM20.30 ialah RM791.70, premium asas RM1 011.70, tolak NCD 30% RM303.51, premium kasar RM708.19', b(2, 'RM1 000 pertama', '220.00', O) + b(28, 'Baki 39 × RM20.30', '+ 791.70', O) + ln(8, 54, 292, 54, { w: 1.6 }) + `<rect x="2" y="58" width="296" height="28" rx="6" fill="${H}" fill-opacity=".14" stroke="none"/>` + b(59, 'Premium asas', '1 011.70', H, { t: 1 }) + b(90, 'NCD 30% × 1 011.70', '− 303.51', B) + ln(8, 116, 292, 116, { w: 1.6 }) + `<rect x="2" y="120" width="296" height="28" rx="6" fill="${M}" fill-opacity=".16" stroke="none"/>` + b(121, 'Premium kasar', 'RM708.19', M, { t: 1 }) + tk(150, 166, 'Sabah, 1 600 cc, insurans RM40 000', { z: 12.5 }));
+    },
+
+    // ---------- T5 Bab 4 Percukaian ----------
+    jenisCukai() {
+      const D = [['pendapatan', 4, M], ['jalan', 30, O], ['pintu', 56, H], ['tanah', 82, B], ['jualan, servis', 108, '#6a3d9a']];
+      return svg(300, 144, 'Lima jenis cukai dikumpul oleh kerajaan untuk jalan raya, sekolah dan hospital', D.map(([a, y, c]) => kt(4, y, 98, 23, a, c, { z: 13, r: 6, f: .16 }) + g(`M103 ${y + 11.5}L122 68`, { c, w: 1.6 })).join('') + kt(122, 48, 76, 42, 'Kerajaan', G, { z: 14 }) + ['jalan raya', 'sekolah', 'hospital'].map((s, i) => panah(200, 69, 219, 35 + i * 36, { h: 6 }) + kr(223, 40 + i * 36, s, { z: 13, b: 800, c: H })).join('') + '');
+    },
+    rebatZakat() {
+      const b = (y, w, t, v, c, f = .22) => `<rect x="92" y="${y}" width="${w}" height="28" rx="4" fill="${c}" fill-opacity="${f}" stroke="${c}"/>` + kr(4, y + 19, t, { z: 13.5, b: 800, c }) + tk(92 + (o => o)(w === 200 && f < .1 ? 90 : w / 2), y + 19, v, { z: 15, b: 800, c });
+      return svg(300, 158, 'CP RM2 990 tolak zakat RM300 menjadi RM2 690. Rebat RM400 hanya jika PB tidak melebihi RM35 000', b(6, 200, 'CP', 'RM2 990', G) + b(42, 200, 'Zakat', '− RM300', O, .06) + `<rect x="272" y="42" width="20" height="28" fill="${O}" fill-opacity=".6" stroke="none"/>` + b(78, 180, 'Bayar', 'RM2 690', M) + tk(150, 130, 'Rebat RM400 hanya jika PB ≤ RM35 000', { z: 13.5, b: 800, c: H }) + tk(150, 150, 'PB = pendapatan bercukai', { z: 13 }));
+    },
+    pcbBanding() {
+      const k = (x, p, t, c, u) => `<rect x="${x}" y="${100 - 2400 / 50}" width="42" height="48" fill="${G}" fill-opacity=".16" stroke="${G}"/><rect x="${x + 54}" y="${100 - p / 50}" width="42" height="${p / 50}" fill="${c}" fill-opacity=".28" stroke="${c}"/>` + ln(x - 6, 100, x + 104, 100, { w: 1.8 }) + tk(x + 21, 80, '2 400', { z: 13, b: 800 }) + tk(x + 75, 80, p === 3000 ? '3 000' : '1 800', { z: 13, b: 800, c }) + tk(x + 21, 116, 'cukai', { z: 13 }) + tk(x + 75, 116, 'PCB', { z: 13 }) + tk(x + 49, 138, t, { z: 14, b: 800, c }) + tk(x + 49, 156, u, { z: 13, b: 700 }) + tk(x + 49, 18, p > 2400 ? 'PCB lebih' : 'PCB kurang', { z: 14, b: 800, c });
+      return svg(300, 162, 'Cukai RM2 400. Jika PCB RM3 000, RM600 dipulangkan. Jika PCB RM1 800, bayar lagi RM600', k(22, 3000, 'dapat balik', H, '3 000 − 2 400 = 600') + k(178, 1800, 'bayar lagi', M, '2 400 − 1 800 = 600'));
+    },
+    taksiran() {
+      const o = (x, y, t, c) => bul(x, y, 9, c, { f: .3 }) + g(`M${x - 15} ${y + 30}C${x - 15} ${y + 8} ${x + 15} ${y + 8} ${x + 15} ${y + 30}Z`, { c, f: c, fo: .3 }) + tk(x, y + 46, t, { z: 13, b: 700 });
+      return svg(300, 168, 'Taksiran berasingan: suami dan isteri setiap seorang ada cukai sendiri. Taksiran bersama: pendapatan digabung, satu cukai sahaja', tk(72, 16, 'Berasingan', { z: 16, b: 800, c: H }) + o(40, 36, 'suami', H) + o(104, 36, 'isteri', O) + panah(40, 88, 40, 106, { h: 6 }) + panah(104, 88, 104, 106, { h: 6 }) + kt(8, 108, 60, 30, 'cukai 1', H, { z: 13 }) + kt(74, 108, 60, 30, 'cukai 2', O, { z: 13 }) + tk(72, 160, '2 pengiraan', { z: 13, b: 700 }) + ln(150, 6, 150, 160, { p: '4 5', w: 1.3 }) + tk(228, 16, 'Bersama', { z: 16, b: 800, c: M }) + o(196, 36, 'suami', M) + o(260, 36, 'isteri', M) + tk(228, 60, '+', { z: 20, b: 800 }) + panah(196, 88, 218, 106, { h: 6 }) + panah(260, 88, 238, 106, { h: 6 }) + kt(176, 108, 104, 30, 'satu cukai', M, { z: 14 }) + tk(228, 160, '1 pengiraan', { z: 13, b: 700 }));
+    },
+    cukaiPintu() {
+      return svg(300, 144, 'Sewa RM1 200 darab 12 ialah RM14 400. 6% daripadanya RM864 setahun, dibayar dua kali RM432', kt(2, 6, 80, 48, ['RM1 200', 'sebulan'], O, { z: 15, z2: 12, b2: 600, c2: G }) + panah(84, 32, 108, 32, { h: 6 }) + tk(96, 24, '× 12', { z: 12, b: 800 }) + kt(110, 6, 84, 48, ['RM14 400', 'nilai tahunan'], H, { z: 15, z2: 12, b2: 600, c2: G }) + panah(196, 32, 220, 32, { h: 6 }) + tk(208, 24, '6%', { z: 12, b: 800 }) + kt(222, 6, 76, 48, ['RM864', 'setahun'], M, { z: 15, z2: 12, b2: 600, c2: G }) + `<rect x="14" y="80" width="272" height="26" rx="5" fill="${M}" fill-opacity=".14" stroke="${M}"/>` + ln(150, 80, 150, 106, { c: M }) + tk(82, 98, 'RM432', { z: 15, b: 800, c: M }) + tk(218, 98, 'RM432', { z: 15, b: 800, c: M }) + tk(82, 124, 'Jan hingga Jun', { z: 13 }) + tk(218, 124, 'Jul hingga Dis', { z: 13 }) + tk(150, 141, 'dibayar dua kali setahun', { z: 12.5, b: 700 }));
+    },
+    cukaiTanah() { // 20 × 12 = 240
+      let d = ''; for (let i = 1; i < 20; i++) d += `M${40 + i * 7.4} 12v88.8`; for (let i = 1; i < 12; i++) d += `M40 ${r1(12 + i * 7.4)}h148`;
+      return svg(300, 160, 'Tanah 20 m kali 12 m ialah 240 meter persegi. Setiap meter persegi RM0.35, jumlah RM84', `<rect x="40" y="12" width="148" height="88.8" fill="${H}" fill-opacity=".14" stroke="${H}" stroke-width="2.4"/>` + g(d, { c: H, w: .6 }) + `<rect x="40" y="12" width="7.4" height="7.4" fill="${M}" stroke="${M}" stroke-width="1"/>` + tk(114, 118, '20 m', { z: 14, b: 700 }) + tk(20, 61, '12 m', { z: 13, b: 700 }) + kr(198, 24, 'satu petak', { z: 13, b: 700, c: M }) + kr(198, 41, '1 m² = RM0.35', { z: 13, b: 800, c: M }) + kr(198, 78, '240 petak', { z: 14, b: 800, c: H }) + tk(150, 152, '0.35 × 240 = RM84', { z: 18, b: 800 }));
+    },
+    cukaiJalan() {
+      return svg(300, 152, 'Kadar asas RM280 hingga 1 800 cc. Lebihan 100 cc darab RM0.50 ialah RM50. Jumlah RM330', `<rect x="8" y="34" width="196" height="40" fill="${H}" fill-opacity=".2" stroke="${H}"/><rect x="204" y="34" width="84" height="40" fill="${M}" fill-opacity=".28" stroke="${M}"/>` + tk(106, 60, 'kadar asas RM280', { z: 15, b: 800, c: H }) + tk(246, 60, '+ RM50', { z: 15, b: 800, c: M }) + tk(204, 92, '1 800 cc', { z: 13, b: 700 }) + tk(278, 92, '1 900', { z: 13, b: 700 }) + tk(246, 24, 'lebihan 100 cc', { z: 13, b: 700, c: M }) + tk(236, 112, '100 × RM0.50 = RM50', { z: 13, b: 800, c: M, a: 'middle' }).replace('236', '222') + tk(150, 143, 'RM280 + RM50 = RM330', { z: 18, b: 800 }));
+    },
+    cukaiJualan() {
+      return svg(300, 122, 'Harga RM1 500 tambah cukai 10% RM150 sama dengan RM1 650', `<rect x="8" y="10" width="232" height="40" rx="4" fill="${H}" fill-opacity=".2" stroke="${H}"/><rect x="240" y="10" width="52" height="40" rx="4" fill="${M}" fill-opacity=".3" stroke="${M}"/>` + tk(124, 36, 'harga RM1 500', { z: 16, b: 800, c: H }) + tk(266, 36, '+150', { z: 15, b: 800, c: M }) + tk(266, 66, 'cukai 10%', { z: 12.5, b: 800, c: M }) + g('M8 74v8H292v-8', { w: 1.8 }) + tk(150, 106, 'jumlah bayaran RM1 650', { z: 17, b: 800 }));
+    },
+
+    // ---------- T5 Bab 5 Transformasi ----------
+    huraianPembesaran() {
+      const X = x => 22 + x * 25, Y = y => 146 - y * 25, a = [[2, 2], [3, 2], [2, 3]], b = a.map(([x, y]) => [1 + 2 * (x - 1), 1 + 2 * (y - 1)]), q = P => P.map(([x, y]) => [X(x), Y(y)]);
+      let d = ''; for (let i = 0; i <= 7; i++) d += `M${X(i)} ${Y(0)}V${Y(5.4)}`; for (let i = 0; i <= 5; i++) d += `M${X(0)} ${Y(i)}H${X(7)}`;
+      return svg(300, 188, 'Pembesaran pada pusat P(1, 1) dengan faktor skala 2. Imej dua kali lebih jauh dari P', g(d, { c: '#dccfc5', w: 1 }) + panah(X(0), Y(0), X(7.3), Y(0), { h: 6 }) + panah(X(0), Y(0), X(0), Y(5.7), { h: 6 }) + b.map(p => ln(X(1), Y(1), X(p[0]), Y(p[1]), { p: '4 5', w: 1.3 })).join('') + poli(q(b), { f: M, fo: .22, c: M, w: 2.4 }) + poli(q(a), { f: H, fo: .4, c: H, w: 2.4 }) + titik(X(1), Y(1), 5.5, G) + tk(X(1), Y(1) + 19, 'P(1, 1)', { z: 13, b: 800 }) + kr(212, 34, 'objek', { z: 14, b: 800, c: H }) + kr(212, 54, 'imej', { z: 14, b: 800, c: M }) + kr(212, 90, 'pusat', { z: 13, b: 700 }) + kr(212, 107, '(1, 1)', { z: 15, b: 800 }) + kr(212, 130, 'k = 2', { z: 16, b: 800 }) + tk(150, 182, 'nyatakan pusat DAN faktor skala', { z: 13.5, b: 800 }));
+    },
+    huraianTransformasi() {
+      const s = (x, y, S, o) => poli([[x, y], [x, y - 26 * S], [x + 18 * S, y]], o), a = { f: H, fo: .3, c: H }, b = { f: M, fo: .3, c: M };
+      const k = (x, y, n, w, isi) => `<rect x="${x}" y="${y}" width="144" height="92" rx="8" stroke="#c9b8aa" stroke-width="1.4"/>` + tk(x + 72, y + 17, n, { z: 14, b: 800 }) + isi + tk(x + 72, y + 86, w, { z: 12.5, b: 700, c: M });
+      return svg(300, 194, 'Translasi perlukan vektor. Pantulan perlukan garis pantulan. Putaran perlukan sudut, arah dan pusat. Pembesaran perlukan pusat dan faktor skala', k(2, 2, 'Translasi', 'vektor', s(34, 68, 1, a) + s(94, 58, 1, b) + panah(58, 58, 88, 50, { h: 7 })) + k(154, 2, 'Pantulan', 'garis pantulan', poli([[216, 68], [216, 40], [198, 68]], a) + poli([[236, 68], [236, 40], [254, 68]], b) + ln(226, 26, 226, 74, { p: '5 4', w: 2 }))
+        + k(2, 100, 'Putaran', 'sudut, arah, pusat', poli([[74, 166], [74, 138], [96, 166]], a) + poli([[74, 166], [46, 166], [74, 144]], b) + titik(74, 166, 4, G) + g('M98 144C92 122 62 122 52 142', { w: 2 }) + panah(54, 138, 50, 147, { h: 7 })) + k(154, 100, 'Pembesaran', 'pusat, faktor skala', titik(178, 168, 4, G) + ln(178, 168, 268, 140, { p: '4 4', w: 1.2 }) + ln(178, 168, 268, 168, { p: '4 4', w: 1.2 }) + poli([[250, 168], [250, 130], [274, 168]], b) + poli([[214, 168], [214, 149], [226, 168]], a)));
+    },
+    kalisTukar() {
+      const A = [40, 104], P1 = [110, 34], P2 = [130, 104], C = [200, 34];
+      return svg(300, 150, 'Dua translasi: ikut laluan A dahulu atau B dahulu, sampai di tempat yang sama', panah(...A, P1[0] - 6, P1[1] + 6, { c: H, w: 2.8 }) + panah(P1[0] + 7, P1[1], C[0] - 9, C[1], { c: O, w: 2.8 }) + panah(A[0] + 7, A[1], P2[0] - 8, P2[1], { c: O, w: 2.8, p: '7 5' }) + panah(P2[0] + 5, P2[1] - 5, C[0] - 6, C[1] + 7, { c: H, w: 2.8, p: '7 5' }) + titik(...A, 7, G) + titik(...C, 8, M) + tk(66, 64, 'A', { z: 16, b: 800, c: H }) + tk(152, 24, 'B', { z: 16, b: 800, c: O }) + tk(84, 124, 'B', { z: 16, b: 800, c: O }) + tk(178, 84, 'A', { z: 16, b: 800, c: H }) + kr(214, 32, 'sampai di', { z: 13, b: 700, c: M }) + kr(214, 48, 'tempat sama', { z: 13, b: 800, c: M }) + tk(30, 124, 'mula', { z: 13, b: 700 }) + tk(150, 146, 'dua translasi: AB = BA', { z: 15, b: 800 }));
+    },
+    teselasiSyarat() {
+      let s = ''; for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) { const x = 8 + i * 34 + (j % 2) * 17, a = Math.max(8, x), b = Math.min(136, x + 34); if (b - a > 1) s += `<rect x="${a}" y="${8 + j * 20}" width="${b - a}" height="20" fill="${H}" fill-opacity="${(i + j + 4) % 2 ? .34 : .14}" stroke="${H}" stroke-width="1.6"/>`; }
+      let c = ''; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) c += bul(186 + i * 40, 28 + j * 40, 20, M, { f: .2 });
+      return svg(300, 134, 'Bata tersusun rapat ialah teselasi. Bulatan bukan teselasi kerana ada ruang kosong', s + c + titik(206, 48, 5, G) + titik(246, 48, 5, G) + tk(72, 110, '✓ Teselasi', { z: 15, b: 800, c: H }) + tk(72, 128, 'tiada ruang kosong', { z: 13 }) + tk(226, 110, '✗ Bukan', { z: 15, b: 800, c: M }) + tk(226, 128, 'ada ruang kosong', { z: 13 }));
+    },
+    teselasiDua() {
+      const R0 = 30, a = R0 * Math.cos(Math.PI / 8), okt = (cx, cy) => Array.from({ length: 8 }, (_, i) => [cx + R0 * Math.cos((22.5 + 45 * i) * Math.PI / 180), cy + R0 * Math.sin((22.5 + 45 * i) * Math.PI / 180)]), S = R0 * Math.sin(Math.PI / 8) * 2; let s = '';
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) s += poli(okt(34 + i * 2 * a, 34 + j * 2 * a), { f: H, fo: .2, c: H, w: 2 });
+      for (let i = 0; i < 2; i++) { const x = 34 + a + i * 2 * a, y = 34 + a, h = S / Math.SQRT2; s += poli([[x - h, y], [x, y - h], [x + h, y], [x, y + h]], { f: O, fo: .5, c: O, w: 2 }); }
+      return svg(300, 150, 'Oktagon sekata dan segi empat sama: 135° tambah 135° tambah 90° sama dengan 360° di setiap bucu', s + kr(196, 34, '2 oktagon', { z: 14, b: 800, c: H }) + kr(196, 52, '135° + 135°', { z: 13, b: 700 }) + kr(196, 80, '1 segi empat', { z: 14, b: 800, c: O }) + kr(196, 98, '90°', { z: 13, b: 700 }) + tk(150, 144, '135° + 135° + 90° = 360°', { z: 16, b: 800 }));
+    },
+
+    // ---------- T5 Bab 6 Trigonometri ----------
+    cariTheta() { // kos θ = −0.5
+      const cx = 104, cy = 88, r = 66, p = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+      return svg(300, 196, 'kos θ = −0.5: sudut rujukan 60°, sukuan II memberi 120° dan sukuan III memberi 240°', panah(20, cy, 190, cy, { h: 7 }) + panah(cx, 172, cx, 8, { h: 7 }) + `<circle cx="${cx}" cy="${cy}" r="${r}"/>` + ln(cx - r / 2, p(120)[1], cx - r / 2, p(240)[1], { c: O, w: 2, p: '5 4' }) + ln(cx, cy, ...p(120), { c: H, w: 3.4 }) + ln(cx, cy, ...p(240), { c: M, w: 3.4 }) + lengkok(cx, cy, 20, 120, 180, { c: H, w: 2 }) + lengkok(cx, cy, 26, 180, 240, { c: M, w: 2 }) + titik(...p(120), 6, H) + titik(...p(240), 6, M) + tk(cx - 50, cy - 8, '60°', { z: 13, b: 800, c: H }) + tk(cx - 50, cy + 20, '60°', { z: 13, b: 800, c: M }) + tk(p(120)[0] - 22, p(120)[1] - 4, '120°', { z: 15, b: 800, c: H }) + tk(p(240)[0] - 22, p(240)[1] + 14, '240°', { z: 15, b: 800, c: M }) + kr(200, 40, 'kos θ = −0.5', { z: 15, b: 800, c: O }) + kr(200, 70, 'α = 60°', { z: 15, b: 800 }) + kr(200, 100, '180° − 60°', { z: 13, b: 700, c: H }) + kr(200, 118, '180° + 60°', { z: 13, b: 700, c: M }) + tk(150, 191, 'θ = 120° atau 240°', { z: 16, b: 800 }));
+    },
+    lakarSin() {
+      const X = x => 36 + x * .66, Y = y => 74 - y * 44, P = [[0, 0], [90, 1], [180, 0], [270, -1], [360, 0]];
+      return svg(300, 172, 'Lakar y = sin x: tanda lima titik setiap 90°, kemudian sambung dengan lengkung licin', panah(36, Y(0), 292, Y(0), { h: 7 }) + panah(36, 130, 36, 8, { h: 7 }) + keluk(x => Math.sin(x * Math.PI / 180), 0, 360, X, Y, { c: H, w: 3 }) + P.map(([x, y], i) => (y ? ln(X(x), Y(0), X(x), Y(y), { p: '4 4', w: 1.3 }) : '') + titik(X(x), Y(y), 6, M) + tk(X(x) + (i ? 0 : 4), 146, x + '°', { z: 13, b: 700 })).join('') + tk(28, Y(1) + 5, '1', { z: 13, a: 'end' }) + tk(28, Y(-1) + 5, '−1', { z: 13, a: 'end' }) + tk(X(90) + 36, Y(1) + 2, 'maks', { z: 13, b: 800, c: M }) + tk(X(270) + 34, Y(-1) + 4, 'min', { z: 13, b: 800, c: M }) + tk(150, 167, '5 titik utama, setiap 90°', { z: 14, b: 800 }));
+    },
+
+    // ---------- T5 Bab 7 Data terkumpul ----------
+    bentukTaburan() {
+      const k = (x, D, t, c, u) => D.map((h, i) => `<rect x="${x + i * 12.5}" y="${84 - h * 11}" width="12.5" height="${h * 11}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="1.5"/>`).join('') + ln(x - 3, 84, x + 90, 84, { w: 1.8 }) + tk(x + 43, 104, t, { z: 14, b: 800, c }) + tk(x + 43, 121, u, { z: 13, b: 700, c });
+      return svg(300, 128, 'Simetri: kiri dan kanan sama. Pencong ke kanan: ekor panjang di kanan. Pencong ke kiri: ekor panjang di kiri', k(5, [1, 3, 5, 6, 5, 3, 1], 'Simetri', H, 'kiri = kanan') + k(106, [4, 6, 5, 3, 2, 1, .6], 'Pencong', M, 'ke kanan') + k(207, [.6, 1, 2, 3, 5, 6, 4], 'Pencong', O, 'ke kiri') + panah(160, 34, 190, 50, { c: M, h: 7 }) + tk(170, 22, 'ekor', { z: 13, b: 800, c: M }) + panah(238, 34, 212, 50, { c: O, h: 7 }) + tk(230, 22, 'ekor', { z: 13, b: 800, c: O }));
+    },
+    skalaGraf() {
+      let d = ''; for (let i = 0; i <= 10; i++) d += `M${26 + i * 11} 16v110M26 ${16 + i * 11}h110`;
+      return svg(300, 152, '2 cm ialah 10 kotak kecil mewakili 5 murid, jadi satu kotak kecil 0.5 murid', `<rect x="26" y="115" width="110" height="11" fill="${M}" fill-opacity=".5" stroke="none"/>` + g(d, { c: H, w: .8 }) + `<rect x="26" y="16" width="110" height="110" stroke="${H}" stroke-width="2.4"/>` + panah(15, 126, 15, 16, { dua: 1, w: 1.8, h: 6 }) + tk(81, 146, '2 cm', { z: 14, b: 800 }) + kr(150, 34, '2 cm = 10 kotak', { z: 14, b: 700 }) + kr(150, 56, '2 cm = 5 murid', { z: 14, b: 700, c: H }) + kr(150, 92, '1 kotak kecil', { z: 14, b: 800, c: M }) + kr(150, 121, '=', { z: 16, b: 800 }) + pec(176, 116, '5', '10', 24, { z: 15, b: 800 }) + kr(194, 121, '= 0.5 murid', { z: 15, b: 800, c: M }));
+    },
+    julatTerkumpul() {
+      const X = v => 22 + (v - 15.5) * 6.4;
+      return svg(300, 150, 'Titik tengah kelas pertama 15.5 dan kelas terakhir 55.5, julat 40. Kuartil pertama 32, kuartil ketiga 47, julat antara kuartil 15', ln(8, 66, 294, 66, { w: 1.8 }) + [15.5, 25.5, 35.5, 45.5, 55.5].map((v, i) => ln(X(v), 61, X(v), 71, { w: 1.6 }) + tk(X(v), 87, v, { z: 13, b: i % 4 ? 600 : 800, c: i % 4 ? G : M })).join('') + panah(X(15.5), 30, X(55.5), 30, { c: M, dua: 1, w: 2.2 }) + tk(150, 20, 'julat = 55.5 − 15.5 = 40', { z: 15, b: 800, c: M }) + `<rect x="${X(32)}" y="48" width="${X(47) - X(32)}" height="18" fill="${H}" fill-opacity=".35" stroke="${H}"/>` + tk(X(32), 106, 'Q₁ = 32', { z: 13, b: 800, c: H, a: 'middle' }) + tk(X(47), 106, 'Q₃ = 47', { z: 13, b: 800, c: H }) + tk(150, 128, 'julat antara kuartil', { z: 14, b: 800, c: H }) + tk(150, 146, '47 − 32 = 15', { z: 15, b: 800, c: H }));
+    },
+    minJadual() {
+      return svg(300, 184, 'Titik tengah 5.5, 15.5, 25.5 dengan kekerapan 2, 5, 3. Hasil tambah f 10, hasil tambah fx 165, min 16.5', jadual(4, 4, [74, 78, 50, 90], 26, [['Kelas', 'x', 'f', 'fx'], ['1–10', '5.5', '2', '11'], ['11–20', '15.5', '5', '77.5'], ['21–30', '25.5', '3', '76.5'], ['Jumlah', '', ['10', O], ['165', M]]]) + tk(92, 164, 'x̄ =', { z: 17, b: 800 }) + pec(136, 159, `<tspan fill="${M}">165</tspan>`, `<tspan fill="${O}">10</tspan>`, 36, { z: 16, b: 800 }) + kr(162, 164, '= 16.5', { z: 17, b: 800, c: H }));
+    },
+
+    // ---------- T5 Bab 8 Pemodelan ----------
+    duniaModel() {
+      return svg(300, 136, 'Masalah dunia sebenar ditukar kepada model matematik, diselesaikan, kemudian jawapannya ditafsir semula', kt(4, 36, 112, 58, ['Dunia sebenar', 'simpan duit di bank'], O, { z: 14, z2: 12, b2: 600, c2: G, j: 20 }).replace('simpan duit di bank', 'simpanan bank') + kt(184, 36, 112, 58, ['Matematik', 'I = Prt'], H, { z: 15, z2: 16, c2: G, j: 24 }) + g('M60 34C80 2 220 2 238 26', { w: 2.4, c: M }) + panah(234, 20, 239, 34, { c: M, h: 8 }) + g('M240 96C220 128 80 128 62 104', { w: 2.4, c: B }) + panah(66, 110, 61, 96, { c: B, h: 8 }) + tk(150, 30, 'tukar', { z: 14, b: 800, c: M }) + tk(150, 112, 'tafsir jawapan', { z: 14, b: 800, c: B }));
+    },
+    biasaTerbuka() {
+      return svg(300, 150, 'Soalan biasa: semua maklumat ada, satu jawapan. Soalan terbuka: maklumat tidak cukup, perlu andaian', kt(4, 4, 140, 34, 'Soalan biasa', H, { z: 15 }) + kt(156, 4, 140, 34, 'Soalan terbuka', M, { z: 15 }) + tk(74, 60, 'panjang = 5 m ✓', { z: 13, c: H, b: 700 }) + tk(74, 80, 'lebar = 3 m ✓', { z: 13, c: H, b: 700 }) + tk(74, 100, 'luas = ?', { z: 13, b: 800 }) + tk(226, 60, 'saiz tumpahan ?', { z: 13, c: M, b: 700 }) + tk(226, 80, 'bilangan kapal ?', { z: 13, c: M, b: 700 }) + tk(226, 100, 'berapa lama?', { z: 13, b: 800 }) + tk(74, 128, 'terus kira', { z: 14, b: 800, c: H }) + tk(226, 128, 'buat andaian dahulu', { z: 13.5, b: 800, c: M }) + ln(150, 48, 150, 134, { p: '4 5', w: 1.3 }) + tk(74, 146, 'satu jawapan', { z: 13 }) + tk(226, 146, 'guna pemodelan', { z: 13 }));
+    },
+    enamKomponen() {
+      const b = (x, y, n, a, c) => kt(x, y, 92, 44, [n, a], c, { z: 14, z2: 13, j: 16, b2: 700, c2: G, f: .14 });
+      return svg(300, 170, 'Aliran 6 komponen: masalah, andaian, kira, semak, murnikan, lapor. Selepas murnikan, ulang semula dari andaian', b(2, 4, '1', 'Masalah', M) + b(104, 4, '2', 'Andaian', O) + b(206, 4, '3', 'Kira', H) + b(206, 82, '4', 'Semak', B) + b(104, 82, '5', 'Murnikan', '#6a3d9a') + kt(2, 82, 92, 44, ['6', 'Lapor'], G, { z: 14, z2: 13, j: 16, b2: 700, c2: G, f: .14 }) + panah(95, 26, 103, 26, { h: 6 }) + panah(197, 26, 205, 26, { h: 6 }) + panah(252, 50, 252, 80, { h: 7 }) + panah(205, 104, 197, 104, { h: 6 }) + panah(150, 80, 150, 50, { h: 7, c: '#6a3d9a', p: '5 4' }) + kr(156, 70, 'ulang', { z: 12.5, b: 800, c: '#6a3d9a' }) + g('M252 128V148H48V136', { w: 2 }) + panah(48, 140, 48, 128, { h: 7 }) + tk(150, 165, 'jika sudah masuk akal, terus lapor', { z: 13, b: 700 }));
+    },
+    andaianUbah() {
+      return svg(300, 138, 'Contoh faedah mudah. Andaian: kadar faedah tetap, harga komputer tidak berubah. Pemboleh ubah: I, P, r, t', tk(150, 16, 'Contoh: menyimpan untuk komputer', { z: 13.5, b: 800 }) + `<rect x="4" y="26" width="142" height="106" rx="9" fill="${O}" fill-opacity=".1" stroke="${O}"/><rect x="154" y="26" width="142" height="106" rx="9" fill="${H}" fill-opacity=".1" stroke="${H}"/>` + tk(75, 48, 'Andaian', { z: 15, b: 800, c: O }) + tk(75, 72, 'kadar faedah', { z: 13 }) + tk(75, 88, 'tidak berubah', { z: 13 }) + tk(75, 108, 'harga komputer', { z: 13 }) + tk(75, 124, 'tidak berubah', { z: 13 }) + tk(225, 48, 'Pemboleh ubah', { z: 15, b: 800, c: H }) + ['I = faedah', 'P = prinsipal', 'r = kadar faedah', 't = masa'].map((s, i) => kr(172, 70 + i * 18, s, { z: 13 })).join(''));
+    },
+    semakMurni() {
+      return svg(300, 166, 'Semak: masuk akal? Ya, lapor. Tidak, murnikan andaian dan kira semula', kt(90, 4, 120, 32, 'Jawapan', B, { z: 15 }) + panah(150, 38, 150, 52, { h: 6 }) + g('M150 54L222 82L150 110L78 82Z', { c: O, f: O, fo: .14, w: 2.2 }) + tk(150, 88, 'Masuk akal?', { z: 14, b: 800, c: O }) + panah(110, 98, 80, 128, { c: H, h: 7 }) + panah(190, 98, 220, 128, { c: M, h: 7 }) + tk(74, 114, 'Ya', { z: 14, b: 800, c: H }) + tk(232, 114, 'Tidak', { z: 14, b: 800, c: M }) + kt(10, 130, 120, 32, 'Lapor', H, { z: 15 }) + kt(170, 130, 126, 32, 'Murnikan', M, { z: 15 }) + g('M296 146H298V20H214', { c: M, w: 2, p: '5 4' }) + panah(222, 20, 212, 20, { c: M, h: 7 }) + tk(262, 14, 'ulang', { z: 13, b: 800, c: M }));
     },
   };
   window.NOTA_RAJAH = Object.assign(window.NOTA_RAJAH || {}, R);

@@ -36,7 +36,9 @@
     t = t.replace(PCH, (m, p, a, b) => bukanPch(a, b) ? m : p + simpan('<span class="n-pc" role="math" aria-label="' + esc(a + ' per ' + b) + '"><span>' + esc(kupas(a)) + '</span><i>/</i><span>' + esc(kupas(b)) + '</span></span>'));
     // "A = matriks" kekal sebaris: pelayar boleh memutuskan baris di tepi matriks atau pecahan walaupun ada ruang tetap
     const h = esc(rapat(t));
-    return (sim.length ? h.split(' ').map(w => { const n = (w.match(PUA) || []).length; return n && n < 4 && w.length > 1 && w.length < 34 ? '<span class="n-rp">' + w + '</span>' : w; }).join(' ') : h).replace(PUA, c => sim[c.charCodeAt(0) - 0xE000]);
+    return (sim.length ? h.split(' ').map(w => { const n = (w.match(PUA) || []).length; return n && n < 4 && w.length > 1 && w.length < 34 ? '<span class="n-rp">' + w + '</span>' : w; }).join(' ') : h).replace(PUA, c => sim[c.charCodeAt(0) - 0xE000])
+      // ∣a∣: garis tegak dilukis sebagai sempadan supaya tidak nampak seperti huruf l
+      .replace(/∣([^∣<]{1,8})∣/g, (m, x) => `<span role="math" aria-label="${/^[A-Z]$/.test(x) ? 'penentu' : 'nilai mutlak'} ${x}" style="border:solid;border-width:0 1.7px;padding:0 .2em;margin:0 .14em;white-space:nowrap">${x}</span>`);
   };
   // (ad − bc) di bawah garis pecahan tidak perlukan kurungan
   const kupas = a => { const m = a.match(/^\(([^()]*)\)$/); return m ? m[1] : a; };
@@ -108,7 +110,7 @@
     s = s.replace(/½/g, ' setengah ').replace(/¼/g, ' suku ').replace(/¾/g, ' tiga suku ').replace(/⅓/g, ' satu pertiga ');
     s = s.replace(/(\d+)\/(\d+)/g, '$1 per $2').replace(/([\d)])\/(?=[\d(√]|[A-Za-zΣ](?![A-Za-z]))/g, '$1 per ').replace(/(^|[^A-Za-z])([A-Za-z])\/(?=[\d(√]|[A-Za-z](?![A-Za-z]))/g, '$1$2 per ');
     s = s.replace(/(\d)\.(\d)/g, '$1 perpuluhan $2');
-    const R = [['∣([^∣]+)∣', ' nilai mutlak $1 '], ['√', ' punca kuasa dua '], ['∝', ' berubah dengan '], ['×', ' darab '], ['÷', ' bahagi '],
+    const R = [['∣([A-Z])∣', ' penentu $1 '], ['∣([^∣]+)∣', ' nilai mutlak $1 '], ['√', ' punca kuasa dua '], ['∝', ' berubah dengan '], ['×', ' darab '], ['÷', ' bahagi '],
       ['≠', ' tidak sama dengan '], ['≤', ' kurang daripada atau sama dengan '], ['≥', ' lebih daripada atau sama dengan '],
       [' < ', ' kurang daripada '], [' > ', ' lebih daripada '], ['→', ', '], ['∴', ' maka '], ['∩', ' persilangan '], ['∪', ' kesatuan '],
       ['′', ' pelengkap '], ['ξ', ' set semesta '], ['∅', ' set kosong '], ['Σ', ' hasil tambah '], ['x̄', ' min '], ['σ', ' sigma '],
