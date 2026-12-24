@@ -106,7 +106,7 @@
     s = s.replace(/km\/j/g, ' kilometer sejam').replace(/m\/s/g, ' meter sesaat').replace(/cm²|cm kuasa dua/g, ' sentimeter persegi')
       .replace(/(\d) ?m kuasa dua/g, '$1 meter persegi');
     s = s.replace(/½/g, ' setengah ').replace(/¼/g, ' suku ').replace(/¾/g, ' tiga suku ').replace(/⅓/g, ' satu pertiga ');
-    s = s.replace(/(\d+)\/(\d+)/g, '$1 per $2').replace(/([\d)])\/(?=[\d(])/g, '$1 per ');
+    s = s.replace(/(\d+)\/(\d+)/g, '$1 per $2').replace(/([\d)])\/(?=[\d(√]|[A-Za-zΣ](?![A-Za-z]))/g, '$1 per ').replace(/(^|[^A-Za-z])([A-Za-z])\/(?=[\d(√]|[A-Za-z](?![A-Za-z]))/g, '$1$2 per ');
     s = s.replace(/(\d)\.(\d)/g, '$1 perpuluhan $2');
     const R = [['∣([^∣]+)∣', ' nilai mutlak $1 '], ['√', ' punca kuasa dua '], ['∝', ' berubah dengan '], ['×', ' darab '], ['÷', ' bahagi '],
       ['≠', ' tidak sama dengan '], ['≤', ' kurang daripada atau sama dengan '], ['≥', ' lebih daripada atau sama dengan '],

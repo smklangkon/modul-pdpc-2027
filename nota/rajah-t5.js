@@ -324,4 +324,5 @@
     }
   };
   window.NOTA_RAJAH = Object.assign(window.NOTA_RAJAH || {}, R);
+  window.NOTA_RJ = { G, r1, svg, tk, g, ln, poli, garis, titik, panah, lengkok, paksi, sengkang, sudut, kurung, keluk, pec };
 })();
