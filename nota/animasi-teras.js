@@ -7,7 +7,7 @@
   const nm = n => String(Math.round(n * 100) / 100).replace('-', '−');
 
   function teras(el, N, K, mula) {
-    const kaya = s => N.fx(String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), lamban = matchMedia('(prefers-reduced-motion: reduce)');
+    const kaya = s => N.fx(String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/⟪(.+?)\|(.+?)⟫/g, '<span class="n-pc" role="math" aria-label="$1 per $2"><span>$1</span><i>/</i><span>$2</span></span>'), lamban = matchMedia('(prefers-reduced-motion: reduce)');
     const st = { tab: mula || K.tab[0][0], suara: true, main: false, semua: false, i: 0, u: 0, kes: {}, z: {}, cam: { sus: [], n: 0, betul: 0, jawab: null } };
     for (const [t, a] of Object.entries(K.kes)) { st.kes[t] = 0; st.z[t] = { ...a[0].z }; }
     let A = null, raf = 0, lama = 0, tahan = 0, kap = '';
@@ -31,7 +31,7 @@
       garis.value = Math.round((st.i + st.u) / A.F.length * 1000);
       if (k !== kap) { kap = k; $('.tx-kap small').textContent = A.tajuk || `Langkah ${st.i + 1} daripada ${A.F.length}`; $('.tx-kap p').innerHTML = kaya(f.c); }
     }
-    const sebut = s => (K.sebut ? K.sebut(s) : s).replace(/\*\*/g, '').replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1').replace(/−½/g, 'negatif setengah').replace(/(^|[\s(=])−(?=\d)/g, '$1negatif ');
+    const pecah = s => String(s).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2'), sebut = s => (K.sebut ? K.sebut(pecah(s)) : pecah(s)).replace(/\*\*/g, '').replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1').replace(/−½/g, 'negatif setengah').replace(/(^|[\s(=])−(?=\d)/g, '$1negatif ');
     const bicara = () => { if (st.suara) N.cakap([{ t: sebut(A.F[st.i].c) }]); };
     const bercakap = () => st.suara && 'speechSynthesis' in window && speechSynthesis.speaking;
     function detik(t) {

@@ -25,7 +25,7 @@
   function kesan(t, z) {
     const P = satah([-5.5, 5.5], [-9, 9]), asas = { a: t === 'a' ? 1 : z.a, b: t === 'b' ? 0 : z.b, c: t === 'c' ? 0 : z.c }, [h, k] = puncak(z), v = z[t], Fz = [{ c: `Mula dengan **f (x) = ${fx(asas)}**.`, d: 2200 }];
     if (t === 'a') Fz.push({ c: v === 1 ? '**a = 1**: graf tidak berubah.' : v < 0 ? `**a = ${p5(v)}** ialah negatif. Graf **terbalik** menjadi bentuk sedih, ∩.` : `**a = ${p5(v)}**: lengkok menjadi lebih **${v > 1 ? 'sempit' : 'lebar'}**.`, d: 3400 }, { c: `a ${v > 0 ? 'positif, graf senyum ∪ dan ada titik **minimum**' : 'negatif, graf sedih ∩ dan ada titik **maksimum**'}.${Math.abs(v) === 1 ? '' : ` Berbanding ${v < 0 ? '−x²' : 'x²'}, lengkoknya lebih ${Math.abs(v) > 1 ? 'sempit' : 'lebar'}.`}`, d: 2400 });
-    if (t === 'b') Fz.push({ c: v === 0 ? '**b = 0**: graf tidak beranjak. Paksi simetri ialah **paksi-y**.' : `**b = ${nm(v)}**: graf bergerak. Paksi simetri berpindah ke **${h < 0 ? 'kiri' : 'kanan'}** paksi-y.`, d: 3400 }, { c: `Paksi simetri: x = −b ÷ 2a = ${nm(-v)} ÷ ${kr(2 * z.a)} = **${nm(h)}**. Titik ${namaP(z)} ialah **${kd(h, k)}**.`, d: 3000 });
+    if (t === 'b') Fz.push({ c: v === 0 ? '**b = 0**: graf tidak beranjak. Paksi simetri ialah **paksi-y**.' : `**b = ${nm(v)}**: graf bergerak. Paksi simetri berpindah ke **${h < 0 ? 'kiri' : 'kanan'}** paksi-y.`, d: 3400 }, { c: `Paksi simetri: x = ⟪−b|2a⟫ = ⟪${nm(-v)}|${nm(2 * z.a)}⟫ = **${nm(h)}**. Titik ${namaP(z)} ialah **${kd(h, k)}**.`, d: 3000 });
     if (t === 'c') Fz.push({ c: v === 0 ? '**c = 0**: graf melalui asalan O.' : `**c = ${nm(v)}**: seluruh graf bergerak **${Math.abs(v)} unit ke ${v > 0 ? 'atas' : 'bawah'}**. Bentuknya tidak berubah.`, d: 3000 }, { c: `Pintasan-y ialah **${nm(v)}**, iaitu titik **(0, ${nm(v)})**. Tengok nombor yang tiada x!`, d: 2400 });
     return { F: Fz, z, label: 'Graf f(x) = ' + fx(z), atas: i => i ? ATAS(z)(i, t) : ATAS(asas)(i, ''), lukis: (i, u) => {
       const m = i > 1 ? 1 : i === 1 ? lembut(u) : 0, q = { ...z, [t]: asas[t] + (v - asas[t]) * m }; let s = P.s;
@@ -54,7 +54,7 @@
       { k: 'a', c: `**Langkah 1, bentuk.** a = ${nm(z.a)}, ${z.a > 0 ? 'positif. Graf senyum **∪**' : 'negatif. Graf sedih **∩**'}.`, d: 2600 },
       { k: 'c', c: `**Langkah 2, pintasan-y.** c = ${nm(z.c)}. Tanda titik **(0, ${nm(z.c)})**.`, d: 2400 },
       tambahan ? { k: 'x', c: `**Langkah 3, titik lain.** Graf tidak memotong paksi-x, jadi pilih x = ${x2}: f (${x2}) = ${nm(F(z, x2))}. Tanda **${kd(x2, F(z, x2))}**.`, d: 3200 } : { k: 'x', c: `**Langkah 3, pintasan-x.** ${fx(z)} = 0, ${z.fk} = 0. ${r.length === 2 ? `x = **${nm(r[0])}** atau x = **${nm(r[1])}**` : `x = **${nm(r[0])}** sahaja`}.`, d: 3400 },
-      { k: 's', c: `**Langkah 4, titik ${namaP(z)}.** x = −b ÷ 2a = **${nm(h)}**. Titiknya **${kd(h, k)}**.`, d: 2800 },
+      { k: 's', c: `**Langkah 4, titik ${namaP(z)}.** x = ⟪−b|2a⟫ = **${nm(h)}**. Titiknya **${kd(h, k)}**.`, d: 2800 },
       { k: 'g', c: 'Sambung semua titik dengan **lengkung licin**. Jangan guna pembaris!', d: 3400 }];
     return { F: Fz, z, label: 'Melakar graf f(x) = ' + fx(z), atas: i => ATAS(z)(i, ['a', 'c', '', 'b'][i]), lukis: (i, u) => {
       const g = n => i > n ? 1 : i === n ? sel(u, .1, .5) : 0; let s = P.s;

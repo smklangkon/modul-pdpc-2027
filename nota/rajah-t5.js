@@ -30,6 +30,13 @@
 
   // Data ogif dan histogram: kelas 11–20 (2), 21–30 (5), 31–40 (3)
 
+  // T4 Bab 2: bentuk lazim asas 5. atas = nombor kecil [teks, lajur], potong = palang pada digit yang dipinjam
+  const lazim = (label, atas, A, op, B, C, nota, potong) => {
+    const X = i => 58 + i * 38, H = '#0f6e6a', b = (y, D, o) => D.map((d, i) => tk(X(i), y, d, { z: 23, b: 800, ...o })).join('');
+    return svg(300, 146, label, atas.map(([t, i]) => tk(X(i), 18, t, { z: 14, b: 800, c: CC })).join('') + b(48, A) + (potong ? [0, 1, 2].map(i => ln(X(i) - 9, 48, X(i) + 9, 32, { c: CC, w: 1.8 })).join('') : '') + b(82, B) + tk(24, 82, op, { z: 23, b: 800 }) + tk(158, 52, '5', { z: 13, b: 700 }) + tk(158, 86, '5', { z: 13, b: 700 })
+      + ln(12, 94, 168, 94) + b(122, C, { c: H }) + tk(158, 126, '5', { z: 13, b: 700, c: H }) + tk(188, 34, 'Lajur kanan:', { a: 'start', z: 14, b: 800, c: CC }) + nota.flat().map((t, i) => tk(188, 56 + i * 21, t, { a: 'start', z: 15, b: 700 })).join(''));
+  };
+
   const R = {
     // ---------- T4 Bab 1 Paksi simetri: y = x² − 6x + 5 dan y = −x² + 6x − 5, punca 1 dan 5, paksi x = 3 ----------
     paksiSimetri() {
@@ -80,6 +87,42 @@
         + ln(X(3), Y(6), X(3), Y(-4.6), { c: H, p: '6 5' }) + keluk(x => x * x - 6 * x + 5, -.3, 6.3, X, Y, { c: CC, w: 3.6 })
         + [[0, 5], [1, 0], [5, 0], [3, -4]].map(([x, y]) => titik(X(x), Y(y), 5.5, H)).join('')
         + tk(X(0) + 13, Y(5) + 3, '(0, 5)', { ...o, a: 'start' }) + tk(X(1) + 10, Y(0) - 9, '1', o) + tk(X(5) - 10, Y(0) - 9, '5', o) + tk(X(3), Y(-4) + 25, '(3, −4)', o) + tk(X(3), Y(6) - 7, 'y = x² − 6x + 5', { ...o, z: 15, c: CC }));
+    },
+    // ---------- T4 Bab 2 Asas nombor ----------
+    digitAsas() {
+      const W = ['#8c1d2c', '#0f6e6a', '#a35a00', '#2f56a6'];
+      return svg(300, 138, 'Asas 2 guna digit 0 dan 1. Asas 5 guna 0 hingga 4. Asas 8 guna 0 hingga 7. Asas 10 guna 0 hingga 9', [2, 5, 8, 10].map((b, i) => { const y = 6 + i * 33; let s = tk(2, y + 19, 'Asas ' + b, { a: 'start', b: 800, c: W[i] }); for (let d = 0; d < b; d++) s += `<rect x="${66 + d * 23.2}" y="${y}" width="21" height="27" rx="5" fill="${W[i]}" fill-opacity="${d === b - 1 ? 1 : .14}" stroke="${W[i]}" stroke-width="1.4"/>` + tk(76.5 + d * 23.2, y + 19, d, { b: 800, c: d === b - 1 ? '#fff' : G }); return s; }).join(''));
+    },
+    nilaiTempat5() { // blok asas 5: 25, 5, 1
+      const kotak = (x, y, l, t) => { let s = ''; for (let i = 0; i < l; i++) for (let j = 0; j < t; j++) s += `<rect x="${x + i * 14}" y="${y + j * 14}" width="14" height="14" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.5"/>`; return s; };
+      const L = [[62, '5²', '25'], [160, '5¹', '5'], [246, '5⁰', '1']];
+      return svg(300, 148, 'Blok asas 5: 5 kuasa 2 ialah 25 petak, 5 kuasa 1 ialah 5 petak, 5 kuasa 0 ialah 1 petak. Setiap tempat 5 kali ganda tempat di kanannya', kotak(27, 8, 5, 5) + kotak(153, 8, 1, 5) + kotak(239, 64, 1, 1)
+        + L.map(([x, a, b]) => tk(x, 104, a, { z: 19, b: 800, c: CC }) + tk(x, 124, '= ' + b, { z: 16, b: 800 })).join('') + panah(232, 134, 176, 134, { h: 6, c: '#0f6e6a' }) + tk(204, 146, '× 5', { z: 13, b: 800, c: '#0f6e6a' }) + panah(146, 134, 78, 134, { h: 6, c: '#0f6e6a' }) + tk(112, 146, '× 5', { z: 13, b: 800, c: '#0f6e6a' }));
+    },
+    keAsas10() { // 132₅ = 42
+      const X = [128, 194, 260], H = '#0f6e6a', b = (y, n, A, o) => tk(4, y, n, { a: 'start', z: 13, b: 700 }) + A.map((v, i) => tk(X[i], y, v, { z: 18, b: 800, ...o })).join('');
+      return svg(300, 156, '132 asas 5: 1 darab 25, 3 darab 5, 2 darab 1, jumlah 42', `<rect x="96" y="4" width="198" height="94" rx="8" stroke="${G}" stroke-width="1.6"/>` + ln(161, 4, 161, 98, { w: 1.4 }) + ln(227, 4, 227, 98, { w: 1.4 }) + ln(96, 34, 294, 34, { w: 1.4 }) + ln(96, 66, 294, 66, { w: 1.4 })
+        + b(25, 'Nilai tempat', [25, 5, 1], { c: H }) + b(56, 'Digit', [1, 3, 2], { c: CC }) + b(88, 'Darab', [25, 15, 2]) + tk(194, 122, '25 + 15 + 2 = 42', { z: 18, b: 800 }) + tk(194, 148, '132₅ = 42₁₀', { z: 18, b: 800, c: CC }));
+    },
+    bahagiBaki() { // 42 → 132₅
+      const R = [[42, null], [8, 2], [1, 3], [0, 1]], H = '#0f6e6a', y = i => 40 + i * 32;
+      return svg(300, 180, '42 dibahagi 5 berulang kali: baki 2, 3, 1. Baca dari bawah ke atas: 132 asas 5', tk(172, 16, 'baki', { z: 14, b: 800, c: CC }) + R.map(([n, b], i) => (i < 3 ? tk(70, y(i), '5', { z: 18, b: 700, c: H }) + g(`M86 ${y(i) - 18}V${y(i) + 8}H142`, { w: 1.8 }) : '') + tk(116, y(i), n, { z: 19, b: 800 }) + (b === null ? '' : tk(172, y(i), b, { z: 19, b: 800, c: CC }))).join('')
+        + panah(200, y(3), 200, y(1) - 18, { c: CC, w: 2.6 }) + tk(212, y(2) - 4, 'baca dari', { a: 'start', z: 14, b: 700 }) + tk(212, y(2) + 14, 'bawah', { a: 'start', z: 14, b: 700 }) + tk(150, 172, '42₁₀ = 132₅', { z: 18, b: 800, c: CC }));
+    },
+    singgah10() { // 43₆ → 27 → 102₅
+      const k = (x, w, a, b, c) => `<rect x="${x}" y="30" width="${w}" height="54" rx="10" fill="${c}" fill-opacity=".12" stroke="${c}"/>` + tk(x + w / 2, 53, a, { z: 19, b: 800, c }) + tk(x + w / 2, 74, b, { z: 13, b: 700 });
+      return svg(300, 112, '43 asas 6 ditukar kepada 27 asas 10, kemudian kepada 102 asas 5', k(2, 70, '43₆', 'asas 6', '#0f6e6a') + k(115, 70, '27₁₀', 'asas 10', '#8c1d2c') + k(228, 70, '102₅', 'asas 5', '#a35a00') + panah(76, 57, 111, 57) + panah(189, 57, 224, 57) + tk(94, 20, 'darab, tambah', { z: 13, b: 700 }) + tk(207, 104, 'bahagi, baki', { z: 13, b: 700 }));
+    },
+    duaKeLapan() { // 101110₂ = 56₈
+      const D = [1, 0, 1, 1, 1, 0], N = [4, 2, 1, 4, 2, 1], X = i => 38 + i * 38 + (i > 2 ? 34 : 0);
+      return svg(300, 156, '101110 asas 2 dikumpul tiga-tiga: 101 ialah 5 dan 110 ialah 6, jadi 56 asas 8', D.map((d, i) => { const c = i < 3 ? '#0f6e6a' : '#8c1d2c'; return tk(X(i), 16, N[i], { z: 14, b: 700 }) + `<rect x="${X(i) - 16}" y="24" width="32" height="36" rx="6" fill="${c}" fill-opacity="${d ? .2 : .05}" stroke="${c}"/>` + tk(X(i), 49, d, { z: 20, b: 800, c }); }).join('')
+        + [[1, '4 + 1 = 5', '#0f6e6a'], [4, '4 + 2 = 6', '#8c1d2c']].map(([i, t, c]) => g(`M${X(i) - 52} 68v8H${X(i) + 52}v-8`, { c, w: 2 }) + tk(X(i), 98, t, { z: 18, b: 800, c })).join('') + tk(150, 138, '101110₂ = 56₈', { z: 20, b: 800 }));
+    },
+    tambahAsas() { // 234₅ + 143₅ = 432₅
+      return lazim('234₅ tambah 143₅ sama dengan 432₅, dengan 1 dibawa ke kiri dua kali', [['1', 0], ['1', 1]], [2, 3, 4], '+', [1, 4, 3], [4, 3, 2], [['4 + 3 = 7', '7 = 12₅'], ['tulis 2,', 'bawa 1']]);
+    },
+    tolakAsas() { // 432₅ − 143₅ = 234₅
+      return lazim('432₅ tolak 143₅ sama dengan 234₅, dengan meminjam 5 dua kali', [['3', 0], ['2+5', 1], ['2+5', 2]], [4, 3, 2], '−', [1, 4, 3], [2, 3, 4], [['2 tak cukup,', 'pinjam 5'], ['2 + 5 = 7', '7 − 3 = 4']], true);
     },
     // ---------- Bab 1 Ubahan ----------
     ubahLangsung() { // roti: 2 → RM4, 4 → RM8
