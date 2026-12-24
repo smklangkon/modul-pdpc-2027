@@ -7,7 +7,11 @@
   const nm = n => String(Math.round(n * 100) / 100).replace('-', '−');
 
   function teras(el, N, K, mula) {
-    const kaya = s => N.fx(String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/⟪(.+?)\|(.+?)⟫/g, '<span class="n-pc" role="math" aria-label="$1 per $2"><span>$1</span><i>/</i><span>$2</span></span>'), lamban = matchMedia('(prefers-reduced-motion: reduce)');
+    // pcn: ⟪atas|bawah⟫ → pecahan bertingkat. pch: juga nombor/nombor (kecuali nisbah seperti 75/25)
+    const min = s => s.replace(/x\u0304/g, '<span role="math" aria-label="min" style="display:inline-block;line-height:.62;border-top:.08em solid">x</span>');
+    const pcn = s => String(s).split(/(⟪.+?⟫)/).map(z => { const m = z.match(/^⟪(.+?)\|(.+?)⟫$/); return m ? `<span class="n-pc" role="math" aria-label="${m[1].replace(/x\u0304/g, 'min')} per ${m[2]}"><span>${min(m[1])}</span><i>/</i><span>${min(m[2])}</span></span>` : min(z); }).join('');
+    const pch = s => pcn(String(s).replace(/(^|[^\w.,/⟪|])(\d+(?:[\u00a0.]\d+)*)\/(\d+(?:[\u00a0.]\d+)*)(?![\w/])/g, (m, p, a, b) => +a + +b === 100 ? m : `${p}⟪${a}|${b}⟫`));
+    const kaya = s => pch(N.fx(String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')), lamban = matchMedia('(prefers-reduced-motion: reduce)');
     const st = { tab: mula || K.tab[0][0], suara: true, main: false, semua: false, i: 0, u: 0, kes: {}, z: {}, cam: { sus: [], n: 0, betul: 0, jawab: null } };
     for (const [t, a] of Object.entries(K.kes)) { st.kes[t] = 0; st.z[t] = { ...a[0].z }; }
     let A = null, raf = 0, lama = 0, tahan = 0, kap = '';
@@ -26,7 +30,7 @@
 
     function lukis() {
       svg.innerHTML = A.lukis(st.i, st.u);
-      const at = A.atas ? A.atas(st.i, st.u) : ''; if ($('.tx-pers')._h !== at) { $('.tx-pers')._h = at; $('.tx-pers').innerHTML = at; }
+      const at = A.atas ? A.atas(st.i, st.u) : ''; if ($('.tx-pers')._h !== at) { $('.tx-pers')._h = at; $('.tx-pers').innerHTML = pch(at); }
       const f = A.F[st.i], k = st.i + '|' + f.c;
       garis.value = Math.round((st.i + st.u) / A.F.length * 1000);
       if (k !== kap) { kap = k; $('.tx-kap small').textContent = A.tajuk || `Langkah ${st.i + 1} daripada ${A.F.length}`; $('.tx-kap p').innerHTML = kaya(f.c); }
@@ -70,9 +74,9 @@
     function pilih(i) { st.kes[st.tab] = i; st.z[st.tab] = { ...K.kes[st.tab][i].z }; bina('mula'); }
     function panelKuiz() {
       const c = st.cam, q = c.q;
-      let h = `<div class="tx-pilih">${q.opsi.map((o, i) => `<button type="button" data-j="${i}"${c.jawab !== null ? ' disabled' : ''} class="${c.jawab !== null ? (i === q.betul ? 'ok' : i === c.jawab ? 'no' : '') : ''}">${o}</button>`).join('')}</div>`;
-      if (c.jawab !== null) h += `<div class="tx-hasil ${c.jawab === q.betul ? 'ok' : 'no'}"><b>${c.jawab === q.betul ? '🎉 Betul!' : '❌ Jawapan: ' + q.opsi[q.betul]}</b> ${kaya(q.sebab)}</div><button type="button" class="tx-lagi" data-a="lagi">${c.n < K.kuiz.length ? 'Soalan seterusnya' : 'Main semula'}</button>`;
-      return h + K.kunci + `<p class="tx-nota">Skor: <b>${c.betul}</b> / ${c.n - (c.jawab !== null ? 0 : 1)}</p>`;
+      let h = `<div class="tx-pilih">${q.opsi.map((o, i) => `<button type="button" data-j="${i}"${c.jawab !== null ? ' disabled' : ''} class="${c.jawab !== null ? (i === q.betul ? 'ok' : i === c.jawab ? 'no' : '') : ''}">${pch(o)}</button>`).join('')}</div>`;
+      if (c.jawab !== null) h += `<div class="tx-hasil ${c.jawab === q.betul ? 'ok' : 'no'}"><b>${c.jawab === q.betul ? '🎉 Betul!' : '❌ Jawapan: ' + pch(q.opsi[q.betul])}</b> ${kaya(q.sebab)}</div><button type="button" class="tx-lagi" data-a="lagi">${c.n < K.kuiz.length ? 'Soalan seterusnya' : 'Main semula'}</button>`;
+      return h + pcn(K.kunci) + `<p class="tx-nota">Skor: <b>${c.betul}</b> / ${c.n - (c.jawab !== null ? 0 : 1)}</p>`;
     }
     function bina(mod) {
       jeda(); const t = st.tab, kuiz = t === 'cam', c = st.cam;
@@ -86,7 +90,7 @@
       svg.setAttribute('aria-label', A.label || K.tajuk);
       $('.tx-kawal').hidden = kuiz && c.jawab === null;
       el.querySelectorAll('.tx-tab').forEach(b => { const on = b.dataset.k === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-      galeri(); $('.tx-panel').innerHTML = kuiz ? panelKuiz() : K.panel(t, st.z[t], A, B); lukis(); butang();
+      galeri(); $('.tx-panel').innerHTML = kuiz ? panelKuiz() : pcn(K.panel(t, st.z[t], A, B)); lukis(); butang();
     }
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset, c = st.cam;

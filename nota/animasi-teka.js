@@ -8,7 +8,7 @@
       b: ["f (x) = x² + 4x. Paksi simetrinya pergi ke…",["kiri paksi-y","kanan paksi-y","tidak bergerak"],"a dan b **sama tanda**, jadi paksi simetri ke **kiri**: x = −2."],
       c: ["c = 3. Graf memotong paksi-y pada…",["3","0","−3"],"Bila x = 0, tinggal **c** sahaja. Pintasan-y ialah 3."],
       punca: ["Di punca, nilai y ialah…",["0","1","paling tinggi"],"Punca ialah tempat graf memotong **paksi-x**, iaitu y = 0."],
-      lakar: ["x² − 4x + 3. Apakah bentuk grafnya?",["Senyum ∪","Masam ∩","Garis lurus"],"a = 1, iaitu **positif**. Positif, graf senyum!"]
+      lakar: ["x² − 4x + 3. Apakah bentuk grafnya?",["Senyum ∪","Sedih ∩","Garis lurus"],"a = 1, iaitu **positif**. Positif, graf senyum!"]
     },
     asas: {
       nilai: ["Nilai tempat asas dua, dari kanan, ialah…",["1, 2, 4, 8, 16","1, 10, 100, 1 000","2, 4, 6, 8, 10"],"Setiap langkah ke kiri **didarab 2**."],
@@ -22,7 +22,7 @@
       majmuk: ["p benar, q palsu. \"p dan q\" ialah…",["palsu","benar","separuh benar"],"\"Dan\" perlukan **kedua-duanya benar**."],
       implikasi: ["Akas diperoleh dengan…",["menukar tempat p dan q","menafikan p dan q","membuang p"],"Akas: **tukar tempat** sahaja. \"Jika q, maka p.\""],
       hujah: ["Semua kucing suka tidur. Si Comot ialah kucing. Jadi…",["Comot suka tidur","Comot bukan kucing","tidak boleh disimpulkan"],"Comot berada **di dalam** bulatan kucing, jadi ia ikut sekali."],
-      induktif: ["1, 3, 5, 7, … Nombor seterusnya?",["9","8","11"],"Bertambah 2 setiap kali. Coraknya **2n + 1**."]
+      induktif: ["1, 3, 5, 7, … Nombor seterusnya?",["9","8","11"],"Bertambah 2 setiap kali. Coraknya **2n + 1**, dengan n = 0, 1, 2, 3, …"]
     },
     set: {
       persilangan: ["P ∩ Q ialah kawasan…",["bertindih sahaja","semua bulatan","luar bulatan"],"∩ bermaksud ada dalam **kedua-dua** set."],
@@ -49,12 +49,12 @@
       laju: ["Garis turun pada graf laju-masa bermaksud…",["makin perlahan","berpatah balik","menuruni bukit"],"Laju berkurang, tetapi kenderaan **masih ke hadapan**."],
       dua: ["Laju tetap. Graf laju-masa kelihatan seperti…",["garis mendatar","garis naik","lengkung"],"Nilainya tidak berubah, jadi garisnya **mendatar**."],
       luas: ["Laju 50 km/j selama 4 jam. Luas di bawah graf ialah…",["200 km","54 km","12.5 km"],"Luas = 4 × 50 = **200 km**, sama dengan jarak."],
-      purata: ["80 km dalam 1.5 jam. Laju purata ialah…",["80 ÷ 1.5","80 × 1.5","1.5 ÷ 80"],"**Jumlah jarak ÷ jumlah masa**. Masa berhenti pun dikira."]
+      purata: ["80 km dalam 1.5 jam. Laju purata ialah…",["⟪80|1.5⟫","80 × 1.5","⟪1.5|80⟫"],"Laju purata = ⟪jumlah jarak|jumlah masa⟫. Masa berhenti pun dikira."]
     },
     serakan: {
       julat: ["Apakah langkah pertama sebelum mencari median?",["Susun data","Tambah semua data","Cari min"],"**Susun dari kecil ke besar** dahulu."],
       sisihan: ["Sisihan piawai besar bermaksud data…",["berselerak jauh","rapat-rapat","semuanya besar"],"Sisihan piawai mengukur **jauhnya data daripada min**."],
-      jadual: ["5 orang, setiap orang baca 1 buku. fx = …",["5 × 1 = 5","5 + 1 = 6","1 ÷ 5 = 0.2"],"f × x: **bilangan orang × nilai**."],
+      jadual: ["5 orang, setiap orang baca 1 buku. fx = …",["5 × 1 = 5","5 + 1 = 6","⟪1|5⟫ = 0.2"],"f × x: **bilangan orang × nilai**."],
       banding: ["Kita pilih murid yang sisihan piawainya…",["lebih kecil","lebih besar","tidak penting"],"Lebih kecil bermaksud lebih **konsisten**."],
       kesan: ["Setiap data ditambah 2. Sisihan piawainya…",["tidak berubah","bertambah 2","didarab 2"],"Semua beranjak bersama. **Jarak antara data kekal**."]
     },
@@ -69,24 +69,24 @@
       proses: ["Apakah langkah pertama?",["Tetapkan matlamat","Terus berbelanja","Buat pinjaman"],"Tahu dahulu **mahu ke mana**."],
       aliran: ["Masuk RM4 000, keluar RM2 000. Aliran tunai ialah…",["RM2 000","−RM2 000","RM6 000"],"**Masuk − keluar**. Hasilnya positif, ada lebihan!"],
       pelan: ["Selepas menerima gaji, langkah pertama ialah…",["simpan dahulu","belanja dahulu","bayar makan kawan"],"**Simpan dahulu, baru belanja.**"],
-      simpan: ["Perlu RM1 500 dalam 6 bulan. Simpan sebulan…",["RM250","RM150","RM900"],"1 500 ÷ 6 = **250**."]
+      simpan: ["Perlu RM1 500 dalam 6 bulan. Simpan sebulan…",["RM250","RM150","RM900"],"⟪1 500|6⟫ = **250**."]
     },
     ubahan: {
       langsung: ["Pemberat didarab 2. Pemanjangan spring…",["didarab 2","dibahagi 2","tidak berubah"],"Naik **bersama-sama** dengan kadar yang sama."],
       songsang: ["Bilangan pekerja didarab 2. Masa menjadi…",["separuh","2 kali ganda","sama sahaja"],"Satu naik, satu **turun**. Hasil darabnya tetap."],
       satu: ["Selepas menulis y ∝ x, kita…",["tukar ∝ kepada = k","terus meneka y","tambah x dan y"],"y = **k**x. Kemudian ganti nilai untuk mencari k."],
-      banyak: ["I berubah secara langsung dengan p dan t. Tulis…",["I ∝ pt","I ∝ p + t","I ∝ p/t"],"Dua-dua langsung, jadi **didarab** bersama."]
+      banyak: ["I berubah secara langsung dengan p dan t. Tulis…",["I ∝ pt","I ∝ p + t","I ∝ ⟪p|t⟫"],"Dua-dua langsung, jadi **didarab** bersama."]
     },
     matriks: {
       tambah: ["1 (baris 1, lajur 1) + 5 (baris 1, lajur 1). Jawapan ditulis di…",["baris 1, lajur 1","baris 2, lajur 2","mana-mana petak"],"Unsur **sepadan** bertemu pasangannya di tempat yang sama."],
       skalar: ["2 × matriks 2 × 2. Berapa unsur yang didarab?",["4, semuanya","1 sahaja","2, baris atas"],"Jangan tinggal seorang pun. **Semua** didarab."],
       darab: ["Baris (1 2) bertemu lajur (5 6). Hasilnya…",["1×5 + 2×6 = 17","1×5 = 5","3 × 11 = 33"],"**Baris jabat tangan lajur**: darab berpasangan, kemudian tambah."],
-      songsang: ["A × A⁻¹ menjadi…",["matriks identiti, I","matriks sifar","A²"],"Sama seperti 5 × 1/5 = 1. Dalam matriks, \"1\" ialah **I**."],
+      songsang: ["A × A⁻¹ menjadi…",["matriks identiti, I","matriks sifar","A²"],"Sama seperti 5 × ⟪1|5⟫ = 1. Dalam matriks, \"1\" ialah **I**."],
       kaedah: ["AX = B. Untuk mencari X, letak apa di hadapan B?",["A⁻¹","A","B⁻¹"],"X = **A⁻¹**B. Tertibnya penting."]
     },
     insurans: {
       konsep: ["Siapa yang membayar premium?",["Pemegang polisi","Syarikat insurans","Hospital"],"Pemegang polisi bayar **premium**. Syarikat bayar **pampasan**."],
-      premium: ["RM100 000 ada berapa \"RM1 000\"?",["100","10","1 000"],"100 000 ÷ 1 000 = **100**. Kemudian darab dengan kadar."],
+      premium: ["RM100 000 ada berapa \"RM1 000\"?",["100","10","1 000"],"⟪100 000|1 000⟫ = **100**. Kemudian darab dengan kadar."],
       motor: ["Polisi manakah yang melindungi paling banyak?",["Komprehensif","Akta","Pihak ketiga"],"Komprehensif melindungi orang lain **dan kereta sendiri**."],
       tarif: ["NCD ialah…",["diskaun kerana tiada tuntutan","denda kerana kemalangan","cukai jalan"],"NCD: **No Claim Discount**."],
       deduktibel: ["Kerugian RM2 800, deduktibel RM300. Syarikat bayar…",["RM2 500","RM2 800","RM300"],"2 800 − 300 = **2 500**."],
@@ -109,7 +109,7 @@
     trigonometri: {
       bina: ["Selepas satu pusingan penuh 360°, nilai sin ialah…",["0","1","360"],"Balik ke **tempat asal**. sin 360° = 0."],
       a: ["y = 2 sin x. Berbanding sin x, grafnya…",["2 kali lebih tinggi","2 kali lebih rapat","beranjak 2 ke atas"],"a mengubah **amplitud** sahaja."],
-      b: ["y = sin 2x. Berapa kitaran dari 0° hingga 360°?",["2","1","4"],"b ialah **bilangan kitaran**. Tempoh = 360° ÷ 2."],
+      b: ["y = sin 2x. Berapa kitaran dari 0° hingga 360°?",["2","1","4"],"b ialah **bilangan kitaran**. Tempoh = ⟪360°|2⟫ = 180°."],
       c: ["y = sin x + 1. Nilai maksimumnya ialah…",["2","1","3"],"Semua titik naik 1 unit: 1 + 1 = **2**."],
       abc: ["y = 2 sin 2x. Nilai maksimum dan tempohnya…",["2 dan 180°","2 dan 360°","1 dan 180°"],"a = 2 memberi maksimum **2**. b = 2 memberi tempoh **180°**."]
     },
@@ -117,20 +117,20 @@
       histogram: ["Kelas 70–79. Sempadannya ialah…",["69.5 dan 79.5","70 dan 79","70.5 dan 78.5"],"Tolak **0.5** di bawah, tambah **0.5** di atas."],
       bentuk: ["Tinggi murid satu tingkatan. Palang paling tinggi di…",["tengah","hujung kiri","hujung kanan"],"Kebanyakan murid **sederhana tinggi**. Itulah bentuk loceng."],
       ogif: ["60 data. Median dibaca pada longgokan…",["30","15","60"],"Separuh daripada 60 ialah **30**."],
-      sisihan: ["Wakil bagi kelas 150–159 ialah…",["154.5","150","159"],"Guna **titik tengah**: (150 + 159) ÷ 2."]
+      sisihan: ["Wakil bagi kelas 150–159 ialah…",["154.5","150","159"],"Guna **titik tengah**: ⟪150 + 159|2⟫ = 154.5."]
     },
     pemodelan: {
       kitaran: ["Jawapan model tidak masuk akal. Kita…",["murnikan model","terus lapor sahaja","berhenti"],"Ubah **andaian**, kemudian cuba lagi."],
       beras: ["Berbaloikah pergi ke kedai jauh?",["Bandingkan dengan kos petrol","Sentiasa berbaloi","Tidak pernah berbaloi"],"Berbaloi jika **jimat beras > kos petrol**."],
       jenis: ["Titik tersusun hampir lurus. Modelnya…",["linear","kuadratik","eksponen"],"Bertambah **hampir sama banyak** setiap kali: linear."],
-      linear: ["45 liter untuk 405 km. Satu liter untuk…",["9 km","45 km","360 km"],"405 ÷ 45 = **9**."],
+      linear: ["45 liter untuk 405 km. Satu liter untuk…",["9 km","45 km","360 km"],"⟪405|45⟫ = **9**."],
       kuadratik: ["Sungai selebar 30 m. Tempat paling dalam lebih kurang di…",["15 m dari tebing","tepi tebing","30 m dari tebing"],"Paling dalam berada di **tengah-tengah** dua punca."],
       eksponen: ["Bertambah 4% setahun sama dengan didarab…",["1.04","0.04","4"],"100% + 4% = 104% = **1.04**."]
     }
   };
   G.TEKA_DATA = D;
   if (typeof document === 'undefined') return;
-  const kaya = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const kaya = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/⟪(.+?)\|(.+?)⟫/g, '<span class="n-pc" role="math" aria-label="$1 per $2"><span>$1</span><i>/</i><span>$2</span></span>');
   function pasang(el) {
     if (el._tq || !el.querySelector('.tx-tabs')) return;
     const data = D[el.closest('.n-anim')?.dataset.anim || el.dataset.anim]; if (!data) return; el._tq = true;

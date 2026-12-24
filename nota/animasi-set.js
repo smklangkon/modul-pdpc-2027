@@ -28,7 +28,7 @@
     c1b: { U: r(1, 10), S: [[1, 3, 5, 7, 9], [2, 3, 5, 7]], N: ['P', 'Q'], kata: 'P = nombor ganjil, Q = nombor perdana.' },
     c3: { U: r(1, 9), S: [[2, 4, 6], [7, 8, 9]], N: ['B', 'C'], kata: 'B = {2, 4, 6}, C = {7, 8, 9}.' },
     c4: { U: r(1, 8), S: [[1, 2, 3, 4, 5, 6], [2, 4, 6], [1, 2, 3, 4]], N: ['A', 'B', 'C'], kata: 'A = {1, 2, 3, 4, 5, 6}, B = {2, 4, 6}, C = {1, 2, 3, 4}.' },
-    c8: { U: [1, 2, 3, 4, 6, 8, 9, 12, 15, 16, 18, 24], S: [[1, 2, 3, 4, 6, 8, 12, 24], [3, 6, 9, 12, 15, 18], [4, 8, 12, 16]], N: ['P', 'Q', 'R'], kata: 'P = faktor 24, Q = gandaan 3 kurang 20, R = gandaan 4 kurang 20.' },
+    c8: { U: [1, 2, 3, 4, 6, 8, 9, 12, 15, 16, 18, 24], S: [[1, 2, 3, 4, 6, 8, 12, 24], [3, 6, 9, 12, 15, 18], [4, 8, 12, 16]], N: ['P', 'Q', 'R'], kata: 'P = faktor 24, Q = gandaan 3 yang kurang daripada 20, R = gandaan 4 yang kurang daripada 20.' },
     c9: { U: r(50, 60), S: [[53, 59], [52, 56, 60], [50, 55, 60]], N: ['G', 'H', 'I'], kata: 'G = nombor perdana, H = gandaan 4, I = gandaan 5.' },
     c13: { U: ['Arif', 'Iris', 'Zarif', 'Alan', 'Lily', 'May', 'Emy', 'Jay', 'Getha', 'Nani'], S: [['Arif', 'Emy', 'Iris', 'Alan', 'Jay'], ['Lily', 'Emy', 'Iris', 'Alan', 'May', 'Nani'], ['Zarif', 'Getha', 'Iris', 'May', 'Jay']], N: ['P', 'Q', 'R'], sz: 15, kata: 'P = menyanyi, Q = menari, R = melukis.' },
     c14: { U: r(30, 40), S: [[30, 33, 36, 39], [30, 32, 34, 36, 38], [30, 32, 35, 39, 40]], N: ['A', 'B', 'C'], kata: 'A = gandaan 3, B = {30, 32, 34, 36, 38}, C = {30, 32, 35, 39, 40}.' }

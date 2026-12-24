@@ -40,7 +40,7 @@
       lukis: { g: 'pencil', s: 'Media sosial ialah rangkaian: setiap akaun bucu, setiap "kawan" ialah tepi.', m: 'Lukis graf daripada senarai pasangan bucu.' },
       terarah: { g: 'right-arrow', s: 'Jalan sehala di bandar dan "follow" di media sosial ada arah. Itulah graf terarah.', m: 'Perhatikan anak panah: dari mana ke mana?' },
       laluan: { g: 'motorway', s: 'Penghantar makanan mahu jalan paling cepat supaya makanan masih panas.', m: 'Jumlahkan pemberat setiap laluan dan pilih yang paling kecil.' },
-      pokok: { g: 'deciduous-tree', s: 'TNB mahu sambung elektrik ke semua rumah dengan kabel paling pendek. Jawapannya ialah pokok.', m: 'Pastikan tiada litar terbentuk.' }
+      pokok: { g: 'deciduous-tree', s: 'TNB mahu sambung elektrik ke semua rumah dengan kabel paling pendek. Jawapannya ialah pokok.', m: 'Pastikan tiada jalan berpusing.' }
     },
     ketaksamaan: {
       _: { g: 'shopping-cart', n: 'Ketaksamaan Linear' },
@@ -79,12 +79,12 @@
       proses: { g: 'repeat-button', s: 'Usahawan muda berjaya kerana merancang duit, bukan kerana nasib.', m: 'Ingat 5 langkah mengikut urutan.' },
       aliran: { g: 'money-with-wings', s: 'Duit masuk lebih atau duit keluar lebih? Aliran tunai memberi tahu sama ada poket "sihat".', m: 'Kira pendapatan − perbelanjaan. Positif atau negatif?' },
       pelan: { g: 'clipboard', s: 'Rancang belanja bulanan macam pengurus pasukan bola merancang taktik.', m: 'Asingkan perbelanjaan tetap dan tidak tetap.' },
-      simpan: { g: 'money-bag', s: 'Mahu beli kasut sukan baharu? Kira berapa perlu disimpan setiap bulan.', m: 'Kos matlamat ÷ bilangan bulan = simpanan sebulan.' }
+      simpan: { g: 'money-bag', s: 'Mahu beli kasut sukan baharu? Kira berapa perlu disimpan setiap bulan.', m: 'Simpanan sebulan = ⟪kos matlamat|bilangan bulan⟫.' }
     },
     // ---------- TINGKATAN 5 ----------
     ubahan: {
       _: { g: 'chart-increasing', n: 'Ubahan' },
-      langsung: { g: 'up-arrow', s: 'Makin banyak jam kerja sambilan, makin banyak gaji. Dua kuantiti naik bersama.', m: 'Perhatikan nisbah y ÷ x yang sentiasa sama.' },
+      langsung: { g: 'up-arrow', s: 'Makin banyak jam kerja sambilan, makin banyak gaji. Dua kuantiti naik bersama.', m: 'Perhatikan nisbah ⟪y|x⟫ yang sentiasa sama.' },
       songsang: { g: 'up-down-arrow', s: 'Makin ramai kawan menolong mengecat dinding, makin cepat siap. Satu naik, satu turun.', m: 'Semak hasil darab x × y yang sentiasa sama.' },
       satu: { g: 'pencil', s: 'Tukang roti tahu berapa tepung untuk 10 biji kek. Untuk 25 biji? Ubahan menjawabnya.', m: 'Cari k dahulu, kemudian kuantiti yang ditanya.' },
       banyak: { g: 'puzzle-piece', s: 'Masa menyiapkan projek bergantung pada saiz projek DAN bilangan pekerja serentak.', m: 'Tentukan kuantiti mana langsung, mana songsang.' }
@@ -99,8 +99,8 @@
     },
     insurans: {
       _: { g: 'umbrella', n: 'Matematik Pengguna: Insurans' },
-      konsep: { g: 'umbrella', s: 'Insurans macam payung: kita bawa setiap hari, dan sangat berguna pada hari hujan.', m: 'Siapa penanggung insurans, siapa pemegang polisi?' },
-      premium: { g: 'heart-suit', s: 'Kenapa premium orang muda lebih murah? Jadual kadar premium menjawabnya.', m: 'Premium = (nilai muka ÷ RM1 000) × kadar.' },
+      konsep: { g: 'umbrella', s: 'Insurans macam payung: kita bawa setiap hari, dan sangat berguna pada hari hujan.', m: 'Siapa syarikat insurans, siapa pemegang polisi?' },
+      premium: { g: 'heart-suit', s: 'Kenapa premium orang muda lebih murah? Jadual kadar premium menjawabnya.', m: 'Premium = ⟪nilai muka|RM1 000⟫ × kadar.' },
       motor: { g: 'automobile', s: 'Kereta baharu ayah perlu insurans sebelum boleh bergerak di jalan raya.', m: 'Bezakan polisi komprehensif dan pihak ketiga.' },
       tarif: { g: 'receipt', s: 'Pemandu berhemah dapat NCD, iaitu diskaun premium. Berbaloi memandu dengan selamat!', m: 'Tolak NCD selepas kira premium asas.' },
       deduktibel: { g: 'scissors', s: 'Bila kereta rosak, pemegang polisi bayar sedikit dahulu. Itulah deduktibel.', m: 'Kerugian − deduktibel = bayaran syarikat insurans.' },
@@ -126,15 +126,15 @@
       _: { g: 'ferris-wheel', n: 'Nisbah dan Graf Fungsi Trigonometri' },
       bina: { g: 'ferris-wheel', s: 'Duduk di roda Ferris: ketinggian kamu naik dan turun berulang. Graf sin lahir daripada putaran ini.', m: 'Perhatikan titik pada bulatan dan titik pada graf bergerak serentak.' },
       a: { g: 'up-down-arrow', s: 'Ombak besar dan ombak kecil: a menentukan ketinggian ombak (amplitud).', m: 'Bandingkan nilai maksimum graf asal dengan graf baharu.' },
-      b: { g: 'left-right-arrow', s: 'Bunyi nada tinggi gelombangnya lebih rapat. Begitu juga b merapatkan graf.', m: 'Kira tempoh: 360° ÷ b.' },
+      b: { g: 'left-right-arrow', s: 'Bunyi nada tinggi gelombangnya lebih rapat. Begitu juga b merapatkan graf.', m: 'Kira tempoh: ⟪360°|b⟫ bagi sin dan kos, ⟪180°|b⟫ bagi tan.' },
       c: { g: 'water-wave', s: 'Air pasang menaikkan seluruh permukaan laut. c menaikkan seluruh graf.', m: 'Lihat garis tengah graf beranjak.' },
       abc: { g: 'control-knobs', s: 'Jurutera bunyi memutar tiga tombol serentak. Mari gabungkan a, b dan c.', m: 'Lihat graf berubah satu langkah demi satu: a, kemudian b, kemudian c.' }
     },
     terkumpul: {
       _: { g: 'chart-increasing', n: 'Sukatan Serakan Data Terkumpul' },
-      histogram: { g: 'bar-chart', s: 'Doktor klinik kesihatan mengumpul data tinggi murid dalam selang kelas untuk melihat corak.', m: 'Lebar bar = saiz selang kelas.' },
-      bentuk: { g: 'water-wave', s: 'Markah peperiksaan yang terlalu senang atau terlalu susah menghasilkan bentuk taburan yang berbeza.', m: 'Kenal pasti: simetri, pencong ke kiri atau pencong ke kanan?' },
-      ogif: { g: 'chart-increasing', s: 'Ogif membantu menjawab soalan seperti "berapa murid dapat kurang daripada 50 markah?"', m: 'Baca Q₁, median dan Q₃ daripada paksi kekerapan longgokan.' },
+      histogram: { g: 'bar-chart', s: 'Doktor klinik kesihatan mengumpul data tinggi murid dalam selang kelas untuk melihat corak.', m: 'Lebar palang = saiz selang kelas.' },
+      bentuk: { g: 'water-wave', s: 'Markah peperiksaan yang terlalu senang atau terlalu susah menghasilkan bentuk taburan yang berbeza.', m: 'Kenal pasti: simetri (loceng atau seragam), pencong ke kiri atau pencong ke kanan?' },
+      ogif: { g: 'chart-increasing', s: 'Ogif membantu menjawab soalan seperti "berapa murid dapat kurang daripada 50 markah?"', m: 'Mula dari paksi kekerapan longgokan, gerak ke ogif, kemudian baca Q₁, median dan Q₃ pada paksi mengufuk.' },
       sisihan: { g: 'bullseye', s: 'Kilang perlu produk yang saiznya konsisten. Sisihan piawai yang kecil bermaksud kualiti seragam.', m: 'Guna titik tengah kelas sebagai x.' }
     },
     pemodelan: {

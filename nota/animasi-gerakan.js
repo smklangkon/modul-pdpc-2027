@@ -25,7 +25,7 @@
     G.cari = t => { let i = 0; while (i < n - 1 && t > T[i + 1]) i++; const s = seg[i], k = kl((t - T[i]) / s.dt, 0, 1); return { i, k, v: Math.abs(s.v0 + (s.v1 - s.v0) * k), s: S[i] + (m.j === 's' ? s.ds * k : (s.v0 * k + (s.v1 - s.v0) * k * k / 2) * s.h), y: s.a + (s.b - s.a) * k, arah: m.j === 's' ? s.arah : 1 }; };
     G.vmax = Math.max(...seg.map(s => Math.max(Math.abs(s.v0), Math.abs(s.v1))), 1e-9); G.smax = Math.max(...S, 1e-9); return G;
   }
-  const lajuKira = (G, s) => `${nm(Math.abs(s.ds))} ÷ ${G.f > 1 ? `(${nm(s.dt)}/60)` : nm(s.dt)}`, tempoh = (G, s) => `${nm(s.dt)} ${G.tn}`;
+  const bhg = (a, dt, f) => f > 1 ? `${a} ÷ (${nm(dt)}/60)` : `⟪${a.replace(/^\((.*)\)$/, '$1')}|${nm(dt)}⟫`, lajuKira = (G, s) => bhg(nm(Math.abs(s.ds)), s.dt, G.f), tempoh = (G, s) => `${nm(s.dt)} ${G.tn}`;
   const NAMA = { kereta: 'Kereta', bas: 'Bas', basikal: 'Basikal', pelari: 'Pelari', kapal: 'Kapal terbang' };
   const WARNA = ['turun', 'datar', 'naik'], kls = a => WARNA[a + 1];
 
@@ -66,7 +66,7 @@
     const P = paksi(G, KT, 's', G.y, Ymax(G.y)), ken = G.m.nk || NAMA[G.m.ken], F = G.seg.map((s, i) => {
       const lalu = i && G.seg[i - 1].laju && s.laju ? (s.laju > G.seg[i - 1].laju + 1e-6 ? ' Garis lebih **curam**, jadi lebih **laju**.' : s.laju < G.seg[i - 1].laju - 1e-6 ? ' Garis lebih **landai**, jadi lebih **perlahan**.' : '') : '';
       if (!s.arah) return { c: `Garis **mendatar**. Jarak tidak berubah, jadi ${ken.toLowerCase()} **berhenti (pegun)** selama ${tempoh(G, s)}.`, d: 3200 };
-      return { c: `Garis **${s.arah > 0 ? 'naik' : 'turun'}**. ${ken} bergerak ${s.arah > 0 ? '**menjauhi** tempat asal' : G.m.turun || '**balik** ke arah tempat asal'}. Laju = jarak ÷ masa = ${lajuKira(G, s)} ${eq(s.laju, G.vu)}.${lalu}`, d: 4600 };
+      return { c: `Garis **${s.arah > 0 ? 'naik' : 'turun'}**. ${ken} bergerak ${s.arah > 0 ? '**menjauhi** tempat asal' : G.m.turun || '**balik** ke arah tempat asal'}. Laju = ⟪jarak|masa⟫ = ${lajuKira(G, s)} ${eq(s.laju, G.vu)}.${lalu}`, d: 4600 };
     });
     F.push({ c: G.m.tutup && F0 !== 'ubah' ? G.m.tutup : `Ingat: **kecerunan** graf jarak-masa ialah **laju**. Jumlah jarak yang dilalui ialah **${num(G.jum)} ${G.m.su}**.`, d: 2600 });
     return { G, F, label: 'Graf jarak-masa', atas: () => `<span class="gr-tj">${G.m.nama || 'Graf jarak-masa'}</span>`, lukis: (i, u) => {
@@ -80,7 +80,7 @@
   function adeganL(G, F0) {
     const P = paksi(G, KT, 'v', G.y, Ymax(G.y)), ken = G.m.nk || NAMA[G.m.ken], F = G.seg.map(s => {
       if (!s.arah) return { c: s.a ? `Garis **mendatar**. **Laju seragam** ${num(s.a)} ${G.vu} selama ${tempoh(G, s)}. Awas: ${ken.toLowerCase()} **masih bergerak**, bukan berhenti!` : `Laju **0**. ${ken} **berhenti** selama ${tempoh(G, s)}.`, d: 3600 };
-      const kira = `(${nm(s.b)} − ${nm(s.a)}) ÷ ${G.f > 1 ? `(${nm(s.dt)}/60)` : nm(s.dt)}`;
+      const kira = bhg(`(${nm(s.b)} − ${nm(s.a)})`, s.dt, G.f);
       return { c: s.arah > 0 ? `Garis **naik**, laju **bertambah** dari ${num(s.a)} ke ${num(s.b)} ${G.vu}. **Pecutan** = ${kira} ${eqp(s.pec, G.au)}.` : `Garis **turun**, laju **berkurang** dari ${num(s.a)} ke ${num(s.b)} ${G.vu}. Kadar perubahan laju = ${kira} ${eqp(s.pec, G.au)}. Inilah **nyahpecutan**.`, d: 4800 };
     });
     F.push({ c: G.m.tutup && F0 !== 'ubah' ? G.m.tutup : 'Ingat: **kecerunan** graf laju-masa ialah **pecutan**. Garis turun bermaksud makin perlahan, **bukan** berpatah balik.', d: 2600 });
@@ -106,7 +106,7 @@
   function adeganA(G, F0) {
     const P = paksi(G, KT, 'v', G.y, Ymax(G.y)), hm = z => G.f > 1 ? `(${nm(z.dt)}/60)` : nm(z.dt), rumus = z => !z.arah ? ['Segi empat tepat', `${hm(z)} × ${num(z.a)}`] : !z.a || !z.b ? ['Segi tiga', `½ × ${hm(z)} × ${num(z.a || z.b)}`] : ['Trapezium', `½ × ${hm(z)} × (${num(z.a)} + ${num(z.b)})`];
     const F = [{ c: `**Luas di bawah graf laju-masa = jarak.** ${G.n > 1 ? `Pecahkan kawasan ini kepada **${G.n} bentuk**.` : 'Lihat bentuk di bawah garis.'}${G.f > 1 ? ' Tukar minit kepada jam dahulu: ÷ 60.' : ''}`, d: 3200 }, ...G.seg.map((z, i) => { const [n, r] = z.a || z.b ? rumus(z) : ['Tiada luas', '0']; return { c: `**${n}.** Luas = ${r} ${eq(z.ds, G.m.su)}.`, d: 4600 }; })];
-    const tepat = G.seg.every(z => ngam(z.ds)); F.push({ c: `Jumlah jarak ${G.n > 1 ? '= ' + G.seg.map(z => num(z.ds)).join(' + ') + ' ' : ''}${tepat ? eq(G.jum, G.m.su) : `≈ **${num(G.jum)} ${G.m.su}**`}. Laju purata = ${num(G.jum)} ÷ ${G.f > 1 ? `(${nm(G.T[G.n] - G.T[0])}/60)` : nm(G.masa)} ${eq((ngam(G.jum) ? G.jum : Math.round(G.jum * 100) / 100) / G.masa, G.vu)}.`, d: 3600 });
+    const tepat = G.seg.every(z => ngam(z.ds)); F.push({ c: `Jumlah jarak ${G.n > 1 ? '= ' + G.seg.map(z => num(z.ds)).join(' + ') + ' ' : ''}${tepat ? eq(G.jum, G.m.su) : `≈ **${num(G.jum)} ${G.m.su}**`}. Laju purata = ${bhg(num(G.jum), G.f > 1 ? G.T[G.n] - G.T[0] : G.masa, G.f)} ${eq((ngam(G.jum) ? G.jum : Math.round(G.jum * 100) / 100) / G.masa, G.vu)}.`, d: 3600 });
     return { G, F, label: 'Luas di bawah graf laju-masa', atas: () => `<span class="gr-tj">Luas di bawah graf = jarak</span>`, lukis: (i, u) => {
       const k = i - 1, t = i === 0 ? G.T[0] : k < G.n ? G.T[k] + G.seg[k].dt * Math.min(1, u / .7) : G.T[G.n]; let g = kepala(G, t) + P.s;
       G.seg.forEach((z, j) => { if (j > k) return; const e = j < k ? 1 : Math.min(1, u / .7), x0 = P.px(G.T[j]), x1 = P.px(G.T[j] + z.dt * e), ye = P.py(z.a + (z.b - z.a) * e), cx = (P.px(G.T[j]) + P.px(G.T[j + 1])) / 2 + (z.a && z.b ? 0 : z.arah > 0 ? 12 : z.arah < 0 ? -12 : 0), yt = P.y1 - Math.max(16, (P.y1 - (P.py(z.a) + P.py(z.b)) / 2) * .42); g += `<path class="gr-luas l${j % 3}" d="M${f1(x0)} ${P.y1}V${f1(P.py(z.a))}L${f1(x1)} ${f1(ye)}V${P.y1}Z"/>`; const o = j < k ? 1 : sel(u, .7, .9), lb = `${num(z.ds)} ${G.m.su}`, luas = P.px(G.T[j + 1]) - x0; g += teks(cx, yt + 5, lb, 'gr-lb', 'middle', o, luas < 78 ? 13 : 0); });
@@ -118,9 +118,9 @@
       { c: `Ini perjalanan sebenar. Laju berubah-ubah${henti ? ' dan ada masa berhenti' : ''}. Apakah **laju purata**?`, d: 5200 },
       { c: `**Jumlah jarak** = ${G.seg.filter(s => s.arah).map(s => nm(Math.abs(s.ds))).join(' + ')} = **${nm(G.jum)} ${G.m.su}**.${balik ? ' Jarak pergi dan balik **ditambah**, bukan ditolak.' : ''}`, d: 3200 },
       { c: `**Jumlah masa** = **${nm(TN - T0)} ${G.tn}**${G.f > 1 ? ` = ${nm(TN - T0)}/60 jam` : ''}.${henti ? ` Masa berhenti ${nm(henti)} ${G.tn} **mesti dikira**!` : ''}`, d: 3200 },
-      { c: `Laju purata = ${nm(G.jum)} ÷ ${G.f > 1 ? `(${nm(TN - T0)}/60)` : nm(G.masa)} ${eq(pr, G.vu)}.`, d: 2800 },
+      { c: `Laju purata = ${bhg(nm(G.jum), G.f > 1 ? TN - T0 : G.masa, G.f)} ${eq(pr, G.vu)}.`, d: 2800 },
       { c: balik ? `Maksudnya, kalau dia bergerak tetap pada **${num(pr)} ${G.vu}** tanpa berhenti, jarak **${nm(G.jum)} ${G.m.su}** siap dalam masa yang sama.` : `Lihat kenderaan **pudar**. Ia bergerak tetap pada **${num(pr)} ${G.vu}** dan **tiba serentak** dengan yang sebenar.`, d: 5600 }];
-    return { G, F, pr, label: 'Laju purata daripada graf jarak-masa', atas: () => '<span class="gr-tj">Jumlah jarak ÷ jumlah masa</span>', lukis: (i, u) => {
+    return { G, F, pr, label: 'Laju purata daripada graf jarak-masa', atas: () => '<span class="gr-tj">Laju purata = ⟪jumlah jarak|jumlah masa⟫</span>', lukis: (i, u) => {
       const main = i === 0 || (i === 4 && !balik), t = main ? T0 + (TN - T0) * Math.min(1, u / .94) : TN, q = G.cari(t), akhir = i >= 3; let g = '';
       if (i === 4 && !balik) { g += jalan(G.m.A, G.m.B) + kend(G.m.ken, xj(pr * (t - T0) / G.f, G.smax), YJ - 3, false, .38) + kend(G.m.ken, xj(q.s, G.smax), YJ - 3, false) + meter(q.v, G.vmax, G.vu); } else g += i === 4 ? jalan(G.m.A, G.m.B) + kend(G.m.ken, xj(q.s, G.smax), YJ - 3, true) + meter(pr, G.vmax, G.vu) : kepala(G, t);
       g += P.s + laluan(G, P, t);
@@ -132,7 +132,7 @@
   // ---------- Dua kenderaan berselisih (Contoh 4) ----------
   function adegan2() {
     const G = baca({ j: 's', T: [0, 1, 2, 3], tu: 'jam', su: 'km', ken: 'kereta', A: 'Puchong', B: 'Melaka' }, [0, 50, 100, 150]), P = paksi(G, KT, 's', [50, 100, 150], 150), a = t => Math.min(150, 75 * t), b = t => 150 - 50 * t, S = [[0, 1.2], [1.2, 2], [2, 3]];
-    const F = [{ c: '**Kereta** dari Puchong, garis **naik**. **Bas** dari Melaka, garis **turun**. Arah mereka berlawanan.', d: 5000 }, { c: 'Dua garis **bersilang**: mereka **berselisih** selepas **1.2 jam**, 90 km dari Puchong. Kereta sampai dahulu. Laju kereta = 150 ÷ 2 = **75 km/j**.', d: 4600 }, { c: 'Bas sampai selepas 3 jam. Laju bas = 150 ÷ 3 = **50 km/j**. Tanda negatif pada kecerunan hanya menunjukkan **arah bertentangan**.', d: 4600 }, { c: 'Beza laju = 75 − 50 = **25 km/j**. Garis kereta lebih curam, jadi kereta lebih laju.', d: 2600 }];
+    const F = [{ c: '**Kereta** dari Puchong, garis **naik**. **Bas** dari Melaka, garis **turun**. Arah mereka berlawanan.', d: 5000 }, { c: 'Dua garis **bersilang**: mereka **berselisih** selepas **1.2 jam**, 90 km dari Puchong. Kereta sampai dahulu. Laju kereta = ⟪150|2⟫ = **75 km/j**.', d: 4600 }, { c: 'Bas sampai selepas 3 jam. Laju bas = ⟪150|3⟫ = **50 km/j**. Tanda negatif pada kecerunan hanya menunjukkan **arah bertentangan**.', d: 4600 }, { c: 'Beza laju = 75 − 50 = **25 km/j**. Garis kereta lebih curam, jadi kereta lebih laju.', d: 2600 }];
     return { G, F, dua: true, label: 'Graf jarak-masa dua kenderaan', atas: () => '<span class="gr-tj">Kereta dan bas berselisih</span>', lukis: (i, u) => {
       const t = S[i] ? S[i][0] + (S[i][1] - S[i][0]) * Math.min(1, u / .85) : 3, tk = Math.min(2, t); let g = jalan('Puchong', 'Melaka', 34) + kend('bas', xj(b(t), 150), YJ - 26, true) + kend('kereta', xj(a(t), 150), YJ, false) + teks(428, 32, 'kereta 75', 'gr-lb o1') + teks(428, 52, 'bas 50', 'gr-lb o2') + teks(428, 70, 'km/j', 'gr-un') + P.s;
       g += ln(P.px(0), P.py(0), P.px(tk), P.py(a(tk)), 'gr-g biru') + ln(P.px(0), P.py(150), P.px(t), P.py(b(t)), 'gr-g ungu'); if (t >= 1.2) g += `<circle class="tx-cincin" cx="${f1(P.px(1.2))}" cy="${f1(P.py(90))}" r="13"/>` + teks(P.px(1.2) + 20, P.py(90) + 5, 'berselisih', 'h gr-lb', 'start'); return g + bulat(P.px(tk), P.py(a(tk))) + bulat(P.px(t), P.py(b(t)), 'dua'); } };
@@ -173,7 +173,7 @@
     },
     bina,
     panel(t, z, A, B) {
-      const ing = s => `<div class="tx-ingat">${s}</div>`, G = A.G, nota = { jarak: ing('<b>Naik</b> = pergi. <b>Mendatar</b> = berhenti. <b>Turun</b> = balik.<br>Lebih curam = lebih laju.'), laju: ing('<b>Naik</b> = pecutan. <b>Mendatar</b> = laju seragam. <b>Turun</b> = nyahpecutan.') + ing('<b>Jangan keliru:</b> mendatar dalam graf <b>jarak-masa</b> ialah berhenti, tetapi mendatar dalam graf <b>laju-masa</b> ialah laju tetap.'), dua: ing('<b>Kunci:</b> kecerunan graf atas = tinggi graf bawah. Luas graf bawah = jarak pada graf atas.'), luas: ing('<b>Segi empat tepat:</b> panjang × lebar<br><b>Segi tiga:</b> ½ × tapak × tinggi<br><b>Trapezium:</b> ½ × tinggi × (hasil tambah dua sisi selari)') + ing('<b>Semak unit:</b> laju dalam km/j, masa mesti dalam <b>jam</b>.'), purata: ing('<b>Kesilapan biasa:</b> mengambil purata beberapa laju. Guna <b>jumlah jarak ÷ jumlah masa</b>.') }[t];
+      const ing = s => `<div class="tx-ingat">${s}</div>`, G = A.G, nota = { jarak: ing('<b>Naik</b> = pergi. <b>Mendatar</b> = berhenti. <b>Turun</b> = balik.<br>Lebih curam = lebih laju.'), laju: ing('<b>Naik</b> = pecutan. <b>Mendatar</b> = laju seragam. <b>Turun</b> = nyahpecutan.') + ing('<b>Kadar perubahan laju</b> = ⟪perubahan laju|perubahan masa⟫') + ing('<b>Jangan keliru:</b> mendatar dalam graf <b>jarak-masa</b> ialah berhenti, tetapi mendatar dalam graf <b>laju-masa</b> ialah laju tetap.'), dua: ing('<b>Kunci:</b> kecerunan graf atas = tinggi graf bawah. Luas graf bawah = jarak pada graf atas.'), luas: ing('<b>Segi empat tepat:</b> panjang × lebar<br><b>Segi tiga:</b> ½ × tapak × tinggi<br><b>Trapezium:</b> ½ × tinggi × (hasil tambah dua sisi selari)') + ing('<b>Semak unit:</b> laju dalam km/j, masa mesti dalam <b>jam</b>.'), purata: ing('<b>Kesilapan biasa:</b> mengambil purata beberapa laju. Guna <b>⟪jumlah jarak|jumlah masa⟫</b>.') }[t];
       if (z.dua) return `<table class="tx-jad"><thead><tr><th></th><th>Laju</th><th>Arah</th></tr></thead><tbody><tr><td>Kereta</td><td>75 km/j</td><td>ke Melaka</td></tr><tr><td>Bas</td><td>50 km/j</td><td>ke Puchong</td></tr></tbody></table>` + nota;
       const s = G.m.j === 's', lm = i => G.m.tl ? G.m.tl[i] : `${nm(G.T[i])} ${G.tn}`, ger = q => s ? [G.m.turun ? 'Mendekati' : 'Balik', 'Berhenti', 'Pergi'][q.arah + 1] : q.arah ? (q.arah > 0 ? 'Pecutan' : 'Nyahpecutan') : q.a ? 'Laju seragam' : 'Berhenti';
       return `<table class="tx-jad"><thead><tr><th>${G.m.tl ? 'Waktu' : 'Masa (' + G.tn + ')'}</th><th>Gerakan</th><th>${s ? 'Laju (' + G.vu + ')' : 'Jarak (' + G.m.su + ')'}</th></tr></thead><tbody>${G.seg.map((q, i) => `<tr><td>${G.m.tl ? lm(i) + '–' + lm(i + 1) : nm(G.T[i]) + ' – ' + nm(G.T[i + 1])}</td><td>${ger(q)}</td><td>${num(s ? q.laju : q.ds)}</td></tr>`).join('')}</tbody></table>` + `<div class="tx-kump"><small>Cuba ubah ${s ? 'jarak (' + G.m.su + ')' : 'laju (' + G.vu + ')'}</small></div><div class="tx-ubah">${G.T.map((_, i) => B.langkah(lm(i), 'y' + i, z['y' + i], 0, rd(Ymax(M[z.m][1]) * 1.5), G.m.lk)).join('')}</div>` + nota;
@@ -184,10 +184,10 @@
       kz('Apakah yang berlaku pada bahagian <b>tengah</b>?', 'laju', 'wong', ['Laju seragam 25 m/s', 'Kereta berhenti', 'Nyahpecutan 25 m/s²', 'Pecutan 25 m/s²'], 'Paksi-y ialah **laju**. Garis mendatar bermaksud laju tidak berubah: **laju seragam**.'),
       kz('Apakah maksud garis <b>terakhir</b>?', 'jarak', 'pos', ['Balik ke rumah', 'Turun bukit', 'Laju makin berkurang', 'Berhenti berehat'], 'Jarak dari rumah makin kecil sampai 0, jadi dia **balik ke rumah**.'),
       kz('Apakah maksud garis <b>terakhir</b>?', 'laju', 'van', ['Van makin perlahan', 'Van berpatah balik', 'Van berhenti sepanjang masa', 'Van makin laju'], 'Laju turun ke 0. Ini **nyahpecutan**, bukan berpatah balik.'),
-      kz('Berapakah laju pada <b>2 jam pertama</b>?', 'jarak', 'henti', ['75 km/j', '150 km/j', '300 km/j', '60 km/j'], 'Laju = 150 ÷ 2 = **75 km/j**.'),
-      kz('Berapakah <b>pecutan</b> dalam 10 saat pertama?', 'laju', 'wong', ['2.5 m/s²', '25 m/s²', '250 m/s²', '0.4 m/s²'], 'Pecutan = (25 − 0) ÷ 10 = **2.5 m/s²**.'),
+      kz('Berapakah laju pada <b>2 jam pertama</b>?', 'jarak', 'henti', ['75 km/j', '150 km/j', '300 km/j', '60 km/j'], 'Laju = ⟪150|2⟫ = **75 km/j**.'),
+      kz('Berapakah <b>pecutan</b> dalam 10 saat pertama?', 'laju', 'wong', ['2.5 m/s²', '25 m/s²', '250 m/s²', '0.4 m/s²'], 'Pecutan = ⟪25 − 0|10⟫ = **2.5 m/s²**.'),
       kz('Berapakah <b>jarak</b> yang dilalui?', 'luas', 'azizul', ['125 m', '250 m', '10 m', '55 m'], 'Luas segi tiga = ½ × 5 × 50 = **125 m**.'),
-      kz('Berapakah <b>laju purata</b> seluruh perjalanan?', 'purata', 'henti', ['60 km/j', '77.5 km/j', '75 km/j', '77.14 km/j'], '270 ÷ 4.5 = **60 km/j**. Masa berhenti 1 jam mesti dikira.')
+      kz('Berapakah <b>laju purata</b> seluruh perjalanan?', 'purata', 'henti', ['60 km/j', '77.5 km/j', '75 km/j', '77.14 km/j'], '⟪270|4.5⟫ = **60 km/j**. Masa berhenti 1 jam mesti dikira.')
     ],
     kuizAdegan(q, sudah) {
       if (sudah) { const A = bina(q.t, q.z); return { ...A, label: 'Sebab jawapan' }; }

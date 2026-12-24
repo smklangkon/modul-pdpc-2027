@@ -78,10 +78,10 @@
     const T = f === 'tan';
     F.push({ k: '0', c: `Mula dengan graf asal **y = ${f} x**. ${T ? 'Tempohnya **180°**.' : 'Amplitudnya **1** dan tempohnya **360°**.'}`, d: 2400 });
     if (langkah === 'a' || (langkah === 'abc' && a !== 1)) F.push({ k: 'a', c: a === 1 ? '**a = 1**: tiada perubahan pada tinggi graf.' : T ? `**a = ${p5(a)}**: setiap nilai y didarab ${p5(a)}. Lengkung menjadi lebih **${a > 1 ? 'curam' : 'landai'}**.` : `**a = ${p5(a)}**: setiap nilai y didarab ${p5(a)}. Graf menjadi lebih **${a > 1 ? 'tinggi' : 'rendah'}**.`, d: 3000 });
-    if (langkah === 'b' || (langkah === 'abc' && b !== 1)) F.push({ k: 'b', c: b === 1 ? '**b = 1**: tiada perubahan pada tempoh.' : `**b = ${p5(b)}**: graf **${b > 1 ? 'termampat' : 'mengembang'}**. Tempoh = ${T ? 180 : 360}° ÷ ${p5(b)} = **${dj(tp)}**.`, d: 3400 });
+    if (langkah === 'b' || (langkah === 'abc' && b !== 1)) F.push({ k: 'b', c: b === 1 ? '**b = 1**: tiada perubahan pada tempoh.' : `**b = ${p5(b)}**: graf **${b > 1 ? 'termampat' : 'mengembang'}**. Tempoh = ⟪${T ? 180 : 360}°|${p5(b)}⟫ = **${dj(tp)}**.`, d: 3400 });
     if (langkah === 'c' || (langkah === 'abc' && c !== 0)) F.push({ k: 'c', c: c === 0 ? '**c = 0**: graf tidak beranjak.' : `**c = ${c > 0 ? '+' : ''}${nm(c)}**: seluruh graf **beranjak ${p5(Math.abs(c))} unit ke ${c > 0 ? 'atas' : 'bawah'}**.`, d: 3000 });
     const k360 = 360 / tp;
-    F.push({ k: 'z', d: 3000, c: langkah === 'b' ? `Ada **${p5(k360)}** ${k360 === .5 ? 'kitaran, iaitu separuh sahaja,' : 'kitaran'} dari 0° hingga 360°. ${T ? '' : 'Nilai maksimum dan minimum tidak berubah.'}` : T ? `Graf tan **tiada amplitud**. Tempoh = 180° ÷ ${p5(b)} = **${dj(tp)}**.${c ? ` Graf memintas paksi-y pada ${nm(c)}.` : ''}` : langkah === 'a' ? `Amplitud = **${p5(a)}**. Nilai maksimum ${nm(a)} dan nilai minimum ${nm(-a)}. Tempoh masih 360°.` : langkah === 'c' ? `Garis keseimbangan ialah y = ${nm(c)}. Nilai maksimum **${nm(c + a)}** dan nilai minimum **${nm(c - a)}**. Amplitud dan tempoh tidak berubah.` : `Siap! Maksimum = c + a = **${nm(c + a)}**. Minimum = c − a = **${nm(c - a)}**. Amplitud **${p5(a)}**, tempoh **${dj(tp)}**.` });
+    F.push({ k: 'z', d: 3000, c: langkah === 'b' ? `Ada **${p5(k360)}** ${k360 === .5 ? 'kitaran, iaitu separuh sahaja,' : 'kitaran'} dari 0° hingga 360°. ${T ? '' : 'Nilai maksimum dan minimum tidak berubah.'}` : T ? `Graf tan **tiada amplitud**. Tempoh = ⟪180°|${p5(b)}⟫ = **${dj(tp)}**.${c ? ` Graf memintas paksi-y pada ${nm(c)}.` : ''}` : langkah === 'a' ? `Amplitud = **${p5(a)}**. Nilai maksimum ${nm(a)} dan nilai minimum ${nm(-a)}. Tempoh masih 360°.` : langkah === 'c' ? `Garis keseimbangan ialah y = ${nm(c)}. Nilai maksimum **${nm(c + a)}** dan nilai minimum **${nm(c - a)}**. Amplitud dan tempoh tidak berubah.` : `Siap! Maksimum = c + a = **${nm(c + a)}**. Minimum = c − a = **${nm(c - a)}**. Amplitud **${p5(a)}**, tempoh **${dj(tp)}**.` });
     const lukis = (i, u) => {
       const g = k => { const n = F.findIndex(x => x.k === k); return n < 0 ? 1 : n < i ? 1 : n === i ? ease(u) : 0; };
       const A = 1 + (a - 1) * g('a'), Bb = 1 + (b - 1) * g('b'), C = c * g('c'), k = F[i].k, siap = k === 'z';
@@ -130,7 +130,7 @@
       h += B.kump('Jenis graf', ['sin', 'kos', 'tan'].map(x => B.cip('f', x, x, x === f)).join(''));
       const S = { a: B.langkah('a', 'a', a, .5, 3, .5), b: B.langkah('b', 'b', b, .5, 4, .5), c: B.langkah('c', 'c', c, -3, 3, 1) };
       h += `<div class="tx-ubah">${t === 'abc' ? S.a + S.b + S.c : S[t]}</div>`;
-      h += jad([['Amplitud', T ? 'Tiada' : p5(a)], ['Tempoh', `${T ? 180 : 360}° ÷ ${p5(b)} = ${dj(tempoh(f, b))}`], ['Nilai maksimum', T ? '∞' : `c + a = ${nm(c + a)}`], ['Nilai minimum', T ? '−∞' : `c − a = ${nm(c - a)}`]]);
+      h += jad([['Amplitud', T ? 'Tiada' : p5(a)], ['Tempoh', `⟪${T ? 180 : 360}°|${p5(b)}⟫ = ${dj(tempoh(f, b))}`], ['Nilai maksimum', T ? '∞' : `c + a = ${nm(c + a)}`], ['Nilai minimum', T ? '−∞' : `c − a = ${nm(c - a)}`]]);
       h += `<div class="tx-ingat"><b>Ingat:</b> <b>a</b> tinggi rendah, <b>b</b> rapat renggang, <b>c</b> naik turun.${t === 'b' || t === 'abc' ? ' b besar, graf makin rapat dan tempoh makin <b>pendek</b>.' : ''}</div>`;
       return h;
     },

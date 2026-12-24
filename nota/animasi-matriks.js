@@ -76,7 +76,7 @@
     const T = [[0, 0, a], [0, 1, b], [1, 0, c], [1, 1, d]], inv = [[pec(d, D), pec(-b, D)], [pec(-c, D), pec(a, D)]];
     const F = [{ c: 'Matriks 2 × 2. Namakan unsurnya **a, b, c dan d**.', d: 2200 }, { c: `Cari penentu: **ad − bc** = ${nm(a)}(${nm(d)}) − ${kr(b)}(${nm(c)}) = ${nm(a * d)} − ${kr(bul(b * c))} = **${nm(D)}**.`, d: 4200 }];
     if (!D) F.push({ c: 'Penentu ialah **0**. Kita tidak boleh bahagi dengan 0, jadi matriks songsang **tidak wujud**.', d: 2600 });
-    else F.push({ c: '**Kanan tukar tempat**: a dan d bertukar kedudukan.', d: 2800 }, { c: '**Kiri tukar tanda**: b dan c didarab dengan −1.', d: 2600 }, { c: `Darab dengan **1 ÷ penentu**, iaitu ${pec(1, D)}.`, d: 2600 }, { c: 'Inilah **A⁻¹**. Semak: A × A⁻¹ mesti memberi matriks identiti, I.', d: 2400 });
+    else F.push({ c: '**Kanan tukar tempat**: a dan d bertukar kedudukan.', d: 2800 }, { c: '**Kiri tukar tanda**: b dan c didarab dengan −1.', d: 2600 }, { c: `Darab dengan **⟪1|penentu⟫**, iaitu ${pec(1, D)}.`, d: 2600 }, { c: 'Inilah **A⁻¹**. Semak: A × A⁻¹ mesti memberi matriks identiti, I.', d: 2400 });
     return { F, label: 'Mencari matriks songsang', D, inv, atas: i => `<span>${i >= 5 ? 'A⁻¹' : 'A'}</span>`, lukis: (i, u) => {
       const g = k => i > k ? 1 : i === k ? lembut(u) : 0, tk = g(2), ts = D ? g(3) : 0, t2 = D ? tk : 0; let s = '';
       if (i === 5) { const Q = sebaris([['A⁻¹'].join(''), '=', inv], 115, 32); return tanda(Q[0]) + tanda(Q[1]) + lukisM(Q[2], 'r') + teks(W / 2, 270, 'A A⁻¹ = A⁻¹ A = I', 'h', 24, sel(u, .3, .6)); }

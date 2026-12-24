@@ -9,6 +9,7 @@
   const ambil = (a, n) => a[Math.floor(Math.random() * a.length)].replace('{n}', n);
   const baca = k => { try { const v = JSON.parse(localStorage.getItem('tarikan:' + k)); if (v && Array.isArray(v.t)) return v; } catch (e) { } return { t: [], k: 0, j: 0 }; };
   const simpan = (k, v) => { try { localStorage.setItem('tarikan:' + k, JSON.stringify(v)); } catch (e) { } };
+  const pcn = s => s.replace(/⟪(.+?)\|(.+?)⟫/g, '<span class="n-pc" role="math" aria-label="$1 per $2"><span>$1</span><i>/</i><span>$2</span></span>');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---------- Bunyi pendek (Web Audio, tiada fail) ----------
@@ -90,7 +91,7 @@
         cakap('Sedia? Baca soalan, kemudian pilih jawapan kamu.');
       } else {
         const x = data[t];
-        misi.innerHTML = x ? `${pic(x.g)}<div><p><b>Tahukah kamu?</b> ${esc(x.s)}</p><p class="tk-m">🎯 <b>Misi:</b> ${esc(x.m)}</p></div>` : `${pic('bullseye')}<div><p class="tk-m">🎯 <b>Misi:</b> tonton "${esc(nama(t))}" sampai habis untuk dapat bintang.</p></div>`;
+        misi.innerHTML = x ? `${pic(x.g)}<div><p><b>Tahukah kamu?</b> ${pcn(esc(x.s))}</p><p class="tk-m">🎯 <b>Misi:</b> ${pcn(esc(x.m))}</p></div>` : `${pic('bullseye')}<div><p class="tk-m">🎯 <b>Misi:</b> tonton "${esc(nama(t))}" sampai habis untuk dapat bintang.</p></div>`;
         cakap(rek.t.includes(t) ? `Kamu sudah dapat ⭐ untuk "${nama(t)}". Tonton lagi untuk ulang kaji!` : `Tonton "${nama(t)}" sampai habis untuk dapat ⭐!`, rek.t.includes(t) ? 'tk-ceria' : '');
       }
       if (!lamban.matches) { misi.classList.remove('tk-muncul'); void misi.offsetWidth; misi.classList.add('tk-muncul'); }
