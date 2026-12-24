@@ -105,14 +105,10 @@ ditulis sebagai pasangan tertib (u, v), iaitu dari u ke v.</td>
 sebahagian daripada graf asal.</td>
 </tr>
 <tr class="even">
-<td>• <strong>Pokok</strong> ialah graf terkait tanpa gelung dan tanpa
-litar; <strong>n(E) = n(V) − 1</strong>.</td>
+<td>• <strong>Pokok</strong> ialah graf mudah yang semua bucunya berkait dan setiap pasangan bucu dikaitkan oleh satu tepi sahaja; <strong>n(E) = n(V) − 1</strong>.</td>
 </tr>
 <tr class="odd">
-<td>• <strong>Pokok berpemberat minimum</strong>: pokok yang
-menghubungkan semua bucu dengan jumlah pemberat paling kecil — pilih
-tepi yang pemberatnya paling kecil satu demi satu tanpa membentuk
-litar.</td>
+<td>• <strong>Pokok berpemberat minimum</strong>: pokok dengan jumlah nilai pemberat yang minimum — keluarkan tepi yang pemberatnya bernilai tertinggi, tetapi pastikan semua bucu masih berkait dan tinggal n(V) − 1 tepi.</td>
 </tr>
 <tr class="even">
 <td>• Laluan terpendek atau terpanjang: senaraikan laluan yang mungkin,
@@ -706,8 +702,7 @@ percubaan SPM 2026</em></th>
 <td>• Bina graf berpemberat daripada jadual jika perlu.</td>
 </tr>
 <tr class="even">
-<td>• Pokok berpemberat minimum: pilih tepi berpemberat terkecil yang
-tidak membentuk litar sehingga semua bucu terhubung; n(E) = n(V) −
+<td>• Pokok berpemberat minimum: keluarkan tepi yang pemberatnya bernilai tertinggi, pastikan semua bucu masih berkait; n(E) = n(V) −
 1.</td>
 </tr>
 <tr class="odd">

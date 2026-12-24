@@ -21,7 +21,7 @@
       pernyataan: ["\"−6 < −8\" adalah palsu. Adakah ia pernyataan?",["Ya, pernyataan palsu","Bukan pernyataan"],"Pernyataan ialah ayat yang boleh ditentukan **benar atau palsu**."],
       majmuk: ["p benar, q palsu. \"p dan q\" ialah…",["palsu","benar","separuh benar"],"\"Dan\" perlukan **kedua-duanya benar**."],
       implikasi: ["Akas diperoleh dengan…",["menukar tempat p dan q","menafikan p dan q","membuang p"],"Akas: **tukar tempat** sahaja. \"Jika q, maka p.\""],
-      hujah: ["Semua kucing suka tidur. Si Comot ialah kucing. Jadi…",["Comot suka tidur","Comot bukan kucing","tidak boleh disimpulkan"],"Comot berada **di dalam** bulatan kucing, jadi ia ikut sekali."],
+      hujah: ["Semua mamalia menyusui anaknya. Kucing ialah mamalia. Jadi…",["kucing menyusui anaknya","kucing bukan mamalia","tidak boleh disimpulkan"],"Kucing berada **di dalam** bulatan mamalia, jadi ia ikut sekali."],
       induktif: ["1, 3, 5, 7, … Nombor seterusnya?",["9","8","11"],"Bertambah 2 setiap kali. Coraknya **2n + 1**, dengan n = 0, 1, 2, 3, …"]
     },
     set: {
@@ -78,9 +78,9 @@
       banyak: ["I berubah secara langsung dengan p dan t. Tulis…",["I ∝ pt","I ∝ p + t","I ∝ ⟪p|t⟫"],"Dua-dua langsung, jadi **didarab** bersama."]
     },
     matriks: {
-      tambah: ["1 (baris 1, lajur 1) + 5 (baris 1, lajur 1). Jawapan ditulis di…",["baris 1, lajur 1","baris 2, lajur 2","mana-mana petak"],"Unsur **sepadan** bertemu pasangannya di tempat yang sama."],
-      skalar: ["2 × matriks 2 × 2. Berapa unsur yang didarab?",["4, semuanya","1 sahaja","2, baris atas"],"Jangan tinggal seorang pun. **Semua** didarab."],
-      darab: ["Baris (1 2) bertemu lajur (5 6). Hasilnya…",["1×5 + 2×6 = 17","1×5 = 5","3 × 11 = 33"],"**Baris jabat tangan lajur**: darab berpasangan, kemudian tambah."],
+      tambah: ["2 (baris 1, lajur 1) + (−5) (baris 1, lajur 1). Jawapan ditulis di…",["baris 1, lajur 1","baris 2, lajur 2","mana-mana petak"],"Unsur **sepadan** bertemu pasangannya di tempat yang sama."],
+      skalar: ["3 × matriks 2 × 2. Berapa unsur yang didarab?",["4, semuanya","1 sahaja","2, baris atas"],"Jangan tinggal seorang pun. **Semua** didarab."],
+      darab: ["Baris (2 3) bertemu lajur (6 −2). Hasilnya…",["2(6) + 3(−2) = 6","2(6) = 12","5 × 4 = 20"],"**Baris jabat tangan lajur**: darab berpasangan, kemudian tambah."],
       songsang: ["A × A⁻¹ menjadi…",["matriks identiti, I","matriks sifar","A²"],"Sama seperti 5 × ⟪1|5⟫ = 1. Dalam matriks, \"1\" ialah **I**."],
       kaedah: ["AX = B. Untuk mencari X, letak apa di hadapan B?",["A⁻¹","A","B⁻¹"],"X = **A⁻¹**B. Tertibnya penting."]
     },
@@ -103,7 +103,7 @@
       translasi: ["Selepas translasi, saiz objek…",["sama","lebih besar","lebih kecil"],"Hanya **tempat** yang berubah. Bentuk, saiz dan arah kekal."],
       pantulan: ["Objek 3 unit dari cermin. Imejnya berapa unit dari cermin?",["3 unit","6 unit","0 unit"],"Jarak ke cermin **sama** di kedua-dua belah."],
       putaran: ["Titik yang tidak bergerak semasa putaran ialah…",["pusat putaran","bucu A","semua titik"],"Semua titik berpusing mengelilingi **pusat**."],
-      pembesaran: ["Faktor skala k = 2. Sisi 3 cm menjadi…",["6 cm","5 cm","9 cm"],"Panjang imej = **k × panjang objek** = 2 × 3."],
+      pembesaran: ["Faktor skala k = ⟪3|2⟫. Sisi objek 4 unit menjadi…",["6 unit","5.5 unit","8 unit"],"Panjang imej = **k × panjang objek** = ⟪3|2⟫ × 4 = 6."],
       gabungan: ["Gabungan AB bermaksud…",["B dahulu, kemudian A","A dahulu, kemudian B","kedua-duanya serentak"],"Baca dari **kanan ke kiri**."]
     },
     trigonometri: {

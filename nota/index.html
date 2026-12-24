@@ -74,32 +74,32 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 <div id="app"><p>Memuatkan nota…</p></div>
 </main>
 <footer><div class="wrap">Matematik KSSM · SMK Langkon · Ilustrasi Fluent Emoji (Microsoft, lesen MIT)</div></footer>
-<script src="rajah-t5.js?v=25"></script>
-<script src="rajah-nota.js?v=2"></script>
-<script src="nota.js?v=25"></script>
+<script src="rajah-t5.js?v=26"></script>
+<script src="rajah-nota.js?v=3"></script>
+<script src="nota.js?v=26"></script>
 <script src="animasi-alat.js?v=21"></script>
 <script src="animasi-transformasi.js?v=21"></script>
 <script src="animasi-teras.js?v=23"></script>
-<script src="animasi-trigonometri.js?v=22"></script>
-<script src="animasi-matriks.js?v=22"></script>
-<script src="animasi-kuadratik.js?v=22"></script>
-<script src="animasi-gerakan.js?v=22"></script>
-<script src="animasi-ketaksamaan.js?v=21"></script>
-<script src="animasi-ubahan.js?v=22"></script>
-<script src="animasi-asas.js?v=21"></script>
+<script src="animasi-trigonometri.js?v=23"></script>
+<script src="animasi-matriks.js?v=23"></script>
+<script src="animasi-kuadratik.js?v=23"></script>
+<script src="animasi-gerakan.js?v=23"></script>
+<script src="animasi-ketaksamaan.js?v=22"></script>
+<script src="animasi-ubahan.js?v=23"></script>
+<script src="animasi-asas.js?v=22"></script>
 <script src="animasi-set.js?v=22"></script>
-<script src="animasi-rangkaian.js?v=22"></script>
-<script src="animasi-logik.js?v=21"></script>
-<script src="animasi-serakan.js?v=22"></script>
-<script src="animasi-terkumpul.js?v=22"></script>
-<script src="animasi-kebarangkalian.js?v=22"></script>
-<script src="animasi-kewangan.js?v=22"></script>
-<script src="animasi-insurans.js?v=22"></script>
-<script src="animasi-cukai.js?v=22"></script>
-<script src="animasi-pemodelan.js?v=22"></script>
-<script src="animasi-tarikan-data.js?v=22"></script>
+<script src="animasi-rangkaian.js?v=23"></script>
+<script src="animasi-logik.js?v=22"></script>
+<script src="animasi-serakan.js?v=23"></script>
+<script src="animasi-terkumpul.js?v=23"></script>
+<script src="animasi-kebarangkalian.js?v=23"></script>
+<script src="animasi-kewangan.js?v=23"></script>
+<script src="animasi-insurans.js?v=23"></script>
+<script src="animasi-cukai.js?v=23"></script>
+<script src="animasi-pemodelan.js?v=23"></script>
+<script src="animasi-tarikan-data.js?v=23"></script>
 <script src="animasi-tarikan.js?v=22"></script>
-<script src="animasi-teka.js?v=22"></script>
+<script src="animasi-teka.js?v=23"></script>
 <script>
 {
 const BAB={"Tingkatan 4":["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
@@ -176,7 +176,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 new ResizeObserver(()=>requestAnimationFrame(drawPeta)).observe($("#app"));
 addEventListener("hashchange",()=>{fromHash();show()});
 fromHash();
-Promise.all(["t4","t5"].map(t=>fetch(`data/nota-${t}.json?v=26`).then(r=>r.json()).then(j=>D[t]=j))).then(()=>show(false,!location.hash)).catch(()=>$("#app").textContent="Nota tidak dapat dimuatkan. Muat semula laman.");
+Promise.all(["t4","t5"].map(t=>fetch(`data/nota-${t}.json?v=27`).then(r=>r.json()).then(j=>D[t]=j))).then(()=>show(false,!location.hash)).catch(()=>$("#app").textContent="Nota tidak dapat dimuatkan. Muat semula laman.");
 }
 </script>
 <script>navigator.serviceWorker?.register("../sw.js").catch(()=>{})</script>

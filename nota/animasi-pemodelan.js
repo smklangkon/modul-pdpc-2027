@@ -49,9 +49,9 @@
     tajuk: 'Animasi: pemodelan matematik', rujukan: 'Rujukan: Buku Teks Matematik T5, m/s 228–243', vb: [W, H],
     tab: [['kitaran', 'repeat-button', '6 langkah'], ['beras', 'shopping-cart', 'Berbaloikah?'], ['jenis', 'chart-increasing', 'Tiga bentuk'], ['linear', 'automobile', 'Linear'], ['kuadratik', 'water-wave', 'Kuadratik'], ['eksponen', 'money-bag', 'Eksponen'], ['cam', 'thinking-face', 'Cuba jawab']],
     kes: {
-      kitaran: [kes('Beras di kedai jauh', 'm/s 230–233', { m: 'beras' }), kes('Petrol untuk 198 km', 'Contoh 2 · m/s 236', { m: 'petrol' })], beras: [kes('2 kampit, 6 km', 'm/s 231 · berbaloi', { s: 6, n: 2 }), kes('2 kampit, 20 km', 'Terlalu jauh', { s: 20, n: 2 }), kes('1 kampit, 10 km', 'Beli sedikit', { s: 10, n: 1 })],
+      kitaran: [kes('Beras di kedai jauh', 'm/s 230–233', { m: 'beras' }), kes('Petrol untuk 198 km', 'Contoh 2 · m/s 236', { m: 'petrol' })], beras: [kes('2 kampit, 6 km', 'm/s 231 · berbaloi', { s: 6, n: 2 }), kes('2 kampit, 17 km', 'Lebih 16.6 km, tidak berbaloi · m/s 232', { s: 17, n: 2 })],
       jenis: [kes('Garis lurus', 'Mobilisasi Minda 1(a) · m/s 235', { j: 'linear' }), kes('Naik, kemudian turun', 'Mobilisasi Minda 1(c) · m/s 235', { j: 'kuadratik' }), kes('Mendadak', 'Mobilisasi Minda 1(b) · m/s 235', { j: 'eksponen' })],
-      linear: [kes('Petrol untuk 198 km', 'Contoh 2 · m/s 236', { x: 198 }), kes('Petrol untuk 270 km', 'Jarak lain, model sama', { x: 270 }), kes('Simpanan Jeremy', 'Contoh 1 · m/s 234', { b: 1, p: 4000, r: 1.5, h: 4455 })], kuadratik: [kes('Kedalaman sungai', 'Contoh 3 · m/s 237–238', { x: 15 }), kes('Pada 10 m dari tebing', 'Guna model yang sama', { x: 10 })],
+      linear: [kes('Petrol untuk 198 km', 'Contoh 2 · m/s 236', { x: 198 }), kes('Simpanan Jeremy', 'Contoh 1 · m/s 234', { b: 1, p: 4000, r: 1.5, h: 4455 })], kuadratik: [kes('Kedalaman sungai', 'Contoh 3 · m/s 237–238', { x: 15 }), kes('Pada 25 m dari tebing', 'Contoh 3 · banding data 1.7 m', { x: 25 })],
       eksponen: [kes('Faedah kompaun 4%', 'Contoh 4 · m/s 239', { P: 20000, r: 4, t: 5 }), kes('Selepas 40 tahun', 'Contoh 4 · graf m/s 240', { P: 20000, r: 4, t: 40 }), kes('Latihan pelari', 'Latih Kendiri 8.1b', { P: 32, r: 10, t: 6, u: 'km', lb: 'minggu' })]
     },
     bina: (t, z) => BN[t](z),

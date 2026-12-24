@@ -25,7 +25,7 @@
     G.cari = t => { let i = 0; while (i < n - 1 && t > T[i + 1]) i++; const s = seg[i], k = kl((t - T[i]) / s.dt, 0, 1); return { i, k, v: Math.abs(s.v0 + (s.v1 - s.v0) * k), s: S[i] + (m.j === 's' ? s.ds * k : (s.v0 * k + (s.v1 - s.v0) * k * k / 2) * s.h), y: s.a + (s.b - s.a) * k, arah: m.j === 's' ? s.arah : 1 }; };
     G.vmax = Math.max(...seg.map(s => Math.max(Math.abs(s.v0), Math.abs(s.v1))), 1e-9); G.smax = Math.max(...S, 1e-9); return G;
   }
-  const bhg = (a, dt, f) => f > 1 ? `${a} ÷ (${nm(dt)}/60)` : `⟪${a.replace(/^\((.*)\)$/, '$1')}|${nm(dt)}⟫`, lajuKira = (G, s) => bhg(nm(Math.abs(s.ds)), s.dt, G.f), tempoh = (G, s) => `${nm(s.dt)} ${G.tn}`;
+  const bhg = (a, dt, f) => f > 1 ? `⟪${a.replace(/^\((.*)\)$/, '$1')}|${nm(dt)}⟫ × 60` : `⟪${a.replace(/^\((.*)\)$/, '$1')}|${nm(dt)}⟫`, lajuKira = (G, s) => bhg(nm(Math.abs(s.ds)), s.dt, G.f), tempoh = (G, s) => `${nm(s.dt)} ${G.tn}`;
   const NAMA = { kereta: 'Kereta', bas: 'Bas', basikal: 'Basikal', pelari: 'Pelari', kapal: 'Kapal terbang' };
   const WARNA = ['turun', 'datar', 'naik'], kls = a => WARNA[a + 1];
 
@@ -105,7 +105,7 @@
   // ---------- 4. Luas = jarak ----------
   function adeganA(G, F0) {
     const P = paksi(G, KT, 'v', G.y, Ymax(G.y)), hm = z => G.f > 1 ? `(${nm(z.dt)}/60)` : nm(z.dt), rumus = z => !z.arah ? ['Segi empat tepat', `${hm(z)} × ${num(z.a)}`] : !z.a || !z.b ? ['Segi tiga', `½ × ${hm(z)} × ${num(z.a || z.b)}`] : ['Trapezium', `½ × ${hm(z)} × (${num(z.a)} + ${num(z.b)})`];
-    const F = [{ c: `**Luas di bawah graf laju-masa = jarak.** ${G.n > 1 ? `Pecahkan kawasan ini kepada **${G.n} bentuk**.` : 'Lihat bentuk di bawah garis.'}${G.f > 1 ? ' Tukar minit kepada jam dahulu: ÷ 60.' : ''}`, d: 3200 }, ...G.seg.map((z, i) => { const [n, r] = z.a || z.b ? rumus(z) : ['Tiada luas', '0']; return { c: `**${n}.** Luas = ${r} ${eq(z.ds, G.m.su)}.`, d: 4600 }; })];
+    const F = [{ c: `**Luas di bawah graf laju-masa = jarak.** ${G.n > 1 ? `Pecahkan kawasan ini kepada **${G.n} bentuk**.` : 'Lihat bentuk di bawah garis.'}${G.f > 1 ? ' Tukar minit kepada jam dahulu: ⟪minit|60⟫.' : ''}`, d: 3200 }, ...G.seg.map((z, i) => { const [n, r] = z.a || z.b ? rumus(z) : ['Tiada luas', '0']; return { c: `**${n}.** Luas = ${r} ${eq(z.ds, G.m.su)}.`, d: 4600 }; })];
     const tepat = G.seg.every(z => ngam(z.ds)); F.push({ c: `Jumlah jarak ${G.n > 1 ? '= ' + G.seg.map(z => num(z.ds)).join(' + ') + ' ' : ''}${tepat ? eq(G.jum, G.m.su) : `≈ **${num(G.jum)} ${G.m.su}**`}. Laju purata = ${bhg(num(G.jum), G.f > 1 ? G.T[G.n] - G.T[0] : G.masa, G.f)} ${eq((ngam(G.jum) ? G.jum : Math.round(G.jum * 100) / 100) / G.masa, G.vu)}.`, d: 3600 });
     return { G, F, label: 'Luas di bawah graf laju-masa', atas: () => `<span class="gr-tj">Luas di bawah graf = jarak</span>`, lukis: (i, u) => {
       const k = i - 1, t = i === 0 ? G.T[0] : k < G.n ? G.T[k] + G.seg[k].dt * Math.min(1, u / .7) : G.T[G.n]; let g = kepala(G, t) + P.s;
@@ -146,7 +146,8 @@
     pos: [{ j: 's', T: [0, 15, 30, 50], tl: ['0920', '0935', '0950', '1010'], tu: 'minit', su: 'km', ken: 'basikal', A: 'Rumah', B: 'Pejabat pos', lk: .5, tutup: 'Jumlah jarak = pergi 2 km + balik 2 km = **4 km**, bukan 0.' }, [0, 2, 2, 0]],
     muar: [{ j: 's', T: [0, 1, 1.5], tu: 'jam', su: 'km', ken: 'kereta', A: 'Segamat', B: 'Muar', lk: 10 }, [0, 50, 80]],
     peta: [{ j: 's', T: [0, 1, 2, 3], tu: 'jam', su: 'km', ken: 'kereta', A: 'Rumah', B: 'Bandar', lk: 10 }, [0, 50, 50, 0]],
-    ali: [{ j: 's', T: [0, 30, 40, 60], tu: 'minit', su: 'km', ken: 'basikal', A: 'Rumah', B: 'Perpustakaan', lk: 1 }, [0, 6, 6, 10]],
+    rejab: [{ j: 's', T: [0, .75, 1.5, 2.5], tu: 'jam', su: 'km', ken: 'kereta', A: 'Kota Kinabalu', B: 'Keningau', lk: 10 }, [0, 50, 50, 100]],
+    rashid: [{ j: 's', T: [0, 20, 50], tu: 'minit', su: 'km', ken: 'pelari', A: 'Rumah', B: 'Taman permainan', lk: .5, tutup: 'Jumlah jarak = pergi 2 km + balik 2 km = **4 km**, bukan 0.' }, [0, 2, 0]],
     faizal: [{ j: 'v', T: [0, 4], tu: 'jam', su: 'km', ken: 'kereta', A: 'Mula', B: 'Tamat', lk: 10 }, [50, 50]],
     azizul: [{ j: 'v', T: [0, 5], tu: 's', su: 'm', ken: 'kereta', A: 'Mula', B: 'Tamat', lk: 10 }, [0, 50]],
     kapal: [{ j: 'v', T: [0, .5], tu: 'jam', su: 'km', ken: 'kapal', A: 'Mula mendarat', B: 'Berhenti', lk: 100 }, [800, 0]],
@@ -169,7 +170,7 @@
       laju: [kes('Pecutan', 'Contoh 10 · m/s 195', 'azizul'), kes('Laju seragam', 'Rangsangan Minda 1 · m/s 197', 'faizal'), kes('Nyahpecutan', 'Contoh 11 · m/s 196', 'kapal'), kes('Pecut, seragam, brek', 'Contoh 15 · m/s 201', 'wong'), kes('Pecut, seragam, pecut lagi', 'Contoh 14 · m/s 201', 'salina'), kes('Naik, turun, naik', 'Contoh 13 · m/s 198', 'liew'), kes('Van: brek selepas saat ke-10', 'Contoh 18 · m/s 204', 'van')],
       dua: [kes('Laju seragam', 'm/s 197', 's1'), kes('Pergi, berhenti, sambung', 'Contoh 5', 'henti'), kes('Pergi, berhenti, balik', 'Peta konsep', 'peta'), kes('Dua laju berbeza', 'Contoh 7', 'muar'), kes('Pecutan', 'Cabaran · Celik Minda m/s 187', 'azizul'), kes('Pecut, seragam, brek', 'Cabaran · Contoh 15', 'wong')],
       luas: [kes('Segi empat tepat', 'Laju seragam · m/s 197', 'faizal'), kes('Segi tiga', 'Contoh 10', 'azizul'), kes('Tiga bentuk: Contoh 14', 'm/s 201', 'salina'), kes('Tiga bentuk: Contoh 15', 'm/s 201', 'wong'), kes('Unit minit dan km/j', 'Contoh 13 · m/s 198', 'liew'), kes('Van', 'Contoh 18 · m/s 204', 'van')],
-      purata: [kes('Segamat ke Muar', 'Contoh 7 · m/s 189', 'muar'), kes('Ada masa berhenti', 'Graf Contoh 5 · m/s 188', 'henti'), kes('Ali berbasikal', 'Unit minit', 'ali'), kes('Pergi dan balik', 'Graf Contoh 6 · m/s 189', 'pos')]
+      purata: [kes('Segamat ke Muar', 'Contoh 7 · m/s 189', 'muar'), kes('Ada masa berhenti', 'Graf Contoh 5 · m/s 188', 'henti'), kes('Kota Kinabalu ke Keningau', 'Praktis Kendiri 7.1b · m/s 190', 'rejab'), kes('Encik Rashid: unit minit', 'Praktis Kendiri 7.1b · m/s 190', 'rashid'), kes('Pergi dan balik', 'Graf Contoh 6 · m/s 189', 'pos')]
     },
     bina,
     panel(t, z, A, B) {

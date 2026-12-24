@@ -44,8 +44,8 @@
     kes: {
       histogram: [kd('Kelajuan kereta', 'Contoh 3 · m/s 201', 'laju'), kd('Masa berenang', 'Contoh 4 · m/s 202', 'renang'), kd('Tinggi murid', 'Contoh 1 · m/s 199', 'tinggi')],
       bentuk: [kes('Bentuk loceng', 'm/s 203–205', { b: 'loceng' }), kes('Seragam', 'm/s 203–205', { b: 'seragam' }), kes('Pencong ke kanan', 'Contoh 6 · kawasan A', { b: 'kanan' }), kes('Pencong ke kiri', 'Contoh 6 · kawasan B', { b: 'kiri' })],
-      ogif: [kd('Garam dalam makanan', 'Contoh 7 · m/s 207', 'garam'), kd('Jisim nanas', 'Contoh 9 · m/s 211', 'nanas'), kd('Persentil: tapak kaki', 'Latihan 7.1c · m/s 210', 'kaki', { ps: [20, 55, 85] })],
-      sisihan: [kd('Penggunaan air', 'Contoh 10 · m/s 212', 'air'), kd('Masa dalam minit', 'Latihan 7.2a · m/s 213', 'minit')]
+      ogif: [kd('Garam dalam makanan', 'Contoh 7 · m/s 207', 'garam'), kd('Jisim nanas', 'Contoh 9 · m/s 211', 'nanas'), kd('Persentil: tapak kaki', 'Latih Kendiri 7.1c · m/s 210', 'kaki', { ps: [20, 55, 85] })],
+      sisihan: [kd('Penggunaan air', 'Contoh 10 · m/s 212', 'air'), kd('Masa dalam minit', 'Latih Kendiri 7.2a · m/s 213', 'minit')]
     },
     bina: (t, z) => BN[t](z),
     panel(t, z, A) {

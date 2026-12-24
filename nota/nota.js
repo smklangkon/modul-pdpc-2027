@@ -8,7 +8,7 @@
   const SP = '\u00a0', OP = '=≠<>≤≥+−×÷∝∩∪±';
   const pch = '(?:\\([^()]*\\)|[0-9]+(?:\\.[0-9]+)?|[A-Za-zθαπσ][²³ⁿ]?|√)';
   const PCH = new RegExp('(^|[\\s(=−+×÷∝"])(' + pch + '{1,4})/(' + pch + '{1,3})(?![A-Za-z0-9/])', 'g');
-  const bukanPch = (a, b) => /^(km|m|cm)$/.test(a) || (a === '80' && b === '20') || /[A-Za-z]{3}/.test(a.replace(/\([^()]*\)/g, '') + ' ' + b.replace(/\([^()]*\)/g, ''));
+  const bukanPch = (a, b) => /^(km|m|cm)$/.test(a) || /^(80\/20|75\/25)$/.test(a + '/' + b) || /[A-Za-z]{3}/.test(a.replace(/\([^()]*\)/g, '') + ' ' + b.replace(/\([^()]*\)/g, ''));
   const operan = w => /^["(]*[−±√∣]*(RM)?[^A-Za-z]*$/.test(w) || /^["(]*[−√∣∠]?\d*(\.\d+)?[A-Za-zθαπσΣ]{1,2}[²³ⁿ⁻¹′₀-₉ᵢⱼ̄∣)\]}.,;:?!"°]*$/.test(w) || /^(P|n)[(\[].*\)?[.,;:?"]*$/.test(w) || /[\uE000-\uF8FF]/.test(w);
   const PUA = /[\uE000-\uF8FF]/g, lebar = x => x.length + 5 * (x.match(PUA) || []).length; // matriks dan pecahan dikira selebar 6 aksara
   function rapat(t) {
@@ -240,7 +240,7 @@
       if (s.kira.length) {
         h += buka('kira');
         s.kira.forEach((k, j) => {
-          h += `<div class="n-kira" data-n="${k.l.length}"><div class="n-kh">${pic('abacus')}<div><small>Jom kira ${j + 1}</small><b>${fx(k.t)}</b></div></div>
+          h += `<div class="n-kira" data-n="${k.l.length}"><div class="n-kh">${pic('abacus')}<div><small>Jom kira ${j + 1}${k.r ? ` · ${esc(k.r)}` : ''}</small><b>${fx(k.t)}</b></div></div>
           <div class="n-q">${soalan(k.q)}${btnSay(k.q, 'Dengar soalan')}</div>
           <div class="n-rumus">${k.f.map(x => `<div>${fx(x)}</div>`).join('')}</div>
           <ol class="n-step">${langkah(k.l, true)}</ol>
@@ -253,7 +253,7 @@
       if (s.latih.length) {
         h += buka('latih') + `<div class="n-latih"><div class="n-kh">${pic('pencil')}<div><small>Giliran kamu</small><b>Cuba sendiri</b></div></div>`;
         s.latih.forEach((t, j) => {
-          h += `<div class="n-lq" data-k="${esc(t.k)}"><div class="n-q"><p><b>${j + 1}.</b> ${fx(t.q)}</p>${btnSay(t.q, 'Dengar soalan')}</div>
+          h += `<div class="n-lq" data-k="${esc(t.k)}"><div class="n-q"><p><b>${j + 1}.</b> ${fx(t.q)}${t.r ? `<small style="display:block;margin-top:4px;font-size:13px;font-weight:700;color:#6b5a50">${esc(t.r)}</small>` : ''}</p>${btnSay(t.q, 'Dengar soalan')}</div>
             <form class="n-cek"><input type="text" inputmode="text" autocomplete="off" aria-label="Jawapan soalan ${j + 1}" placeholder="Taip jawapan"><button type="submit">Semak</button></form>
             <p class="n-fb" aria-live="polite"></p>
             <details><summary>Lihat jalan kira</summary><ol>${langkah(t.l)}</ol><p class="n-jw">Jawapan: <b>${fx(t.a)}</b></p></details></div>`;

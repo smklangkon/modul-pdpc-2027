@@ -75,7 +75,7 @@
     },
     kewangan: {
       _: { g: 'money-bag', n: 'Pengurusan Kewangan' },
-      smart: { g: 'bullseye', s: '"Saya mahu kaya" bukan matlamat. "Simpan RM1 200 untuk telefon dalam 12 bulan" ialah matlamat SMART.', m: 'Semak setiap huruf S, M, A, R, T.' },
+      smart: { g: 'bullseye', s: '"Saya mahu kaya" bukan matlamat. "Simpan RM1 500 dalam 6 bulan untuk Hari Keluarga" ialah matlamat SMART.', m: 'Semak setiap huruf S, M, A, R, T.' },
       proses: { g: 'repeat-button', s: 'Usahawan muda berjaya kerana merancang duit, bukan kerana nasib.', m: 'Ingat 5 langkah mengikut urutan.' },
       aliran: { g: 'money-with-wings', s: 'Duit masuk lebih atau duit keluar lebih? Aliran tunai memberi tahu sama ada poket "sihat".', m: 'Kira pendapatan − perbelanjaan. Positif atau negatif?' },
       pelan: { g: 'clipboard', s: 'Rancang belanja bulanan macam pengurus pasukan bola merancang taktik.', m: 'Asingkan perbelanjaan tetap dan tidak tetap.' },
