@@ -31,6 +31,56 @@
   // Data ogif dan histogram: kelas 11–20 (2), 21–30 (5), 31–40 (3)
 
   const R = {
+    // ---------- T4 Bab 1 Paksi simetri: y = x² − 6x + 5 dan y = −x² + 6x − 5, punca 1 dan 5, paksi x = 3 ----------
+    paksiSimetri() {
+      const s = (x0, a, atas) => {
+        const X = x => x0 + 14 + x * 19, Y = y => 112 - y * 13, f = x => a * (x - 1) * (x - 5), BR = '#0f6e6a';
+        return tk(x0 + 71, 16, atas, { z: 15, b: 800 }) + panah(x0 + 2, Y(0), x0 + 138, Y(0), { h: 6 }) + tk(x0 + 138, Y(0) + 16, 'x', { z: 13, a: 'end' })
+          + ln(X(3), 44, X(3), 178, { c: BR, w: 2.4, p: '6 5' }) + tk(X(3), 38, 'paksi simetri', { z: 13, b: 700, c: BR })
+          + keluk(f, .55, 5.45, X, Y, { c: CC, w: 3.4 })
+          + sengkang([X(1), Y(0)], [X(3), Y(0)], 2, { k: 5 }) + sengkang([X(3), Y(0)], [X(5), Y(0)], 2, { k: 5 })
+          + titik(X(1), Y(0), 5) + titik(X(5), Y(0), 5) + titik(X(3), Y(f(3)), 5, BR)
+          + tk(X(1) - 9, Y(0) + (a > 0 ? 18 : -9), '1', { b: 800 }) + tk(X(5) + 10, Y(0) + (a > 0 ? 18 : -9), '5', { b: 800 }) + tk(X(3), 194, 'x = 3', { z: 15, b: 800, c: BR });
+      };
+      return svg(300, 202, 'Dua graf kuadratik dengan pintasan-x 1 dan 5. Garis putus-putus x = 3 ialah paksi simetri, di tengah-tengah dua pintasan-x dan melalui titik minimum atau maksimum', s(4, 1, 'a &gt; 0') + s(154, -1, 'a &lt; 0'));
+    },
+    // ---------- T4 Bab 1: rajah lain ----------
+    bentukAm() {
+      const W = ['#8c1d2c', '#0f6e6a', '#a35a00'], P = [[62, 'a = 2'], [150, 'b = −5'], [240, 'c = 3']];
+      return svg(300, 122, 'Dalam 2x² − 5x + 3, a ialah 2, b ialah −5 dan c ialah 3', tk(62, 44, '<tspan fill="' + W[0] + '">2</tspan>x²', { z: 30, b: 800 }) + tk(150, 44, '<tspan fill="' + W[1] + '">− 5</tspan>x', { z: 30, b: 800 }) + tk(240, 44, '+ 3', { z: 30, b: 800, c: W[2] })
+        + P.map(([x, t], i) => panah(x, 84, x, 58, { c: W[i], h: 7 }) + tk(x, 106, t, { z: 18, b: 800, c: W[i] })).join(''));
+    },
+    senyumSedih() {
+      const H = '#0f6e6a', U = '#a35a00';
+      const s = (x0, a, n, t) => { const Y = a > 0 ? y => 118 - y * 62 : y => 56 - y * 62; return tk(x0, 18, n, { z: 16, b: 800 }) + keluk(x => a * x * x, -1.05, 1.05, x => x0 + x * 48, Y, { c: CC, w: 3.6 }) + titik(x0, Y(0), 5.5, H) + tk(x0, a > 0 ? 142 : 44, t, { z: 14, b: 700, c: H }); };
+      const X = x => 116 + x * 48, q = (k, m, c) => keluk(x => k * x * x, -m, m, X, y => 92 - y * 20, { c, w: 3.4 });
+      return svg(300, 152, 'a lebih daripada 0: graf senyum dengan titik minimum. a kurang daripada 0: graf sedih dengan titik maksimum', s(76, 1, 'a &gt; 0', 'titik minimum') + s(224, -1, 'a &lt; 0', 'titik maksimum'))
+        + svg(300, 186, 'y = 3x² lebih tirus daripada y = x², dan y = −3x² ialah y = 3x² yang terbalik', ln(20, 92, 212, 92, { w: 1.6 }) + ln(116, 6, 116, 180, { w: 1.6 }) + q(1, 2, H) + q(3, 1.17, CC) + q(-3, 1.17, U)
+        + tk(222, 26, 'y = x²', { a: 'start', b: 800, z: 15, c: H }) + tk(222, 58, 'y = 3x²', { a: 'start', b: 800, z: 15, c: CC }) + tk(222, 160, 'y = −3x²', { a: 'start', b: 800, z: 15, c: U }) + ln(170, 52, 216, 53, { c: CC, w: 1.4, p: '3 4' }) + ln(170, 156, 216, 155, { c: U, w: 1.4, p: '3 4' }));
+    },
+    pintasanY() {
+      const X = x => 110 + x * 42, Y = y => 116 - y * 19, W = ['#0f6e6a', CC, '#a35a00'];
+      return svg(300, 186, 'Graf y = x² + 2, y = x² dan y = x² − 2 memotong paksi-y pada 2, 0 dan −2', panah(14, Y(0), 212, Y(0), { h: 7 }) + panah(110, 180, 110, 8, { h: 7 }) + tk(210, Y(0) + 17, 'x') + tk(98, 18, 'y')
+        + [2, 0, -2].map((c, i) => keluk(x => x * x + c, -1.75, 1.75, X, Y, { c: W[i], w: 3.2 }) + titik(110, Y(c), 5.5, W[i]) + tk(192, Y(3.06 + c) + 5, ['y = x² + 2', 'y = x²', 'y = x² − 2'][i], { a: 'start', b: 800, z: 15, c: W[i] })).join('')
+        + tk(119, Y(2) - 9, '2', { a: 'start', b: 800, c: W[0] }) + tk(100, Y(-2) + 13, '−2', { a: 'end', b: 800, c: W[2] }));
+    },
+    bilPunca() {
+      const s = (x0, k, t) => panah(x0 - 44, 82, x0 + 45, 82, { h: 6 }) + keluk(x => x * x, -1, 1, x => x0 + x * 34, y => 82 + k - y * (k + 62), { c: CC, w: 3.4 }) + (k > 0 ? [-1, 1].map(d => titik(x0 + d * 34 * Math.sqrt(k / (k + 62)), 82, 5.5, '#0f6e6a')).join('') : k ? '' : titik(x0, 82, 5.5, '#0f6e6a')) + tk(x0, 136, t, { b: 800, z: 14 });
+      return svg(300, 146, 'Graf memotong paksi-x di dua titik: 2 punca. Menyentuh di satu titik: 1 punca. Tidak menyentuh: tiada punca', s(50, 28, '2 punca') + s(150, 0, '1 punca') + s(250, -24, 'tiada punca'));
+    },
+    darabSilang() {
+      const H = '#0f6e6a', o = { z: 20, b: 800 };
+      return svg(300, 172, 'Darab silang bagi x² − 5x + 6: x dengan −2 dan x dengan −3, jumlah −5x', tk(40, 42, 'x', o) + tk(40, 92, 'x', o) + tk(130, 42, '−2', { ...o, c: CC }) + tk(130, 92, '−3', { ...o, c: CC })
+        + ln(56, 42, 108, 80, { c: H }) + ln(56, 80, 108, 42, { c: H }) + tk(246, 42, '−2x', o) + tk(246, 92, '−3x', o) + ln(18, 108, 278, 108)
+        + tk(40, 134, 'x²', { ...o, c: H }) + tk(130, 134, '+6', { ...o, c: H }) + tk(246, 134, '−5x', { ...o, c: H }) + tk(150, 164, 'x² − 5x + 6 = (x − 2)(x − 3)', { z: 16, b: 800, c: CC }));
+    },
+    lakarGraf() { // y = x² − 6x + 5
+      const X = x => 48 + x * 36, Y = y => 138 - y * 17, H = '#0f6e6a', o = { b: 800, z: 14 };
+      return svg(300, 236, 'Lakaran y = x² − 6x + 5: pintasan-y (0, 5), punca 1 dan 5, titik minimum (3, −4)', panah(14, Y(0), 292, Y(0), { h: 7 }) + panah(X(0), 228, X(0), 10, { h: 7 }) + tk(288, Y(0) + 18, 'x') + tk(X(0) + 14, 20, 'y') + tk(X(0) - 9, Y(0) + 16, 'O')
+        + ln(X(3), Y(6), X(3), Y(-4.6), { c: H, p: '6 5' }) + keluk(x => x * x - 6 * x + 5, -.3, 6.3, X, Y, { c: CC, w: 3.6 })
+        + [[0, 5], [1, 0], [5, 0], [3, -4]].map(([x, y]) => titik(X(x), Y(y), 5.5, H)).join('')
+        + tk(X(0) + 13, Y(5) + 3, '(0, 5)', { ...o, a: 'start' }) + tk(X(1) + 10, Y(0) - 9, '1', o) + tk(X(5) - 10, Y(0) - 9, '5', o) + tk(X(3), Y(-4) + 25, '(3, −4)', o) + tk(X(3), Y(6) - 7, 'y = x² − 6x + 5', { ...o, z: 15, c: CC }));
+    },
     // ---------- Bab 1 Ubahan ----------
     ubahLangsung() { // roti: 2 → RM4, 4 → RM8
       const X = x => 46 + x * 46, Y = y => 150 - y * 14.5;
