@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modul PdPc 2027</title>
-<meta name="description" content="Modul Matematik SPM 2027 untuk murid Tingkatan 4 dan 5 SMK Langkon: soalan ikut bab dan nota beranimasi.">
+<meta name="description" content="Modul Matematik SPM 2027 untuk murid Tingkatan 4 dan 5 SMK Langkon: soalan ikut bab, set SPM Sebenar dan nota beranimasi.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8c1d2c">
 <link rel="icon" type="image/png" href="ikon/favicon-48.png">
@@ -39,19 +39,19 @@ header h1{font-size:clamp(30px,5vw,46px)}header p{margin:8px 0 0;max-width:60ch}
 .mod{background:#fff;color:#1d1613;color-scheme:light;border-radius:12px;padding:clamp(12px,3vw,28px);overflow-x:auto;line-height:1.5;margin-bottom:24px}
 .mod table{border-collapse:collapse;width:100%;margin:10px 0}.mod th,.mod td{border:1px solid #d8ccc0;padding:6px 8px;vertical-align:top;text-align:left;font-weight:400}
 .mod table table th,.mod table table td{border-color:#eee}
-.mod img{max-width:100%;height:auto!important}.mod p{margin:6px 0}
+.mod img{max-width:100%;height:auto!important}.mod p{margin:6px 0}.mod .sq{margin-top:18px;scroll-margin-top:76px}.mod .tuju{background:#ffeeb8;border-radius:6px;box-shadow:0 0 0 6px #ffeeb8}
 .mod .jenis{background:#8c1d2c;color:#fff;padding:8px 12px;border-radius:8px;margin-top:22px;scroll-margin-top:70px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 0}
 .app{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .app button{background:var(--sun);color:#2a1a00}.app .lt{background:transparent;color:#fff6ea;box-shadow:inset 0 0 0 2px #fff6ea}.app small{flex:1 1 100%;font-size:14px}.app small:empty{display:none}
 dialog{border:0;border-radius:16px;padding:22px;width:min(480px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
 dialog h2{font-size:24px}dialog p{margin:12px 0}
-@media print{@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.mod .tuju{background:none;box-shadow:none}.mod .sq{break-after:avoid}@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, kemudian cuba soalan modul bab itu.</p>
-<div class="app" id="app"><button type="button" id="pasang">Pasang app</button><button type="button" class="lt" id="simpan" hidden>Simpan semua bab (7 MB)</button><small id="appN" role="status"></small></div></div></header>
+<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, cuba soalan modul bab itu, kemudian latih tubi dengan SPM Sebenar.</p>
+<div class="app" id="app"><button type="button" id="pasang">Pasang app</button><button type="button" class="lt" id="simpan" hidden>Simpan semua bab dan set SPM (13 MB)</button><small id="appN" role="status"></small></div></div></header>
 <dialog id="cara" aria-labelledby="cT"><h2 id="cT">Cara pasang app</h2>
 <p><b>Telefon Android:</b> buka laman ini di Chrome, tekan ⋮ di atas kanan, kemudian pilih <b>Tambah pada Skrin utama</b> atau <b>Pasang apl</b>.</p>
 <p><b>iPhone atau iPad:</b> buka di Safari, tekan butang Kongsi, kemudian pilih <b>Tambah ke Skrin Utama</b>.</p>
@@ -60,7 +60,7 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 <button type="button" class="go" id="tutup">Tutup</button></dialog>
 <main class="wrap">
 <section id="utama">
-<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button></div>
+<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button><button type="button" class="tab" data-t="spm">SPM Sebenar</button></div>
 <div class="babs" id="babs"></div>
 </section>
 <section id="baca" hidden>
@@ -76,23 +76,46 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 const BAB={t4:["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
 t5:["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"]};
 const JENIS={"t4": {"1": "ABC", "2": "ABC", "3": "ABCDEFGH", "4": "ABCDEF", "5": "ABCDE", "6": "ABCD", "7": "ABCD", "8": "ABC", "9": "ABCD", "10": "AB"}, "t5": {"1": "ABC", "2": "ABCDE", "3": "ABCDE", "4": "ABCDE", "5": "ABCDE", "6": "ABCD", "7": "ABCD"}};
+const SPM=["2021","2021-sept","2022","2022-sept","2023","2023-sept","2024","2024-ogos","2025"];
+const nSPM=k=>"SPM "+k.replace("-sept"," September").replace("-ogos"," Ogos");
 const $=s=>document.querySelector(s);let req=0;
 function utama(t){
   ++req;$("#utama").hidden=false;$("#baca").hidden=true;document.title="Modul PdPc 2027";
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  if(t==="spm"){$("#babs").innerHTML=SPM.map(k=>`<article class="bab"><b>${k.slice(0,4)}</b><span>${nSPM(k)}</span><div class="a"><a class="b go" href="#spm-${k}-k1">Kertas 1</a><a class="b nota" href="#spm-${k}-k2">Kertas 2</a></div></article>`).join("");return}
   $("#babs").innerHTML=BAB[t].map((n,i)=>`<article class="bab"><b>${i+1}</b><span>${n}</span><div class="a">${JENIS[t][i+1]?`<a class="b go" href="#${t}-${i+1}">Soalan</a>`:""}<a class="b nota" href="nota/#${t}-${i+1}">Nota</a></div></article>`).join("");
 }
 async function baca(t,b){
-  const my=++req,j=JENIS[t][b],nm=`Tingkatan ${t[1]} · Bab ${b}: ${BAB[t][b-1]}`;
+  $("#mod").dataset.id="";const my=++req,j=JENIS[t][b],nm=`Tingkatan ${t[1]} · Bab ${b}: ${BAB[t][b-1]}`;
   $("#utama").hidden=true;$("#baca").hidden=false;scrollTo(0,0);
   $("#tt").textContent=nm;document.title=`Modul PdPc 2027 - T${t[1]} Bab ${b}`;
-  $("#balik").href="#"+t;$("#nota").href=`nota/#${t}-${b}`;$("#cetak").disabled=true;
+  $("#balik").href="#"+t;$("#balik").textContent="← Semua bab";$("#nota").hidden=false;$("#nota").href=`nota/#${t}-${b}`;$("#cetak").disabled=true;
   $("#jj").innerHTML=[...j].map(x=>`<button type="button" class="ghost" data-j="${x}">Jenis ${x}</button>`).join("");
   $("#mod").textContent="Memuatkan soalan…";
   try{const r=await fetch(`modul/${t}-${b}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#cetak").disabled=false}
   catch{if(my===req)$("#mod").textContent="Soalan tidak dapat dimuatkan. Semak internet, kemudian muat semula laman."}
 }
-function laluan(){const m=location.hash.match(/^#(t4|t5)(?:-(\d+))?$/),t=m?m[1]:"t4";m&&m[2]&&JENIS[t][m[2]]?baca(t,+m[2]):utama(t)}
+async function spm(k,q){
+  const id="spm-"+k;
+  if($("#mod").dataset.id!==id||$("#baca").hidden){
+    const my=++req,[,th,kt]=k.match(/^(.*)-k([12])$/),nm=`${nSPM(th)} · Kertas ${kt}`;
+    $("#utama").hidden=true;$("#baca").hidden=false;scrollTo(0,0);
+    $("#tt").textContent=nm;document.title=`Modul PdPc 2027 - ${nm}`;
+    $("#balik").href="#spm";$("#balik").textContent="← Semua set SPM";$("#nota").hidden=true;$("#cetak").disabled=true;
+    $("#jj").innerHTML="";$("#mod").textContent="Memuatkan soalan…";$("#mod").dataset.id="";
+    try{const r=await fetch(`spm/${k}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#mod").dataset.id=id;$("#cetak").disabled=false;
+      $("#jj").innerHTML=[...document.querySelectorAll("#mod .jenis")].map(x=>`<button type="button" class="ghost" data-j="${x.id.slice(2)}">${x.textContent}</button>`).join("")}
+    catch{if(my===req)$("#mod").textContent="Soalan tidak dapat dimuatkan. Semak internet, kemudian muat semula laman.";return}
+  }
+  document.querySelectorAll("#mod .tuju").forEach(x=>x.classList.remove("tuju"));
+  const s=q&&document.getElementById("q-"+q);if(!s)return;
+  s.classList.add("tuju");const ke=()=>s.scrollIntoView({block:"start"});ke();
+  // Rajah di atas soalan mungkin belum siap dimuatkan, jadi betulkan kedudukan selepas itu.
+  Promise.all([...document.querySelectorAll("#mod img")].filter(i=>i.compareDocumentPosition(s)&4).map(i=>{i.loading="eager";return i.decode().catch(()=>{})})).then(()=>{if(s.isConnected&&s.classList.contains("tuju"))ke()});
+}
+function laluan(){const x=location.hash.match(/^#spm(?:-(\d{4}(?:-sept|-ogos)?)-k([12])(?:-(\d+))?)?$/);
+  if(x){x[1]&&SPM.includes(x[1])?spm(`${x[1]}-k${x[2]}`,x[3]):utama("spm");return}
+  const m=location.hash.match(/^#(t4|t5)(?:-(\d+))?$/),t=m?m[1]:"t4";m&&m[2]&&JENIS[t][m[2]]?baca(t,+m[2]):utama(t)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.t)location.hash=b.dataset.t;
   else if(b.dataset.j)$("#mod #j-"+b.dataset.j)?.scrollIntoView({block:"start"});
@@ -115,7 +138,7 @@ SP.onclick=async()=>{
     const kerja=async()=>{for(let x;x=baris.shift();){const r=await fetch(x,{cache:"no-cache"});if(!r.ok)throw 0;await r.arrayBuffer();N.textContent=`Menyimpan… ${Math.round(++n/f.length*100)}%`}};
     await Promise.all([1,2,3,4].map(kerja));
     try{localStorage.setItem("luartalian","1")}catch{}
-    N.textContent="Siap. Semua bab boleh dibuka tanpa internet.";SP.textContent="Kemas kini salinan luar talian";
+    N.textContent="Siap. Semua bab dan set SPM boleh dibuka tanpa internet.";SP.textContent="Kemas kini salinan luar talian";
   }catch{N.textContent="Belum selesai. Semak internet, kemudian tekan sekali lagi."}
   SP.disabled=false};
 }
