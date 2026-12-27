@@ -50,8 +50,8 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, cuba soalan modul bab itu, kemudian latih tubi dengan SPM Sebenar.</p>
-<div class="app" id="app"><button type="button" id="pasang">Pasang app</button><button type="button" class="lt" id="simpan" hidden>Simpan semua bab dan set SPM (13 MB)</button><small id="appN" role="status"></small></div></div></header>
+<header><div class="wrap"><h1>Modul PdPc 2027</h1><p>Matematik KSSM Tingkatan 4 dan 5, SMK Langkon. Belajar dengan nota beranimasi, cuba soalan modul bab itu, kemudian latih tubi dengan SPM Sebenar. Asas masih lemah? Buka Ulang Kaji T1, T2 dan T3.</p>
+<div class="app" id="app"><button type="button" id="pasang">Pasang app</button><button type="button" class="lt" id="simpan" hidden>Simpan semua bab dan set SPM (16 MB)</button><small id="appN" role="status"></small></div></div></header>
 <dialog id="cara" aria-labelledby="cT"><h2 id="cT">Cara pasang app</h2>
 <p><b>Telefon Android:</b> buka laman ini di Chrome, tekan ⋮ di atas kanan, kemudian pilih <b>Tambah pada Skrin utama</b> atau <b>Pasang apl</b>.</p>
 <p><b>iPhone atau iPad:</b> buka di Safari, tekan butang Kongsi, kemudian pilih <b>Tambah ke Skrin Utama</b>.</p>
@@ -60,7 +60,7 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 <button type="button" class="go" id="tutup">Tutup</button></dialog>
 <main class="wrap">
 <section id="utama">
-<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button><button type="button" class="tab" data-t="spm">SPM Sebenar</button></div>
+<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4">Tingkatan 4</button><button type="button" class="tab" data-t="t5">Tingkatan 5</button><button type="button" class="tab" data-t="t1">Ulang Kaji T1</button><button type="button" class="tab" data-t="t2">Ulang Kaji T2</button><button type="button" class="tab" data-t="t3">Ulang Kaji T3</button><button type="button" class="tab" data-t="spm">SPM Sebenar</button></div>
 <div class="babs" id="babs"></div>
 </section>
 <section id="baca" hidden>
@@ -74,8 +74,11 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 <script>
 {
 const BAB={t4:["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
-t5:["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"]};
-const JENIS={"t4": {"1": "ABC", "2": "ABC", "3": "ABCDEFGH", "4": "ABCDEF", "5": "ABCDE", "6": "ABCD", "7": "ABCD", "8": "ABC", "9": "ABCD", "10": "AB"}, "t5": {"1": "ABC", "2": "ABCDE", "3": "ABCDE", "4": "ABCDE", "5": "ABCDE", "6": "ABCD", "7": "ABCD"}};
+t5:["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"],
+t1:["Nombor Nisbah","Faktor dan Gandaan","Kuasa Dua, Punca Kuasa Dua, Kuasa Tiga dan Punca Kuasa Tiga","Nisbah, Kadar dan Kadaran","Ungkapan Algebra","Persamaan Linear","Ketaksamaan Linear","Garis dan Sudut","Poligon Asas","Perimeter dan Luas","Pengenalan Set","Pengendalian Data","Teorem Pythagoras"],
+t2:["Pola dan Jujukan","Pemfaktoran dan Pecahan Algebra","Rumus Algebra","Poligon","Bulatan","Bentuk Geometri Tiga Dimensi","Koordinat","Graf Fungsi","Laju dan Pecutan","Kecerunan Garis Lurus","Transformasi Isometri","Sukatan Kecenderungan Memusat","Kebarangkalian Mudah"],
+t3:["Indeks","Bentuk Piawai","Matematik Pengguna: Simpanan dan Pelaburan, Kredit dan Hutang","Lukisan Berskala","Nisbah Trigonometri","Sudut dan Tangen bagi Bulatan","Pelan dan Dongakan","Lokus dalam Dua Dimensi","Garis Lurus"]};
+const JENIS={"t4": {"1": "ABC", "2": "ABC", "3": "ABCDEFGH", "4": "ABCDEF", "5": "ABCDE", "6": "ABCD", "7": "ABCD", "8": "ABC", "9": "ABCD", "10": "AB"}, "t5": {"1": "ABC", "2": "ABCDE", "3": "ABCDE", "4": "ABCDE", "5": "ABCDE", "6": "ABCD", "7": "ABCD"}, "t1": {"1": "AB", "2": "AB", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB", "10": "AB", "11": "AB", "12": "AB", "13": "AB"}, "t2": {"1": "AB", "2": "ABC", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB", "10": "AB", "11": "AB", "12": "AB", "13": "AB"}, "t3": {"1": "AB", "2": "AB", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB"}};
 const SPM=["2021","2021-sept","2022","2022-sept","2023","2023-sept","2024","2024-ogos","2025"];
 const nSPM=k=>"SPM "+k.replace("-sept"," September").replace("-ogos"," Ogos");
 const $=s=>document.querySelector(s);let req=0;
@@ -115,7 +118,7 @@ async function spm(k,q){
 }
 function laluan(){const x=location.hash.match(/^#spm(?:-(\d{4}(?:-sept|-ogos)?)-k([12])(?:-(\d+))?)?$/);
   if(x){x[1]&&SPM.includes(x[1])?spm(`${x[1]}-k${x[2]}`,x[3]):utama("spm");return}
-  const m=location.hash.match(/^#(t4|t5)(?:-(\d+))?$/),t=m?m[1]:"t4";m&&m[2]&&JENIS[t][m[2]]?baca(t,+m[2]):utama(t)}
+  const m=location.hash.match(/^#(t[1-5])(?:-(\d+))?$/),t=m?m[1]:"t4";m&&m[2]&&JENIS[t][m[2]]?baca(t,+m[2]):utama(t)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.t)location.hash=b.dataset.t;
   else if(b.dataset.j)$("#mod #j-"+b.dataset.j)?.scrollIntoView({block:"start"});

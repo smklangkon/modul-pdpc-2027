@@ -63,11 +63,11 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 </head>
 <body>
 <header class="top"><div class="wrap">
-<h1>Nota Matematik Tingkatan 4 dan 5</h1>
+<h1>Nota Matematik Tingkatan 1 hingga 5</h1>
 <p>Setiap subtopik ada Nota, Animasi, Contoh dan Latihan. Tekan 🔊 untuk dengar. <a href="../" id="kem">← Soalan modul</a></p>
 </div></header>
 <main class="wrap">
-<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4" aria-pressed="true">Tingkatan 4</button><button type="button" class="tab" data-t="t5" aria-pressed="false">Tingkatan 5</button></div>
+<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4" aria-pressed="true">Tingkatan 4</button><button type="button" class="tab" data-t="t5" aria-pressed="false">Tingkatan 5</button><button type="button" class="tab" data-t="t1" aria-pressed="false">Ulang Kaji T1</button><button type="button" class="tab" data-t="t2" aria-pressed="false">Ulang Kaji T2</button><button type="button" class="tab" data-t="t3" aria-pressed="false">Ulang Kaji T3</button></div>
 <button type="button" class="tukar" id="tukar" aria-expanded="false" aria-controls="babs"></button>
 <div class="babs" id="babs" role="group" aria-label="Pilih bab"></div>
 <h2 id="tt"></h2>
@@ -76,7 +76,8 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 <footer><div class="wrap">Matematik KSSM · SMK Langkon · Ilustrasi Fluent Emoji (Microsoft, lesen MIT)</div></footer>
 <script src="rajah-t5.js?v=26"></script>
 <script src="rajah-nota.js?v=3"></script>
-<script src="nota.js?v=26"></script>
+<script src="rajah-asas.js?v=1"></script>
+<script src="nota.js?v=27"></script>
 <script src="animasi-alat.js?v=21"></script>
 <script src="animasi-transformasi.js?v=21"></script>
 <script src="animasi-teras.js?v=23"></script>
@@ -98,12 +99,16 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 <script src="animasi-cukai.js?v=23"></script>
 <script src="animasi-pemodelan.js?v=23"></script>
 <script src="animasi-tarikan-data.js?v=23"></script>
+<script src="animasi-asas13.js?v=1"></script>
 <script src="animasi-tarikan.js?v=22"></script>
 <script src="animasi-teka.js?v=23"></script>
 <script>
 {
 const BAB={"Tingkatan 4":["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
-"Tingkatan 5":["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"]};
+"Tingkatan 5":["Ubahan","Matriks","Matematik Pengguna: Insurans","Matematik Pengguna: Percukaian","Kekongruenan, Pembesaran dan Gabungan Transformasi","Nisbah dan Graf Fungsi Trigonometri","Sukatan Serakan Data Terkumpul","Pemodelan Matematik"],
+"Tingkatan 1":["Nombor Nisbah","Faktor dan Gandaan","Kuasa Dua, Punca Kuasa Dua, Kuasa Tiga dan Punca Kuasa Tiga","Nisbah, Kadar dan Kadaran","Ungkapan Algebra","Persamaan Linear","Ketaksamaan Linear","Garis dan Sudut","Poligon Asas","Perimeter dan Luas","Pengenalan Set","Pengendalian Data","Teorem Pythagoras"],
+"Tingkatan 2":["Pola dan Jujukan","Pemfaktoran dan Pecahan Algebra","Rumus Algebra","Poligon","Bulatan","Bentuk Geometri Tiga Dimensi","Koordinat","Graf Fungsi","Laju dan Pecutan","Kecerunan Garis Lurus","Transformasi Isometri","Sukatan Kecenderungan Memusat","Kebarangkalian Mudah"],
+"Tingkatan 3":["Indeks","Bentuk Piawai","Matematik Pengguna: Simpanan dan Pelaburan, Kredit dan Hutang","Lukisan Berskala","Nisbah Trigonometri","Sudut dan Tangen bagi Bulatan","Pelan dan Dongakan","Lokus dalam Dua Dimensi","Garis Lurus"]};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let fid=0;
@@ -166,7 +171,7 @@ function show(scroll,buka=false){
   if(scroll)$("#tt").scrollIntoView({block:"start"});
 }
 addEventListener("click",e=>{if(e.target.id==="kem")e.target.href="../"+(TG==="t5"&&B===8?"":"#"+TG+"-"+B)},true);
-function fromHash(){const m=location.hash.match(/^#(t4|t5)-(\d+)$/);if(m){TG=m[1];B=+m[2]}}
+function fromHash(){const m=location.hash.match(/^#(t[1-5])-(\d+)$/);if(m){TG=m[1];B=+m[2]}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="tukar")senarai(b.getAttribute("aria-expanded")!=="true");
   else if(b.classList.contains("tab")){NOTA.henti();TG=b.dataset.t;B=1;show(false,true)}
@@ -176,7 +181,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 new ResizeObserver(()=>requestAnimationFrame(drawPeta)).observe($("#app"));
 addEventListener("hashchange",()=>{fromHash();show()});
 fromHash();
-Promise.all(["t4","t5"].map(t=>fetch(`data/nota-${t}.json?v=27`).then(r=>r.json()).then(j=>D[t]=j))).then(()=>show(false,!location.hash)).catch(()=>$("#app").textContent="Nota tidak dapat dimuatkan. Muat semula laman.");
+Promise.all(["t4","t5","t1","t2","t3"].map(t=>fetch(`data/nota-${t}.json?v=27`).then(r=>r.json()).then(j=>D[t]=j))).then(()=>show(false,!location.hash)).catch(()=>$("#app").textContent="Nota tidak dapat dimuatkan. Muat semula laman.");
 }
 </script>
 <script>navigator.serviceWorker?.register("../sw.js").catch(()=>{})</script>

@@ -6,7 +6,7 @@
   // fx: teks nota → HTML. Matriks ⟦a b / c d⟧, pecahan k/x (kecuali unit km/j, m/s dan nisbah 80/20),
   // nombor RM1 500 tidak terputus, dan baris tidak berakhir dengan = + − × ÷.
   const SP = '\u00a0', OP = '=≠<>≤≥+−×÷∝∩∪±';
-  const pch = '(?:\\([^()]*\\)|[0-9]+(?:\\.[0-9]+)?|[A-Za-zθαπσ][²³ⁿ]?|√)';
+  const pch = '(?:\\((?:[^()]|\\([^()]*\\))*\\)|[0-9]+(?:\\.[0-9]+)?|[A-Za-zθαπσ][²³ⁿ]?|√)';
   const PCH = new RegExp('(^|[\\s(=−+×÷∝"])(' + pch + '{1,4})/(' + pch + '{1,3})(?![A-Za-z0-9/])', 'g');
   const bukanPch = (a, b) => /^(km|m|cm)$/.test(a) || /^(80\/20|75\/25)$/.test(a + '/' + b) || /[A-Za-z]{3}/.test(a.replace(/\([^()]*\)/g, '') + ' ' + b.replace(/\([^()]*\)/g, ''));
   const operan = w => /^["(]*[−±√∣]*(RM)?[^A-Za-z]*$/.test(w) || /^["(]*[−√∣∠]?\d*(\.\d+)?[A-Za-zθαπσΣ]{1,2}[²³ⁿ⁻¹′₀-₉ᵢⱼ̄∣)\]}.,;:?!"°]*$/.test(w) || /^(P|n)[(\[].*\)?[.,;:?"]*$/.test(w) || /[\uE000-\uF8FF]/.test(w);
@@ -32,7 +32,7 @@
   const fxAnim = v => String(v ?? '').split(/⟦(.*?)⟧/).map((x, i) => i % 2 ? matriks(x) : esc(x)).join('');
   const fx = v => {
     const sim = [], simpan = h => String.fromCharCode(0xE000 + sim.push(h) - 1);
-    let t = String(v ?? '').replace(/⟦(.*?)⟧/g, (m, c) => simpan(matriks(c)));
+    let t = String(v ?? '').replace(/⟦(.*?)⟧/g, (m, c) => simpan(matriks(c))).replace(/\^\(([^()]*)\)/g, (m, c) => simpan('<sup>' + esc(c) + '</sup>'));
     t = t.replace(PCH, (m, p, a, b) => bukanPch(a, b) ? m : p + simpan('<span class="n-pc" role="math" aria-label="' + esc(a + ' per ' + b) + '"><span>' + esc(kupas(a)) + '</span><i>/</i><span>' + esc(kupas(b)) + '</span></span>'));
     // "A = matriks" kekal sebaris: pelayar boleh memutuskan baris di tepi matriks atau pecahan walaupun ada ruang tetap
     const h = esc(rapat(t));
@@ -41,7 +41,7 @@
       .replace(/∣([^∣<]{1,8})∣/g, (m, x) => `<span role="math" aria-label="${/^[A-Z]$/.test(x) ? 'penentu' : 'nilai mutlak'} ${x}" style="border:solid;border-width:0 1.7px;padding:0 .2em;margin:0 .14em;white-space:nowrap">${x}</span>`);
   };
   // (ad − bc) di bawah garis pecahan tidak perlukan kurungan
-  const kupas = a => { const m = a.match(/^\(([^()]*)\)$/); return m ? m[1] : a; };
+  const kupas = a => { const m = a.match(/^\(((?:[^()]|\([^()]*\))*)\)$/); return m ? m[1] : a; };
   const pic = (n, cls = '') => `<img class="n-im ${cls}" src="${IMG}${esc(n)}.webp" alt="" decoding="async">`;
   const tile = g => `<div class="n-tile">${g.split('+').map(x => pic(x)).join('')}</div>`;
   const WARNA = ['#8c1d2c', '#0f6e6a', '#a35a00', '#2f56a6', '#6a3d9a', '#2e7d32', '#b0306a'];
@@ -98,7 +98,7 @@
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
   const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
   function bacaan(t) {
-    let s = ' ' + t.replace(/⟦(.*?)⟧/g, (m, c) => ' matriks, ' + c.replace(/\//g, ', ') + ', ') + ' ';
+    let s = ' ' + t.replace(/\^\(([^()]*)\)/g, ' kuasa $1 ').replace(/⟦(.*?)⟧/g, (m, c) => ' matriks, ' + c.replace(/\//g, ', ') + ', ') + ' ';
     s = s.replace(/(\d) (\d{3})(?!\d)/g, '$1$2').replace(/(\d) (\d{3})(?!\d)/g, '$1$2');
     s = s.replace(/RM\s?(\d+(?:\.\d+)?)/g, '$1 ringgit');
     s = s.replace(/(\d)([₀-₉]+)/g, (m, a, b) => a + ' asas ' + [...b].map(c => SUB[c]).join(''));
