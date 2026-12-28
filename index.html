@@ -72,7 +72,7 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 <div class="mod" id="mod"></div>
 </section>
 </main>
-<footer><div class="wrap hc"><img src="ikon/logo-smk-langkon.png" alt="" width="48" height="48"><div><p><b>© 2027 Panitia Matematik, SMK Langkon.</b> Disediakan oleh Marilyn Gakim.</p><p>Untuk kegunaan PdPc sahaja.</p></div></div></footer>
+<footer><div class="wrap hc"><img src="ikon/logo-smk-langkon.png" alt="" width="48" height="48"><div><p><b>© 2027 Panitia Matematik, SMK Langkon</b></p><p>Disediakan oleh Marilyn Gakim</p></div></div></footer>
 <script>
 {
 const BAB={t4:["Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah","Asas Nombor","Penaakulan Logik","Operasi Set","Rangkaian dalam Teori Graf","Ketaksamaan Linear dalam Dua Pemboleh Ubah","Graf Gerakan","Sukatan Serakan Data Tak Terkumpul","Kebarangkalian Peristiwa Bergabung","Matematik Pengguna: Pengurusan Kewangan"],
@@ -86,7 +86,7 @@ const nSPM=k=>"SPM "+k.replace("-sept"," September").replace("-ogos"," Ogos");
 const $=s=>document.querySelector(s);let req=0;
 // Baris hak cipta di jidar bawah setiap helaian bercetak; tidak mengubah bilangan halaman
 const kaki=x=>{$("#kakiCetak").textContent=`@page{@bottom-center{content:"${x}";font:8pt Arial,sans-serif;color:#555}}`};
-const KM="© 2027 Panitia Matematik SMK Langkon · Disediakan oleh Marilyn Gakim · Untuk kegunaan PdPc sahaja",KS="Soalan SPM ialah hak pemilik asalnya · Ditaip semula untuk PdPc oleh Panitia Matematik SMK Langkon";
+const KM="© 2027 Panitia Matematik SMK Langkon · Disediakan oleh Marilyn Gakim",KS="Soalan SPM ialah hak pemilik asalnya · Ditaip semula untuk PdPc oleh Panitia Matematik SMK Langkon";
 function utama(t){
   ++req;$("#utama").hidden=false;$("#baca").hidden=true;document.title="Modul PdPc 2027";
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
