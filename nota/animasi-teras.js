@@ -33,6 +33,20 @@
     };
   }
 
+  // Kelajuan main: satu tetapan bagi semua animasi selagi halaman dibuka. Butang Laju bertukar 1× → 1.5× → 2× → 1×; lukisan, masa berhenti dan suara ikut sama
+  const KALI = [1, 1.5, 2]; let tl = 0;
+  const laju = {
+    kali: 1,
+    isi: () => `<span>Laju</span><b>${laju.kali}×</b>`,
+    label: () => `Laju ${laju.kali}×. ${laju.kali < 2 ? 'Tekan untuk lajukan animasi' : 'Tekan untuk kembali ke kelajuan biasa'}`,
+    butang: () => `<button type="button" class="tx-b tx-laju${laju.kali > 1 ? ' on' : ''}" data-a="laju" aria-label="${laju.label()}">${laju.isi()}</button>`,
+    tukar(ulangSuara) {
+      laju.kali = KALI[(KALI.indexOf(laju.kali) + 1) % KALI.length];
+      document.querySelectorAll('.tx-laju').forEach(b => { b.innerHTML = laju.isi(); b.classList.toggle('on', laju.kali > 1); b.setAttribute('aria-label', laju.label()); });
+      clearTimeout(tl); tl = setTimeout(ulangSuara, 300); // tunggu sebentar kerana murid mungkin menekan dua kali berturut-turut
+    }
+  };
+
   function teras(el, N, K, mula) {
     // pcn: ⟪atas|bawah⟫ → pecahan bertingkat. pch: juga nombor/nombor (kecuali nisbah seperti 75/25)
     const min = s => s.replace(/x\u0304/g, '<span role="math" aria-label="min" style="display:inline-block;line-height:.62;border-top:.08em solid">x</span>');
@@ -49,7 +63,7 @@
       <div class="tx-main"><div class="tx-kiri"><div class="tx-pers"></div>
         <div class="tx-satah"><svg viewBox="0 0 ${K.vb[0]} ${K.vb[1]}" role="img"></svg><button type="button" class="tx-mula">${ik('main')}<span>Mula animasi</span></button></div>
         <div class="tx-kawal"><button type="button" class="tx-b" data-a="undur" aria-label="Langkah sebelum">${ik('undur')}</button><button type="button" class="tx-b utama" data-a="main" aria-label="Main">${ik('main')}</button><button type="button" class="tx-b" data-a="maju" aria-label="Langkah seterusnya">${ik('maju')}</button>
-          <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">
+          <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">${laju.butang()}
           <button type="button" class="tx-b" data-a="suara" aria-label="Suara" aria-pressed="true">${ik('suara')}</button>${document.fullscreenEnabled ? `<button type="button" class="tx-b" data-a="penuh" aria-label="Skrin penuh">${ik('penuh')}</button>` : ''}</div></div>
       <div class="tx-kanan"><div class="tx-kap" aria-live="polite"><small></small><p></p></div><div class="tx-panel"></div></div></div>`;
     const $ = s => el.querySelector(s), svg = $('.tx-satah svg'), garis = $('.tx-garis');
@@ -65,11 +79,11 @@
       if (k !== kap) { kap = k; $('.tx-kap small').textContent = A.tajuk || tulis.label(st.i); $('.tx-kap p').innerHTML = kaya(f.c); }
     }
     const pecah = s => String(s).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2'), sebut = s => (K.sebut ? K.sebut(pecah(s)) : pecah(s)).replace(/\*\*/g, '').replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1').replace(/−½/g, 'negatif setengah').replace(/(^|[\s(=])−(?=\d)/g, '$1negatif ');
-    const bicara = () => { if (st.suara) N.cakap([{ t: sebut(A.F[st.i].c) }]); };
+    const bicara = () => { if (st.suara) N.cakap([{ t: sebut(A.F[st.i].c), r: laju.kali }]); };
     const bercakap = () => st.suara && 'speechSynthesis' in window && speechSynthesis.speaking;
     function detik(t) {
       if (!st.main || !el.isConnected) { raf = 0; return; }
-      const dt = Math.min(60, t - lama); lama = t;
+      const dt = Math.min(60, t - lama) * laju.kali; lama = t;
       if (st.u < 1) { st.u = lamban.matches ? 1 : Math.min(1, st.u + dt / A.F[st.i].d); if (lamban.matches) tahan = -A.F[st.i].d; lukis(); }
       else {
         tahan += dt;
@@ -130,13 +144,14 @@
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset, c = st.cam;
       if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); return; }
       if (b.classList.contains('tx-mula')) { main(); setTimeout(nampak, 700); return; }
-      if (d.j) { c.jawab = +d.j; const ok = c.jawab === c.q.betul; if (ok) c.betul++; bina('mula'); if (st.suara) N.cakap([{ t: sebut((ok ? 'Betul! ' : 'Belum tepat. ') + c.q.sebab) }]); main(true); return; }
+      if (d.j) { c.jawab = +d.j; const ok = c.jawab === c.q.betul; if (ok) c.betul++; bina('mula'); if (st.suara) N.cakap([{ t: sebut((ok ? 'Betul! ' : 'Belum tepat. ') + c.q.sebab), r: laju.kali }]); main(true); return; }
       if (d.k2) { pilih(+d.k2); main(); el.querySelector(`[data-k2="${d.k2}"]`)?.focus({ preventScroll: true }); nampak(); return; }
       if (d.a === 'lagi') { c.jawab = null; c.q = null; if (c.n < K.kuiz.length) c.n++; else c.sus = []; bina(); return; }
       if (d.a === 'semua') { if (st.semua) { jeda(); return; } const n = K.kes[st.tab].length, k = st.kes[st.tab]; pilih(k < 0 || k === n - 1 ? 0 : k); st.semua = true; main(); galeri(); nampak(); return; }
       if (d.a === 'main') { st.main ? jeda() : main(); return; }
       if (d.a === 'undur') { st.u > .15 && st.i ? pergi(st.i, 0) : pergi(st.i - 1, 1); return; }
       if (d.a === 'maju') { pergi(st.u < 1 ? st.i : st.i + 1, 1); bicara(); return; }
+      if (d.a === 'laju') { laju.tukar(() => { if (st.main && st.tab !== 'cam' && bercakap()) bicara(); }); return; }
       if (d.a === 'suara') { st.suara = !st.suara; b.setAttribute('aria-pressed', st.suara); b.innerHTML = ik(st.suara ? 'suara' : 'senyap'); if (!st.suara) N.henti(); return; }
       if (d.a === 'penuh') { document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.().catch(() => { b.hidden = true; }); return; }
       if (d.p || d.c) {
@@ -168,5 +183,5 @@
     });
     return A;
   }
-  window.ANIM = Object.assign(window.ANIM || {}, { teras, papanTulis, rentak });
+  window.ANIM = Object.assign(window.ANIM || {}, { teras, papanTulis, rentak, laju });
 })();

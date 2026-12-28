@@ -98,7 +98,7 @@
         if (nama) { const [nx, ny] = letakNama(v, pts); s += o.teks(nx, ny + 7, nama, 'n'); }
         return s + '</g>';
       },
-      pusat: (c, p = 1, lab = true, bawah = false) => `<g class="tx-pusat" opacity="${Math.min(1, p * 2)}"><circle class="gelang" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="${f(6 + 12 * (1 - Math.min(1, p)))}"/><circle class="isi" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="5"/>${lab ? o.teks(px(c[0]) + (px(c[0]) > S - 110 ? -10 : 10), py(c[1]) + (bawah ? 24 : -11), 'Pusat ' + kd(...c), 'b', px(c[0]) > S - 110 ? 'end' : 'start') : ''}</g>`
+      pusat: (c, p = 1, lab = true, tp = [10, -11, 'start']) => `<g class="tx-pusat" opacity="${Math.min(1, p * 2)}"><circle class="gelang" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="${f(6 + 12 * (1 - Math.min(1, p)))}"/><circle class="isi" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="5"/>${lab ? o.teks(px(c[0]) + tp[0], py(c[1]) + tp[1], 'Pusat ' + kd(...c), 'b', tp[2]) : ''}</g>`
     };
     return o;
   }
@@ -115,6 +115,11 @@
   function jejariSudut(tr, v, pts) {
     const im = imej(tr, pts), K = kotakNama(v, pts).concat(kotakNama(v, im)), w = rujuk(tr, pts), z = Math.atan2(w[1] - tr.c[1], w[0] - tr.c[0]) + tr.z / 2;
     return [[44, 0], [50, 0], [38, 0], [56, 0], [48, -.35], [48, .35], [50, -.55], [50, .55], [62, 0], [70, 0]].find(([r, d]) => { const x = v.px(tr.c[0]) + r * Math.cos(z + d), y = v.py(tr.c[1]) - r * Math.sin(z + d) + 5; return !K.some(k => x - 17 < k[2] && x + 17 > k[0] && y - 12 < k[3] && y + 3 > k[1]); }) || [44, 0];
+  }
+  // label "Pusat (x, y)" di tempat yang tidak menutup huruf bucu, nama, sisi atau nombor paksi
+  function letakPusat(tr, v, pts, imejSekali) {
+    const { tempat, kotakTik } = window.ALAT, im = imejSekali ? imej(tr, pts) : [], bawah = tr.c[1] <= Math.min(...pts.map(p => p[1])), C = [[10, -11, 'start'], [10, 24, 'start'], [-10, -11, 'end'], [-10, 24, 'end'], [15, 5, 'start'], [-15, 5, 'end'], [0, -16, 'middle'], [0, 30, 'middle'], [10, 41, 'start'], [-10, 41, 'end'], [0, -30, 'middle']]; if (bawah) C.splice(0, 2, C[1], C[0]);
+    return tempat(v.px(tr.c[0]), v.py(tr.c[1]), ('Pusat ' + kd(...tr.c)).length * 7.4, 12, [...sisi(v, pts), ...sisi(v, im), ...pts.concat(im).map(p => [v.px(tr.c[0]), v.py(tr.c[1]), v.px(p[0]), v.py(p[1])])], [...kotakTik(v.asas), ...kotakNama(v, pts), ...(im.length ? kotakNama(v, im) : [])], C, [2, 2, S - 2, S - 2]);
   }
   function bantu(tr, v, q, pts, a, t, ringkas) {
     if (a <= 0 && t <= 0) return '';
@@ -134,7 +139,7 @@
       }
     }
     if (tr.j === 'putaran') {
-      if (a > 0 || t > 0) s += q.pusat(tr.c, a || 1, !(t > 0));
+      if (a > 0 || t > 0) s += q.pusat(tr.c, a || 1, !(t > 0), letakPusat(tr, v, pts));
       if (t > 0) {
         const r = 24, z0 = Math.atan2(rujuk(tr, pts)[1] - tr.c[1], rujuk(tr, pts)[0] - tr.c[0]);
         wakil(pts).forEach(p => { const R = Math.hypot(p[0] - tr.c[0], p[1] - tr.c[1]); if (R < .01) return; let d = ''; const n = 40; for (let i = 0; i <= n; i++) { const e = tr.at(p, t * i / n); d += (i ? 'L' : 'M') + f(px(e[0])) + ' ' + f(py(e[1])); } s += `<path class="tx-jejak" d="${d}"/>`; });
@@ -142,7 +147,7 @@
         const [rs, dz] = jejariSudut(tr, v, pts), zm = z0 + tr.z * t / 2 + dz * t; s += `<path class="tx-sudut" d="${d}Z"/>` + q.teks(px(tr.c[0]) + rs * Math.cos(zm), py(tr.c[1]) - rs * Math.sin(zm) + 5, Math.round(tr.s * t) + '°', 'b o');
       }
     }
-    if (tr.j === 'pembesaran' && a > 0) s += q.pusat(tr.c, a, true, tr.c[1] <= Math.min(...pts.map(p => p[1])));
+    if (tr.j === 'pembesaran' && a > 0) s += q.pusat(tr.c, a, true, letakPusat(tr, v, pts, true));
     return s;
   }
   // Garis unjuran / jejari dari pusat
@@ -171,7 +176,7 @@
   const sisi = (v, P) => P.length < 2 ? [] : P.map((p, i) => { const b = P[(i + 1) % P.length]; return [v.px(p[0]), v.py(p[1]), v.px(b[0]), v.py(b[1])]; });
   // kotak nama dan huruf bucu sesuatu bentuk (untuk dielak oleh label lain)
   function kotakNama(v, pts, n) {
-    if (pts.length < 2) return []; const [nx, ny] = n || letakNama(v, pts);
+    if (pts.length < 2) { const x = v.px(pts[0][0]), y = v.py(pts[0][1]), kn = x > S - 95; return [[x - 8, y - 8, x + 8, y + 8], [kn ? x - 80 : x + 8, y - 22, kn ? x - 8 : x + 80, y - 5]]; } const [nx, ny] = n || letakNama(v, pts);
     return [[nx - 11, ny - 10, nx + 13, ny + 9], ...letakHuruf(v, pts).map(([x, y]) => [x - 8, y - 11, x + 10, y + 2])];
   }
   // Jarak bucu ke cermin
@@ -244,7 +249,7 @@
       const calon = P => { const c = pusatDalam(P); return [c, ...P.flatMap(p => [.25, .4, .5].map(g => [c[0] + (p[0] - c[0]) * g, c[1] + (p[1] - c[1]) * g]))].map(p => [v.px(p[0]), v.py(p[1])]).filter(([x, y]) => !kenaTik(v, [x - 9, y - 9, x + 12, y + 8]) && !(tr.c && jauh([x, y], [v.px(tr.c[0]), v.py(tr.c[1])]) < 21)); }; let baik = null;
       calon(pts).forEach(p => calon(im).forEach(q => { const n = jauh(p, nO) + jauh(q, nI); if (jauh(p, q) >= 29 && (!baik || n < baik[0])) baik = [n, p, q]; })); if (baik) [, nJ, nI] = baik;
     }
-    const kT = tr.j === 'pembesaran' && (() => { const { kena, kotakTik } = window.ALAT, R = [...sisi(v, pts), ...sisi(v, im), ...pts.map((p, i) => [v.px(tr.c[0]), v.py(tr.c[1]), v.px(im[i][0]), v.py(im[i][1])])], cx = v.px(tr.c[0]), cy = v.py(tr.c[1]), B = [...kotakTik(v.asas), ...kotakNama(v, pts), ...kotakNama(v, im), cx > S - 110 ? [cx - 110, cy - 26, cx + 8, cy + 30] : [cx - 8, cy - 26, cx + 110, cy + 30]];
+    const kT = tr.j === 'pembesaran' && (() => { const { kena, kotakTik } = window.ALAT, R = [...sisi(v, pts), ...sisi(v, im), ...pts.map((p, i) => [v.px(tr.c[0]), v.py(tr.c[1]), v.px(im[i][0]), v.py(im[i][1])])], cx = v.px(tr.c[0]), cy = v.py(tr.c[1]), B = [...kotakTik(v.asas), ...kotakNama(v, pts), ...kotakNama(v, im), window.ALAT.kotakL(cx, cy, letakPusat(tr, v, pts, true), ('Pusat ' + kd(...tr.c)).length * 8, 12), [cx - 8, cy - 8, cx + 8, cy + 8]];
       return [[S - 150, S - 42], [S - 150, 14], [M + 2, S - 42], [M + 40, 14], [S - 150, 60], [S - 150, S - 90]].map(([x, y], n) => { const K = [x - 3, y - 3, x + 141, y + 33]; return [R.filter(q => kena(K, q)).length * 2 + B.filter(k => K[0] < k[2] && K[2] > k[0] && K[1] < k[3] && K[3] > k[1]).length, n, x, y]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0].slice(2); })();
     const lukis = P => {
       const g = tr.j === 'translasi' ? (tr.a && tr.b ? (P('x') < 1 ? ease(P('x')) / 2 : .5 + ease(P('y')) / 2) : ease(P(tr.a ? 'x' : 'y'))) : ease(P('gerak'));
@@ -309,7 +314,7 @@
         if (ada(P, 'g' + n)) s += q.bentuk(G.o.map(p => j.a.at(p, g)), 'tx-tengah', g >= 1 && kini ? 'P′' : '', g >= 1 && kini ? huruf : null, '′', kini ? (ada(P, 'h' + n) ? .6 : 1) : .3);
         if (ada(P, 'h' + n)) s += q.bentuk(j.i1.map(p => j.b.at(p, h)), w, h >= 1 ? (G.banding && !kini ? (G.id === 'k2' && ada(P, 'akhir') ? '' : nama(j)) : 'P″') : '', h >= 1 && kini ? huruf : null, '″');
       });
-      if (G.setara && ada(P, 'akhir')) s += sinar(G.setara, v, q, G.o, ease(P('akhir'))) + q.pusat(G.setara.c, 1);
+      if (G.setara && ada(P, 'akhir')) s += sinar(G.setara, v, q, G.o, ease(P('akhir'))) + q.pusat(G.setara.c, 1, true, letakPusat(G.setara, v, G.o, true));
       if (G.banding && ada(P, 'akhir') && G.id === 'k2') { const c = pusatDalam(J[0].i2); s += q.teks(v.px(c[0]), v.py(c[1]) + 6, 'BC = CB', 'b'); }
       s += q.bentuk(G.o, 'tx-obj', 'P', huruf, satu ? ' ' : '', ada(P, 'g0') ? .75 : 1).replace(/> +</g, '><');
       return s;
@@ -390,7 +395,7 @@
       <div class="tx-main"><div class="tx-kiri"><div class="tx-tertib" hidden></div><div class="tx-pers" hidden></div>
         <div class="tx-satah"><svg viewBox="0 0 ${S} ${S}" role="img"></svg><button type="button" class="tx-mula">${ik('main')}<span>Mula animasi</span></button></div>
         <div class="tx-kawal"><button type="button" class="tx-b" data-a="undur" aria-label="Langkah sebelum">${ik('undur')}</button><button type="button" class="tx-b utama" data-a="main" aria-label="Main">${ik('main')}</button><button type="button" class="tx-b" data-a="maju" aria-label="Langkah seterusnya">${ik('maju')}</button>
-          <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">
+          <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">${window.ANIM.laju.butang()}
           <button type="button" class="tx-b" data-a="suara" aria-label="Suara" aria-pressed="true">${ik('suara')}</button>${document.fullscreenEnabled ? `<button type="button" class="tx-b" data-a="penuh" aria-label="Skrin penuh">${ik('penuh')}</button>` : ''}</div></div>
       <div class="tx-kanan"><div class="tx-kap" aria-live="polite"><small></small><p></p></div><div class="tx-panel"></div></div></div>`;
     const $ = s => el.querySelector(s), svg = $('.tx-satah svg'), garis = $('.tx-garis'), tulis = window.ANIM.papanTulis(el, svg, kaya);
@@ -412,12 +417,12 @@
       }
     }
     const sebut = s => s.replace(/\*\*/g, '').replace(/⟦\s*(\S+)\s*\/\s*(\S+)\s*⟧/g, 'vektor $1, $2').replace(/P″/g, 'imej akhir').replace(/P′/g, 'imej').replace(/→/g, ' menjadi ').replace(/k²/g, 'k kuasa dua').replace(/unit²/g, 'unit persegi').replace(/−½/g, 'negatif setengah').replace(/−(?=[\dx])/g, 'negatif ').replace(/paksi-/g, 'paksi ');
-    const bicara = () => { if (st.suara) N.cakap([{ t: A.luar && KX.sebut ? KX.sebut(A.F[st.i].c).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2').replace(/\*\*/g, '') : sebut(A.F[st.i].c) }]); };
+    const bicara = () => { if (st.suara) N.cakap([{ t: A.luar && KX.sebut ? KX.sebut(A.F[st.i].c).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2').replace(/\*\*/g, '') : sebut(A.F[st.i].c), r: window.ANIM.laju.kali }]); };
     const bercakap = () => st.suara && 'speechSynthesis' in window && speechSynthesis.speaking;
     let raf = 0, lama = 0, tahan = 0;
     function detik(t) {
       if (!st.main || !el.isConnected) { raf = 0; return; }
-      const dt = Math.min(60, t - lama); lama = t;
+      const dt = Math.min(60, t - lama) * window.ANIM.laju.kali; lama = t;
       if (st.u < 1) { st.u = lamban.matches ? 1 : Math.min(1, st.u + dt / A.F[st.i].d); if (lamban.matches) tahan = -A.F[st.i].d; lukis(); }
       else {
         tahan += dt;
@@ -512,11 +517,12 @@
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset;
       if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); return; }
       if (b.classList.contains('tx-mula')) { main(); setTimeout(nampak, 700); return; }
-      if (d.j) { const c = st.cam; c.jawab = d.j; if (d.j === A.tr.j) c.betul++; bina(); st.i = 0; st.u = 0; if (st.suara) { N.cakap([{ t: (d.j === A.tr.j ? 'Betul! ' : 'Belum tepat. ') + 'Ini ' + sebut(A.tr.h) }]); } A.F.shift(); tulis.bina(A); st.main = true; tahan = 0; lukis(); butang(); lama = performance.now(); raf = requestAnimationFrame(detik); return; }
+      if (d.j) { const c = st.cam; c.jawab = d.j; if (d.j === A.tr.j) c.betul++; bina(); st.i = 0; st.u = 0; if (st.suara) { N.cakap([{ t: (d.j === A.tr.j ? 'Betul! ' : 'Belum tepat. ') + 'Ini ' + sebut(A.tr.h), r: window.ANIM.laju.kali }]); } A.F.shift(); tulis.bina(A); st.main = true; tahan = 0; lukis(); butang(); lama = performance.now(); raf = requestAnimationFrame(detik); return; }
       if (d.a === 'lagi') { const c = st.cam; c.jawab = null; if (c.n < CAM.length) c.n++; else c.sus = []; bina(); return; }
       if (d.a === 'main') { st.main ? jeda() : main(); return; }
       if (d.a === 'undur') { pergi(st.u > .15 && st.i ? st.i : st.i - 1, st.u > .15 && st.i ? 0 : 1); if (st.i === 0) { st.u = 1; lukis(); } return; }
       if (d.a === 'maju') { pergi(st.u < 1 ? st.i : st.i + 1, 1); bicara(); return; }
+      if (d.a === 'laju') { window.ANIM.laju.tukar(() => { if (st.main && st.tab !== 'cam' && bercakap()) bicara(); }); return; }
       if (d.a === 'suara') { st.suara = !st.suara; b.setAttribute('aria-pressed', st.suara); b.innerHTML = ik(st.suara ? 'suara' : 'senyap'); if (!st.suara) N.henti(); return; }
       if (d.a === 'penuh') { document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen?.().catch(() => { b.hidden = true; }); return; }
       if (d.k2) { pilih(+d.k2); main(); el.querySelector(`[data-k2="${d.k2}"]`)?.focus({ preventScroll: true }); nampak(); return; }

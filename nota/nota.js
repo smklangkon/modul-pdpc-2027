@@ -135,7 +135,7 @@
     const u = new SpeechSynthesisUtterance(bacaan(x.t));
     u.lang = voice ? voice.lang : 'ms-MY';
     if (voice) u.voice = voice;
-    u.rate = 0.9;
+    u.rate = 0.9 * (x.r || 1); // x.r = kelajuan animasi yang dipilih
     x.el?.classList.add('n-on');
     u.onend = u.onerror = () => { if (sedang === u) seterusnya(); };
     sedang = u;
