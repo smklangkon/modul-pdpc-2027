@@ -176,3 +176,5 @@
 .gj .gj-l{font-style:normal;font-size:.82em}.gj th.gj-l:first-child:not(:only-child){width:auto}
 .pd-k{display:grid;gap:4px;font:700 17px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}.pd-k>b{font-size:14px}.pd{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.pd span{padding:3px 0;text-align:center;border-radius:6px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink)}.pd span.on{background:#ffc23d;color:#1c1a19;border-color:#1c1a19}.pd span.siap{opacity:.5;text-decoration:line-through}
 .pd-r{grid-template-columns:repeat(12,1fr);gap:2px}.pd-r span{padding:1px 0}@media(max-width:520px){.pd-k{font-size:15px}.pd-r{font-size:13px}}.tx:fullscreen .pd-k{font-size:22px}
+.gj-k{font-size:15px}.gj-k th,.gj-k td{padding:4px 1px;line-height:1.15}.gj-k th.gj-l:first-child:not(:only-child){width:78px;font-size:12.5px}.gj-kk{font-size:13.5px}
+@media(max-width:520px){.gj-k{font-size:12.5px}.gj-k th.gj-l:first-child:not(:only-child){width:62px;font-size:10.5px}.gj-kk{font-size:10.5px}.gj-k3{font-size:9.5px}.gj-k3 th.gj-l:first-child:not(:only-child){width:50px;font-size:9px}}
