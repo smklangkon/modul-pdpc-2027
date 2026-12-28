@@ -181,7 +181,7 @@
   // ---- Sambung pada animasi Bab 8 yang sedia ada ----
   const K = asal.K, BN = { titik, daun, kotak }, lama = { bina: K.bina, panel: K.panel, sebut: K.sebut };
   K.rujukan = 'Rujukan: Buku Teks Matematik T4, Bab 8, m/s 212–237';
-  K.tab.unshift(['titik', 'bar-chart', 'Lukis plot titik'], ['daun', 'four-leaf-clover', 'Lukis plot batang-dan-daun'], ['kotak', 'package', 'Lukis plot kotak']);
+  K.baca = true; K.tab.unshift(['titik', 'bar-chart', 'Lukis plot titik'], ['daun', 'four-leaf-clover', 'Lukis plot batang-dan-daun'], ['kotak', 'package', 'Lukis plot kotak']);
   for (const t in BN) K.kes[t] = D[t].map((q, n) => ({ l: q.l, s: q.r, z: { n } }));
   K.bina = (t, z) => BN[t] ? BN[t](z) : lama.bina(t, z);
   const LGK = { titik: ['Cari nilai terkecil dan terbesar', 'Lukis garis nombor dan nama paksi', 'Lukis satu titik bagi setiap data', 'Kira semula bilangan titik'], daun: ['Tentukan batang dan daun', 'Lukis jadual, tulis semua batang', 'Tulis daun dari kecil ke besar', 'Tulis kekunci', 'Kira semula bilangan daun'], kotak: ['Susun data', 'Cari median, Q₁ dan Q₃', 'Lukis garis nombor', 'Tanda lima titik sebaris', 'Lukis kotak, kemudian ekor'] };

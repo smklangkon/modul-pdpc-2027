@@ -23,6 +23,12 @@
     const ax = px(ox), ay = py(oy);
     return { px, py, X, Y, id, k: [a, b, c, d], klip: `<clipPath id="${id}"><rect x="${f1(a)}" y="${f1(b)}" width="${f1(c - a)}" height="${f1(d - b)}"/></clipPath>`, s: (grid ? `<path class="tx-grid" d="${g}"/>` : '') + `<path class="tx-paksi" d="M${f1(a)} ${f1(ay)}H${f1(c + 8)}M${f1(ax)} ${f1(d)}V${f1(b - 8)}"/><path class="tx-hujung" d="M${f1(c + 14)} ${f1(ay)}l-9 -4.5v9zM${f1(ax)} ${f1(b - 14)}l-4.5 9h9z"/>${t}${ox === 0 && oy === 0 ? `<text class="tx-tik" x="${f1(ax - 6)}" y="${f1(ay + 15)}" text-anchor="end">O</text>` : ''}` + (nx.length < 2 ? `<text class="tx-tik i" x="${f1(c + 8)}" y="${f1(ay - 9)}" text-anchor="middle">${nx}</text>` : teks(c + 12, ay + 33, nx, 'gr-pk', 13.5, 1, 'end')) + (ny.length < 2 ? `<text class="tx-tik i" x="${f1(ax + 12)}" y="${f1(b - 3)}" text-anchor="middle">${ny}</text>` : teks(ax + 9, b - 4, ny, 'gr-pk', 13.5, 1, 'start')) };
   }
+  // tempat paling lapang bagi label (lebar w, tinggi h) di sekitar (x, y): elak garis R = [[x1, y1, x2, y2]] dan kotak B = [[kiri, atas, kanan, bawah]]. C = calon [dx, dy, sauh], ikut keutamaan
+  const kena = ([l, a, r, b], [x1, y1, x2, y2]) => { let t0 = 0, t1 = 1; for (const [p, q] of [[x1 - x2, x1 - l], [x2 - x1, r - x1], [y1 - y2, y1 - a], [y2 - y1, b - y1]]) { if (Math.abs(p) < 1e-9) { if (q < 0) return false; continue; } if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p); } return t0 < t1; };
+  const kotakL = (x, y, [dx, dy, s], w, h) => { const l = x + dx - (s === 'end' ? w : s === 'middle' ? w / 2 : 0); return [l - 3, y + dy - h, l + w + 3, y + dy + 4]; };
+  const tempat = (x, y, w, h, R, B, C, L = [2, 2, 478, 398]) => C.map((c, n) => { const K = kotakL(x, y, c, w, h); return [R.filter(q => kena(K, q)).length + 2 * B.filter(k => K[0] < k[2] && K[2] > k[0] && K[1] < k[3] && K[3] > k[1]).length + (K[0] < L[0] || K[1] < L[1] || K[2] > L[2] || K[3] > L[3] ? 9 : 0), n, c]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2];
+  // kotak nombor paksi, dibaca daripada SVG satah
+  const kotakTik = s => [...s.matchAll(/class="tx-tik[^"]*" x="([-\d.]+)" y="([-\d.]+)" text-anchor="(\w+)">([^<]*)/g)].map(m => kotakL(+m[1], +m[2], [0, 0, m[3]], m[4].length * 8.4, 12));
   // baris dengan pecahan: T = 'teks' atau senarai token; token ['a','b'] = a per b, {t,c} = token berwarna
   const aks = t => typeof t === 'string' ? t : t.t, lebar = (T, sz) => (Array.isArray(T) ? T : [T]).reduce((w, t) => w + (Array.isArray(t) ? Math.max(pjg(aks(t[0]), sz * .82), pjg(aks(t[1]), sz * .82)) + sz * .3 : pjg(aks(t), sz)), 0);
   function baris(cx, y, T, c, sz, w = 456, o = 1, a = 'middle') {
@@ -44,7 +50,7 @@
     R.forEach((r, q) => { const S = R.filter(e => e.k === r.k), n = S.indexOf(r), t = i > r.k ? 1 : i === r.k ? sel(u, n / S.length * .75, n / S.length * .75 + .22) : 0; if (t <= 0) return; const Y = y + q * h, [a, c] = P[q].map(px).sort((e, f) => e - f), k = r.j === 't' ? 'tj-t' : r.j === 'm' ? 'tj-m' : r.v < 0 ? 'tj-n' : 'tj-b', w = (c - a) * t; s += teksM(x0 - 10, Y + h * .5 + 5, r.t, r.j === 'b' ? 'h' : '', 16, wl, t, 'end') + petak(r.j === 't' ? c - w : a, Y + 5, Math.max(w, 1.5), h - 12, k, 1, 5) + teksM(472, Y + h * .5 + 6, (r.j === 't' ? '− ' : '') + rm(r.v), r.j === 't' ? 'r' : r.j === 'b' ? (r.v < 0 ? 'r' : 'h') : 'o1', 17, 88, t, 'end') + (q && r.j !== 'm' ? ln(px(r.j === 't' ? P[q][1] : P[q][1]), Y - 7, px(P[q][1]), Y + 5, 'tj-g', t) : ''); }); return s;
   };
   const sen = v => Math.round(v * 100 + 1e-6) / 100, sebutRM = s => s.replace(/RM(\d+(?:\s\d{3})*)(?:\.(\d\d))?/g, (_, a, b) => a.replace(/\s/g, '') + ' ringgit' + (b && b !== '00' ? ` ${+b} sen` : ''));
-  G.ALAT = { f1, bul, ngam, nm, rm, kr, had, lembut, sel, lp, bawah, teks, teksM, muat, pjg, ln, lalu, petak, bulat, gbr, panah, satah, kerja, lilit, teksL, baris, lebar, ing, jad, kunci, kes, ep, lukisSoal, terjun, sen, sebutRM };
+  G.ALAT = { f1, bul, ngam, nm, rm, kr, had, lembut, sel, lp, bawah, teks, teksM, muat, pjg, ln, lalu, petak, bulat, gbr, panah, satah, tempat, kena, kotakL, kotakTik, kerja, lilit, teksL, baris, lebar, ing, jad, kunci, kes, ep, lukisSoal, terjun, sen, sebutRM };
   G.ANIM = G.ANIM || {};
   G.ALAT.daftar = (nama, K, lain) => { G.ANIM[nama] = (el, N, t) => G.ANIM.teras(el, N, K, t); G.ANIM['_' + nama] = { K, ...lain }; };
 })(typeof window !== 'undefined' ? window : globalThis);

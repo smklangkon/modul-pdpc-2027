@@ -69,7 +69,7 @@
   const LL = { g: 'c8', apa: 'jarak dalam meter', u: 'm', L: [['v1', 'v2', 'v5'], ['v1', 'v2', 'v4', 'v5'], ['v1', 'v3', 'v4', 'v5'], ['v1', 'v2', 'v3', 'v4', 'v5']] }, LN = { g: 'lani', apa: 'jarak dalam meter', u: 'm', L: [['A', 'B', 'E'], ['A', 'C', 'D', 'E']] };
   const K = {
     tajuk: 'Animasi: rangkaian', rujukan: 'Rujukan: Buku Teks Matematik T4, m/s 130–148', vb: [W, H],
-    tab: [['darjah', 'round-pushpin', 'Bucu, tepi, darjah'], ['lukis', 'pencil', 'Lukis graf'], ['terarah', 'right-arrow', 'Graf terarah'], ['laluan', 'motorway', 'Laluan terpendek'], ['pokok', 'deciduous-tree', 'Pokok'], ['cam', 'thinking-face', 'Cuba jawab']],
+    tab: [['darjah', 'round-pushpin', 'Bucu, tepi, darjah'], ['lukis', 'input-numbers', 'Graf daripada V dan E'], ['terarah', 'right-arrow', 'Graf terarah'], ['laluan', 'motorway', 'Laluan terpendek'], ['pokok', 'deciduous-tree', 'Pokok'], ['cam', 'thinking-face', 'Cuba jawab']],
     kes: {
       darjah: [kg('Graf mudah', 'Contoh 1 · m/s 131', 'c1'), kg('Ada gelung, berbilang tepi', 'Contoh 3 · m/s 132', 'c3'), kg('Graf A, B, C, D', 'm/s 132', 'abcd')],
       lukis: [kg('5 bucu, 6 tepi', 'Contoh 4(a) · m/s 133', 'c4a'), kg('6 bucu, 6 tepi', 'Contoh 4(b) · m/s 133', 'c4b'), kg('Dengan gelung', 'Contoh 5(a) · m/s 133', 'c5'), kg('Terarah, bucu terpencil', 'Contoh 7(a) · m/s 137', 'c7'), kes('Darjah 3, 2, 2, 1, 3', 'Contoh 6(a) · m/s 133', { d: [3, 2, 2, 1, 3] }), kes('Darjah 2, 1, 1, 3, 3, 2', 'Contoh 6(b) · m/s 133', { d: [2, 1, 1, 3, 3, 2] })],

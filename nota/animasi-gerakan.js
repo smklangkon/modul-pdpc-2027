@@ -100,7 +100,7 @@
       const z = G.seg[i], t = z ? G.T[i] + z.dt * Math.min(1, u / .85) : G.T[G.n], q = G.cari(t); let g = kepala(G, t) + P1.s + P2.s;
       for (let k = 0; k < G.n && (k === 0 || t > G.T[k]); k++) { const w = G.seg[k], e = Math.min(t, G.T[k + 1]), pd = z && k !== i ? ' pudar' : ''; let d = ''; for (let j = 0; j <= 24; j++) { const tt = G.T[k] + (e - G.T[k]) * j / 24, r = (tt - G.T[k]) / w.dt, S = G.S[k] + (s ? w.ds * r : (w.v0 * r + (w.v1 - w.v0) * r * r / 2) * w.h); d += (j ? 'L' : 'M') + f1(P1.px(tt)) + ' ' + f1(P1.py(S)); } const r = (e - G.T[k]) / w.dt, va = Math.abs(w.v0), vb = Math.abs(w.v0 + (w.v1 - w.v0) * r);
         g += `<path class="gr-g ${kls(w.arah)}${pd}" d="${d}"/>` + ln(P2.px(G.T[k]), P2.py(va), P2.px(e), P2.py(vb), `gr-g ${kls(w.arah)}${pd}`); if (s) g += teks((P2.px(G.T[k]) + P2.px(G.T[k + 1])) / 2, P2.py(va) + (va ? 18 : -9), va ? num(va) : 'berhenti', `gr-lb ${kls(w.arah)}`, 'middle', z && k === i ? sel(u, .3, .5) : 1); if (k && Math.abs(Math.abs(G.seg[k - 1].v1) - va) > 1e-9) g += ln(P2.px(G.T[k]), P2.py(Math.abs(G.seg[k - 1].v1)), P2.px(G.T[k]), P2.py(va), 'gr-pandu'); }
-      const x = P1.px(t); g += ln(x, P1.py(q.s), x, P2.y1, 'gr-pandu') + bulat(x, P1.py(q.s)) + bulat(x, P2.py(q.v)); return g; } };
+      const x = P1.px(t); g += ln(x, P1.py(q.s), x, P1.y1, 'gr-pandu') + ln(x, P1.y1 + 21, x, P2.y1, 'gr-pandu') + bulat(x, P1.py(q.s)) + bulat(x, P2.py(q.v)); return g; } };
   }
   // ---------- 4. Luas = jarak ----------
   function adeganA(G, F0) {

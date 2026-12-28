@@ -37,7 +37,7 @@
   const kosong = H => T(W / 2, H / 2 - 6, 'Kertas graf', '#3b7f95', 26) + T(W / 2, H / 2 + 24, '1 petak besar = 2 cm = 10 petak kecil', '#3b7f95', 18);
   // sambung tab baharu pada animasi sedia ada
   function sambung(asal, BN, D, { tab, nama, langkah, ingat, nota, sebut, tarikan, kunciTarikan, rujukan }) {
-    const K = asal.K, lama = { bina: K.bina, panel: K.panel, sebut: K.sebut }; K.tab.unshift(...tab); if (rujukan) K.rujukan = rujukan;
+    const K = asal.K, lama = { bina: K.bina, panel: K.panel, sebut: K.sebut }; K.baca = true; K.tab.unshift(...tab); if (rujukan) K.rujukan = rujukan;
     for (const t in BN) K.kes[t] = D[t].map((q, n) => ({ l: q.l, s: q.r, z: { n } }));
     K.bina = (t, z) => BN[t] ? BN[t](z) : lama.bina(t, z);
     K.panel = (t, z, A, B) => { if (!BN[t]) return lama.panel(t, z, A, B); const q = D[t][z.n]; return `<div class="tx-huraian"><small>${q.r}</small><b>${q.l}</b></div><div class="tx-ingat"><b>${langkah[t].length} langkah ${nama[t]}</b><br>${langkah[t].map((c, i) => `${i + 1}. ${c}`).join('<br>')}</div><div class="tx-ingat"><b>Ingat:</b> ${ingat[t]}</div>${q.nota ? `<div class="tx-ingat">${nota[q.nota]}</div>` : ''}`; };

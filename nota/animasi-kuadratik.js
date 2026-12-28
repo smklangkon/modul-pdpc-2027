@@ -18,22 +18,29 @@
   }
   const garis = (P, z, k, had = 1) => { let d = ''; const n = 160, m = Math.max(2, Math.round(n * had)); for (let i = 0; i <= m; i++) { const x = P.x0 + (P.x1 - P.x0) * i / n; d += (i ? 'L' : 'M') + f1(P.px(x)) + ' ' + f1(Math.max(-2000, Math.min(2000, P.py(F(z, x))))); } return `<g clip-path="url(#${P.id})"><path class="${k}" d="${d}"/></g>`; };
   const titik = (P, x, y, t = '', c = 'tx-im', dx = 11, dy = -9, op = 1) => op <= 0 ? '' : `<g class="${c}" opacity="${f1(op)}"><circle class="isi" cx="${f1(P.px(x))}" cy="${f1(P.py(y))}" r="6"/>${t ? teks(P.px(x) + dx, P.py(y) + dy, t, 'b', dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle') : ''}</g>`;
+  // letak label di sebelah (x, y) supaya tidak dilintasi graf Z, paksi atau nombor paksi
+  function lapang(P, Z, x, y, t, C, G = []) {
+    const { tempat, kotakTik } = window.ALAT, R = [...G, [P.px(P.x0), P.py(0), P.px(P.x1), P.py(0)], [P.px(0), P.py(P.y0), P.px(0), P.py(P.y1)]];
+    Z.forEach(z => { let l = null; for (let i = 0; i <= 120; i++) { const a = P.x0 + (P.x1 - P.x0) * i / 120, b = F(z, a), q = b > P.y1 + 1 || b < P.y0 - 1 ? null : [P.px(a), P.py(b)]; if (l && q) R.push([...l, ...q]); l = q; } });
+    return tempat(P.px(x), P.py(y), t.length * 9, 13, R, kotakTik(P.s), C, [6, 4, W - 4, H - 2]);
+  }
   const paksiS = (P, h, op = 1) => op <= 0 ? '' : `<g opacity="${f1(op)}">${ln(P.px(h), P.py(P.y1), P.px(h), P.py(P.y0), 'tx-cermin2')}</g>`;
   const kd = (x, y) => `(${nm(x)}, ${nm(y)})`, namaP = z => z.a > 0 ? 'minimum' : 'maksimum', ATAS = z => (i, on) => `<span>f (x) = ${fx(z, (k, s) => `<i class="p${k}${on === k ? ' on' : ''}">${s}</i>`)}</span>`;
 
   // ---------- Kesan a, b, c ----------
   function kesan(t, z) {
-    const P = satah([-5.5, 5.5], [-9, 9]), asas = { a: t === 'a' ? 1 : z.a, b: t === 'b' ? 0 : z.b, c: t === 'c' ? 0 : z.c }, [h, k] = puncak(z), v = z[t], Fz = [{ c: `Mula dengan **f (x) = ${fx(asas)}**.`, d: 2200 }];
+    const P = satah([-5.5, 5.5], [-9, 9]), asas = { a: t === 'a' ? 1 : z.a, b: t === 'b' ? 0 : z.b, c: t === 'c' ? 0 : z.c }, [h, k] = puncak(z), v = z[t], Fz = [{ c: `Mula dengan **f (x) = ${fx(asas)}**.`, d: 2200 }]; let LB = null, LP = null;
     if (t === 'a') Fz.push({ c: v === 1 ? '**a = 1**: graf tidak berubah.' : v < 0 ? `**a = ${p5(v)}** ialah negatif. Graf **terbalik** menjadi bentuk sedih, ∩.` : `**a = ${p5(v)}**: lengkok menjadi lebih **${v > 1 ? 'sempit' : 'lebar'}**.`, d: 3400 }, { c: `a ${v > 0 ? 'positif, graf senyum ∪ dan ada titik **minimum**' : 'negatif, graf sedih ∩ dan ada titik **maksimum**'}.${Math.abs(v) === 1 ? '' : ` Berbanding ${v < 0 ? '−x²' : 'x²'}, lengkoknya lebih ${Math.abs(v) > 1 ? 'sempit' : 'lebar'}.`}`, d: 2400 });
     if (t === 'b') Fz.push({ c: v === 0 ? '**b = 0**: graf tidak beranjak. Paksi simetri ialah **paksi-y**.' : `**b = ${nm(v)}**: graf bergerak. Paksi simetri berpindah ke **${h < 0 ? 'kiri' : 'kanan'}** paksi-y.`, d: 3400 }, { c: `Paksi simetri: x = ⟪−b|2a⟫ = ⟪${nm(-v)}|${nm(2 * z.a)}⟫ = **${nm(h)}**. Titik ${namaP(z)} ialah **${kd(h, k)}**.`, d: 3000 });
     if (t === 'c') Fz.push({ c: v === 0 ? '**c = 0**: graf melalui asalan O.' : `**c = ${nm(v)}**: seluruh graf bergerak **${Math.abs(v)} unit ke ${v > 0 ? 'atas' : 'bawah'}**. Bentuknya tidak berubah.`, d: 3000 }, { c: `Pintasan-y ialah **${nm(v)}**, iaitu titik **(0, ${nm(v)})**. Tengok nombor yang tiada x!`, d: 2400 });
     return { F: Fz, z, label: 'Graf f(x) = ' + fx(z), atas: i => i ? ATAS(z)(i, t) : ATAS(asas)(i, ''), lukis: (i, u) => {
+      if (!LB) LB = t === 'a' ? lapang(P, [asas, z], h, k, namaP(z), z.a > 0 ? [[12, 36, 'start'], [-12, 36, 'end'], [44, 36, 'start']] : [[12, -10, 'start'], [-12, -10, 'end'], [30, -10, 'start'], [48, -10, 'start'], [62, -10, 'start']]) : t === 'b' ? lapang(P, [asas, z], h, k, kd(h, k), [h < 0 ? [-12, z.a > 0 ? 22 : -10, 'end'] : [12, z.a > 0 ? (h ? 22 : 36) : -10, 'start'], [12, z.a > 0 ? 22 : -10, 'start'], [-12, z.a > 0 ? 22 : -10, 'end']], [[P.px(h), P.py(P.y0), P.px(h), P.py(P.y1)]]) : lapang(P, [asas, z], 0, v, `(0, ${nm(v)})`, [[13, z.a > 0 ? 18 : -10, 'start'], [-13, z.a > 0 ? 18 : -10, 'end'], [-26, 5, 'end'], [13, z.a > 0 ? 24 : -16, 'start'], [13, z.a > 0 ? -8 : 20, 'start'], [-13, z.a > 0 ? 26 : -18, 'end']]), LP = lapang(P, [asas, z], h, P.y1, `x = ${nm(h)}`, [[8, 14, 'start'], [-8, 14, 'end'], [8, 34, 'start'], [-8, 34, 'end']], [[P.px(h), P.py(P.y0), P.px(h), P.py(P.y1)]]);
       const m = i > 1 ? 1 : i === 1 ? lembut(u) : 0, q = { ...z, [t]: asas[t] + (v - asas[t]) * m }; let s = P.s;
       if (i) s += garis(P, asas, 'tx-asal'); const V = Math.abs(q.a) > .02 ? puncak(q) : null;
       if (t === 'b' && V && i) s += paksiS(P, V[0]); s += garis(P, q, 'tx-garis1', i ? 1 : Math.max(.02, u));
-      if (t === 'a' && i === 2) s += titik(P, h, k, namaP(z), 'tx-im', 12, z.a > 0 ? 36 : -10, sel(u, 0, .3));
-      if (t === 'b' && i) s += titik(P, V[0], V[1], i === 2 ? kd(h, k) : '', 'tx-im', h < 0 ? -12 : 12, z.a > 0 ? (h ? 22 : 36) : -10) + (i === 2 ? teks(P.px(h) + 8, P.py(P.y1) + 14, `x = ${nm(h)}`, 'o', 'start') : '');
-      if (t === 'c' && i) s += titik(P, 0, q.c, i === 2 ? `(0, ${nm(v)})` : '', 'tx-im2', 13, z.a > 0 ? 18 : -10);
+      if (t === 'a' && i === 2) s += titik(P, h, k, namaP(z), 'tx-im', LB[0], LB[1], sel(u, 0, .3));
+      if (t === 'b' && i) s += titik(P, V[0], V[1], i === 2 ? kd(h, k) : '', 'tx-im', LB[0], LB[1]) + (i === 2 ? teks(P.px(h) + LP[0], P.py(P.y1) + LP[1], `x = ${nm(h)}`, 'o', LP[2]) : '');
+      if (t === 'c' && i) s += titik(P, 0, q.c, i === 2 ? `(0, ${nm(v)})` : '', 'tx-im2', LB[0], LB[1]);
       return s; } };
   }
   // ---------- Punca ----------

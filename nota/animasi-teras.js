@@ -115,7 +115,7 @@
         if (!c.sus.length) { c.sus = K.kuiz.map((x, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); c.n = 1; c.betul = 0; c.jawab = null; c.q = null; }
         if (!c.q) { const q = K.kuiz[c.sus[c.n - 1]], o = q.opsi.map((x, i) => [Math.random(), x, i]).sort((a, b) => a[0] - b[0]); c.q = { ...q, opsi: o.map(x => x[1]), betul: o.findIndex(x => x[2] === 0) }; }
         A = K.kuizAdegan(c.q, c.jawab !== null); if (c.jawab === null) A.tajuk = `Soalan ${c.n} daripada ${K.kuiz.length}`;
-      } else A = rentak(K.bina(t, st.z[t]));
+      } else A = rentak(K.bina(t, st.z[t]), K.baca);
       el.classList.toggle('tx-tanya', !!A.kosong); // soalan tanpa rajah: sembunyikan papan "?" supaya soalan rapat dengan pilihan jawapan
       tulis.bina(A, kuiz && c.jawab === null);
       svg.setAttribute('viewBox', '0 0 ' + (A.vb || K.vb).join(' ')); svg.classList.toggle('kertas', !!A.vb); svg.classList.toggle('tinggi', !!A.vb && A.vb[1] > 600);
@@ -155,13 +155,14 @@
     bina('mula');
     return { buka: t => { st.tab = t; bina('mula'); } };
   }
-  // Rentak langkah bagi animasi melukis (A.soal): masa setiap langkah ikut panjang ayatnya, supaya murid sempat membaca sebelum langkah seterusnya.
+  // Rentak langkah bagi animasi melukis (A.soal) dan semua tab dalam bab yang ada animasi melukis (K.baca): masa setiap langkah ikut panjang ayatnya, supaya murid sempat membaca sebelum langkah seterusnya.
   // Langkah yang mengulang corak ayat yang sama (contohnya tanda titik satu demi satu) kekal pantas. f.h = masa berhenti selepas lukisan langkah itu siap.
-  function rentak(A) {
-    if (!A || !A.soal || A.rentak) return A; A.rentak = true; const lihat = [];
+  function rentak(A, semua) {
+    if (!A || !(A.soal || semua) || A.rentak) return A; A.rentak = true; const lihat = [];
     A.F.forEach((f, i) => {
       const s = f.c.replace(/\*\*/g, '').replace(/⟪(.+?)\|(.+?)⟫/g, '$1 $2').trim().split(/\s+/), k = new Set(s.filter(x => /[a-zA-Z]{2}/.test(x)).map(x => x.toLowerCase().replace(/[^a-z-]/g, '')));
-      const sama = i > 0 && lihat.some(e => { let n = 0; k.forEach(x => { if (e.has(x)) n++; }); return n >= .65 * k.size && n >= .5 * e.size; }); lihat.push(k);
+      if (!A.soal) k.delete('langkah');
+      const sama = i > 0 && (A.soal || k.size > 2) && lihat.some(e => { let n = 0; k.forEach(x => { if (e.has(x)) n++; }); return n >= .65 * k.size && n >= .5 * e.size; }); lihat.push(k);
       const perlu = Math.min(14000, i ? (900 + s.length * 360) * (sama ? .55 : 1) : 1000 + s.length * 280); f.h = 350;
       if (perlu > f.d + 350) { const d = Math.round(Math.max(f.d, Math.min(f.d * 1.6, perlu * .75))); f.h = Math.max(350, Math.round(perlu - d)); f.d = d; }
     });

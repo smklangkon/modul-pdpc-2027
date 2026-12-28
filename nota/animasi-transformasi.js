@@ -94,8 +94,8 @@
         if (pts.length === 1) return `<g class="${c}" opacity="${kabur}"><circle class="isi" cx="${f(px(pts[0][0]))}" cy="${f(py(pts[0][1]))}" r="7"/>${nama ? o.teks(px(pts[0][0]) + 11, py(pts[0][1]) - 9, `${nama}${ak ? ' ' + kd(...pts[0]) : ''}`, 'b', px(pts[0][0]) > S - 95 ? 'end' : 'start') : ''}</g>`;
         const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
         let s = `<g class="${c}" opacity="${kabur}"><path class="pol" d="M${pts.map(D).join('L')}Z"/>`;
-        if (huruf) pts.forEach((p, i) => { const w = pts.length === 6 && i === 3 ? pts[0] : [cx, cy], X = px(p[0]) - px(w[0]), Y = py(p[1]) - py(w[1]), L = Math.hypot(X, Y) || 1; s += `<circle class="isi" cx="${f(px(p[0]))}" cy="${f(py(p[1]))}" r="3.6"/>` + o.teks(px(p[0]) + X / L * 14, py(p[1]) + Y / L * 14 + 5, huruf[i] + ak, 'k'); });
-        if (nama) { let [nx, ny] = pusatDalam(pts); s += o.teks(px(nx), py(ny) + 7, nama, 'n'); }
+        if (huruf) letakHuruf(v, pts).forEach(([hx, hy], i) => { s += `<circle class="isi" cx="${f(px(pts[i][0]))}" cy="${f(py(pts[i][1]))}" r="3.6"/>` + o.teks(hx, hy, huruf[i] + ak, 'k'); });
+        if (nama) { const [nx, ny] = letakNama(v, pts); s += o.teks(nx, ny + 7, nama, 'n'); }
         return s + '</g>';
       },
       pusat: (c, p = 1, lab = true, bawah = false) => `<g class="tx-pusat" opacity="${Math.min(1, p * 2)}"><circle class="gelang" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="${f(6 + 12 * (1 - Math.min(1, p)))}"/><circle class="isi" cx="${f(px(c[0]))}" cy="${f(py(c[1]))}" r="5"/>${lab ? o.teks(px(c[0]) + (px(c[0]) > S - 110 ? -10 : 10), py(c[1]) + (bawah ? 24 : -11), 'Pusat ' + kd(...c), 'b', px(c[0]) > S - 110 ? 'end' : 'start') : ''}</g>`
@@ -111,6 +111,11 @@
   // Alat bantu setiap transformasi: a = kemajuan alat muncul, t = kemajuan gerakan, w = bucu wakil
   const rujuk = (tr, pts) => pts.find(p => Math.hypot(p[0] - tr.c[0], p[1] - tr.c[1]) > .01) || pts[0];
   const wakil = pts => pts.length > 3 ? pts.slice(0, 3) : pts;
+  // jejari dan anjakan label sudut putaran yang tidak menindih huruf bucu atau nama
+  function jejariSudut(tr, v, pts) {
+    const im = imej(tr, pts), K = kotakNama(v, pts).concat(kotakNama(v, im)), w = rujuk(tr, pts), z = Math.atan2(w[1] - tr.c[1], w[0] - tr.c[0]) + tr.z / 2;
+    return [[44, 0], [50, 0], [38, 0], [56, 0], [48, -.35], [48, .35], [50, -.55], [50, .55], [62, 0], [70, 0]].find(([r, d]) => { const x = v.px(tr.c[0]) + r * Math.cos(z + d), y = v.py(tr.c[1]) - r * Math.sin(z + d) + 5; return !K.some(k => x - 17 < k[2] && x + 17 > k[0] && y - 12 < k[3] && y + 3 > k[1]); }) || [44, 0];
+  }
   function bantu(tr, v, q, pts, a, t, ringkas) {
     if (a <= 0 && t <= 0) return '';
     const { px, py, f, u } = v; let s = '';
@@ -124,7 +129,8 @@
       s += `<g clip-path="url(#${v.id})">${q.garis(A, B, 'tx-cermin')}</g>`;
       if (a >= 1) { // label paksi berhampiran tepi satah
         let P = null; for (let r = 60; r > 0; r -= .5) { const z = [c[0] + tr.e[0] * r, c[1] + tr.e[1] * r]; if (px(z[0]) < S - 60 && px(z[0]) > 14 && py(z[1]) > 32 && py(z[1]) < S - 20) { P = z; break; } }
-        if (P) s += tr.e[0] > .9 ? q.teks(S - 16, py(P[1]) - 8, tr.nama, 'b o', 'end') : q.teks(px(P[0]) + (Math.abs(tr.e[0]) > .1 ? 6 : 8), py(P[1]) + (Math.abs(tr.e[0]) > .1 ? (tr.e[1] < 0 ? -8 : 22) : 2), tr.nama, 'b o', 'start');
+        if (P) { const { tempat, kotakTik } = window.ALAT, dt = tr.e[0] > .9, s0 = Math.abs(tr.e[0]) > .1, X = dt ? S - 16 : px(P[0]), Y = py(P[1]), C = dt ? [[0, -8, 'end'], [0, 20, 'end'], [-44, -8, 'end'], [-44, 20, 'end']] : s0 ? [[6, tr.e[1] < 0 ? -8 : 22, 'start'], ...(tr.e[1] < 0 ? [[-8, 16, 'end'], [-2, -26, 'start'], [-30, -40, 'start']] : [[-8, -8, 'end']])] : [[8, 2, 'start']];
+          const t = tempat(X, Y, tr.nama.length * 8.6, 12, [[px(A[0]), py(A[1]), px(B[0]), py(B[1])]], [...kotakTik(v.asas), ...kotakNama(v, pts), ...kotakNama(v, imej(tr, pts))], C, [2, 2, S - 2, S - 2]); s += q.teks(X + t[0], Y + t[1], tr.nama, 'b o', t[2]); }
       }
     }
     if (tr.j === 'putaran') {
@@ -133,7 +139,7 @@
         const r = 24, z0 = Math.atan2(rujuk(tr, pts)[1] - tr.c[1], rujuk(tr, pts)[0] - tr.c[0]);
         wakil(pts).forEach(p => { const R = Math.hypot(p[0] - tr.c[0], p[1] - tr.c[1]); if (R < .01) return; let d = ''; const n = 40; for (let i = 0; i <= n; i++) { const e = tr.at(p, t * i / n); d += (i ? 'L' : 'M') + f(px(e[0])) + ' ' + f(py(e[1])); } s += `<path class="tx-jejak" d="${d}"/>`; });
         let d = `M${f(px(tr.c[0]))} ${f(py(tr.c[1]))}`; for (let i = 0; i <= 30; i++) { const z = z0 + tr.z * t * i / 30; d += `L${f(px(tr.c[0]) + r * Math.cos(z))} ${f(py(tr.c[1]) - r * Math.sin(z))}`; }
-        const zm = z0 + tr.z * t / 2; s += `<path class="tx-sudut" d="${d}Z"/>` + q.teks(px(tr.c[0]) + 44 * Math.cos(zm), py(tr.c[1]) - 44 * Math.sin(zm) + 5, Math.round(tr.s * t) + '°', 'b o');
+        const [rs, dz] = jejariSudut(tr, v, pts), zm = z0 + tr.z * t / 2 + dz * t; s += `<path class="tx-sudut" d="${d}Z"/>` + q.teks(px(tr.c[0]) + rs * Math.cos(zm), py(tr.c[1]) - rs * Math.sin(zm) + 5, Math.round(tr.s * t) + '°', 'b o');
       }
     }
     if (tr.j === 'pembesaran' && a > 0) s += q.pusat(tr.c, a, true, tr.c[1] <= Math.min(...pts.map(p => p[1])));
@@ -151,22 +157,41 @@
     });
     return s;
   }
+  // kedudukan huruf bucu dan nama bentuk (piksel): elak nombor paksi
+  const kenaTik = (v, [l, a, r, b]) => { if (!v._tik) v._tik = window.ALAT.kotakTik(v.asas); return v._tik.some(k => l < k[2] - 3 && r > k[0] + 3 && a < k[3] - 3 && b > k[1] + 2); };
+  function letakHuruf(v, pts) {
+    const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    return pts.map((p, i) => { const w = pts.length === 6 && i === 3 ? pts[0] : [cx, cy], z = Math.atan2(v.py(p[1]) - v.py(w[1]), v.px(p[0]) - v.px(w[0])), di = ([d, r]) => [v.px(p[0]) + r * Math.cos(z + d), v.py(p[1]) + r * Math.sin(z + d) + 5], C = [[0, 14], [.6, 14], [-.6, 14], [1.1, 15], [-1.1, 15], [0, 21]]; return di(C.find(c => { const [x, y] = di(c); return !kenaTik(v, [x - 6, y - 10, x + 8, y + 1]); }) || C[0]); });
+  }
+  function letakNama(v, pts) {
+    const c = pusatDalam(pts), C = [c, ...(pts.length === 3 ? pts.map(p => [c[0] + (p[0] - c[0]) * .3, c[1] + (p[1] - c[1]) * .3]) : [])].map(p => [v.px(p[0]), v.py(p[1])]);
+    return C.find(([x, y]) => !kenaTik(v, [x - 9, y - 9, x + 12, y + 8])) || C[0];
+  }
+  // sisi poligon dalam piksel
+  const sisi = (v, P) => P.length < 2 ? [] : P.map((p, i) => { const b = P[(i + 1) % P.length]; return [v.px(p[0]), v.py(p[1]), v.px(b[0]), v.py(b[1])]; });
+  // kotak nama dan huruf bucu sesuatu bentuk (untuk dielak oleh label lain)
+  function kotakNama(v, pts, n) {
+    if (pts.length < 2) return []; const [nx, ny] = n || letakNama(v, pts);
+    return [[nx - 11, ny - 10, nx + 13, ny + 9], ...letakHuruf(v, pts).map(([x, y]) => [x - 8, y - 11, x + 10, y + 2])];
+  }
   // Jarak bucu ke cermin
-  function jarak(tr, v, q, pts, p, dua) {
-    if (p <= 0) return ''; let s = '', guna = [];
+  function jarak(tr, v, q, pts, p, dua, NN = []) { // NN = kedudukan nama P dan P′ jika sudah dianjak
+    if (p <= 0) return ''; let s = '', guna = []; const im = imej(tr, pts), { kena, kotakTik } = window.ALAT, KN = [...kotakNama(v, pts, NN[0]), ...kotakNama(v, im, NN[1]), ...kotakTik(v.asas)], RG = [...sisi(v, pts), ...sisi(v, im), [0, v.py(0), S, v.py(0)], [v.px(0), 0, v.px(0), S]], tindih = B => 3 * KN.filter(k => B[0] < k[2] && B[2] > k[0] && B[1] < k[3] && B[3] > k[1]).length + RG.filter(r => kena(B, r)).length;
     pts.forEach(x => {
       const k = tr.kaki(x), d = Math.hypot(x[0] - k[0], x[1] - k[1]), pos = r2(k[0] * tr.e[0] + k[1] * tr.e[1]);
       if (d < .01 || guna.some(g => Math.abs(g - pos) < .5) || guna.length > 2) return; guna.push(pos);
       const e = [x[0] + (k[0] - x[0]) * p, x[1] + (k[1] - x[1]) * p], bulat = Math.abs(d - Math.round(d)) < .001;
       s += q.garis(x, e, 'tx-ukur');
-      const tanda = (a, b) => { const mx = (v.px(a[0]) + v.px(b[0])) / 2, my = (v.py(a[1]) + v.py(b[1])) / 2, teg = Math.abs(tr.e[1]) > .9; if (d * v.u < 26 && !bulat) return ''; if (bulat) return q.teks(mx + (teg ? 0 : 9), my - (teg ? 6 : -5), nm(Math.round(d)), 'b o', teg ? 'middle' : 'start'); const ux = tr.e[0] * 6, uy = -tr.e[1] * 6; return `<path class="tx-tanda" d="M${v.f(mx - ux)} ${v.f(my - uy)}L${v.f(mx + ux)} ${v.f(my + uy)}"/>`; };
+      const teg = Math.abs(tr.e[1]) > .9, di = (a, q) => [v.px(a[0]) + (v.px(k[0]) - v.px(a[0])) * q, v.py(a[1]) + (v.py(k[1]) - v.py(a[1])) * q], kt = ([mx, my]) => !bulat ? [mx - 7, my - 7, mx + 7, my + 7] : teg ? [mx - 6, my - 18, mx + 6, my - 5] : [mx + 7, my - 7, mx + 19, my + 6];
+      const xb = tr.at(x, 1), tq = [.5, .4, .6, .32, .68, .25, .75, .18, .82].map((q, n) => [tindih(kt(di(x, q))) + tindih(kt(di(xb, q))), n, q]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2]; // kedudukan sama pada kedua-dua belah cermin
+      const tanda = a => { const [mx, my] = di(a, tq); if (d * v.u < 26 && !bulat) return ''; if (bulat) return q.teks(mx + (teg ? 0 : 9), my - (teg ? 6 : -5), nm(Math.round(d)), 'b o', teg ? 'middle' : 'start'); const ux = tr.e[0] * 6, uy = -tr.e[1] * 6; return `<path class="tx-tanda" d="M${v.f(mx - ux)} ${v.f(my - uy)}L${v.f(mx + ux)} ${v.f(my + uy)}"/>`; };
       if (p >= 1) {
         // tanda sudut tegak
         const n = [(x[0] - k[0]) / d, (x[1] - k[1]) / d], h = 9 / v.u, a1 = [k[0] + n[0] * h, k[1] + n[1] * h], a2 = [a1[0] + tr.e[0] * h, a1[1] + tr.e[1] * h], a3 = [k[0] + tr.e[0] * h, k[1] + tr.e[1] * h], D = z => v.f(v.px(z[0])) + ' ' + v.f(v.py(z[1]));
         if (d * v.u > 14) s += `<path class="tx-siku" d="M${D(a1)}L${D(a2)}L${D(a3)}"/>`;
-        s += tanda(x, k);
+        s += tanda(x);
       }
-      if (dua > 0) { const b = tr.at(x, 1), z = [k[0] + (b[0] - k[0]) * dua, k[1] + (b[1] - k[1]) * dua]; s += q.garis(k, z, 'tx-ukur'); if (dua >= 1) s += tanda(k, b); }
+      if (dua > 0) { const b = tr.at(x, 1), z = [k[0] + (b[0] - k[0]) * dua, k[1] + (b[1] - k[1]) * dua]; s += q.garis(k, z, 'tx-ukur'); if (dua >= 1) s += tanda(b); }
     });
     return s;
   }
@@ -213,18 +238,28 @@
     }
     F = F.filter(Boolean).map(([k, c, d]) => ({ k, c, d }));
     if (nota) F[F.length - 1].c += ' ' + nota;
+    // nama P dan P′ dilukis paling akhir supaya garis putus-putus tidak melintasinya; jika terlalu rapat, kedua-duanya dijarakkan
+    const nO = letakNama(v, pts), jauh = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); let nI = letakNama(v, im), nJ = nO; const sama = jauh(nO, nI) < 1;
+    if (!sama && jauh(nO, nI) < 34) {
+      const calon = P => { const c = pusatDalam(P); return [c, ...P.flatMap(p => [.25, .4, .5].map(g => [c[0] + (p[0] - c[0]) * g, c[1] + (p[1] - c[1]) * g]))].map(p => [v.px(p[0]), v.py(p[1])]).filter(([x, y]) => !kenaTik(v, [x - 9, y - 9, x + 12, y + 8]) && !(tr.c && jauh([x, y], [v.px(tr.c[0]), v.py(tr.c[1])]) < 21)); }; let baik = null;
+      calon(pts).forEach(p => calon(im).forEach(q => { const n = jauh(p, nO) + jauh(q, nI); if (jauh(p, q) >= 29 && (!baik || n < baik[0])) baik = [n, p, q]; })); if (baik) [, nJ, nI] = baik;
+    }
+    const kT = tr.j === 'pembesaran' && (() => { const { kena, kotakTik } = window.ALAT, R = [...sisi(v, pts), ...sisi(v, im), ...pts.map((p, i) => [v.px(tr.c[0]), v.py(tr.c[1]), v.px(im[i][0]), v.py(im[i][1])])], cx = v.px(tr.c[0]), cy = v.py(tr.c[1]), B = [...kotakTik(v.asas), ...kotakNama(v, pts), ...kotakNama(v, im), cx > S - 110 ? [cx - 110, cy - 26, cx + 8, cy + 30] : [cx - 8, cy - 26, cx + 110, cy + 30]];
+      return [[S - 150, S - 42], [S - 150, 14], [M + 2, S - 42], [M + 40, 14], [S - 150, 60], [S - 150, S - 90]].map(([x, y], n) => { const K = [x - 3, y - 3, x + 141, y + 33]; return [R.filter(q => kena(K, q)).length * 2 + B.filter(k => K[0] < k[2] && K[2] > k[0] && K[1] < k[3] && K[3] > k[1]).length, n, x, y]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0].slice(2); })();
     const lukis = P => {
       const g = tr.j === 'translasi' ? (tr.a && tr.b ? (P('x') < 1 ? ease(P('x')) / 2 : .5 + ease(P('y')) / 2) : ease(P(tr.a ? 'x' : 'y'))) : ease(P('gerak'));
       const jalan = tr.j === 'translasi' ? (ada(P, 'x') || ada(P, 'y') || (!tr.a && !tr.b && ada(P, 'akhir'))) : ada(P, 'gerak'), siap = ada(P, 'akhir') || (tr.j === 'translasi' && ada(P, 'sama')) || P('gerak') >= 1;
       let s = v.klip + v.asas;
       if (tr.c) s += sinar(tr, v, q, pts, ease(P('sinar')));
       if (tr.j === 'putaran' && jalan) s += q.garis(tr.c, tr.at(rujuk(tr, pts), g), 'tx-sinar u im');
-      s += q.bentuk(pts, 'tx-obj', 'P', huruf, '', jalan ? .55 : 1);
-      if (tr.j === 'pantulan') s += jarak(tr, v, q, pts, ease(P('ukur')), siap ? 1 : 0);
+      s += q.bentuk(pts, 'tx-obj', '', huruf, '', jalan ? .55 : 1);
+      if (tr.j === 'pantulan') s += jarak(tr, v, q, pts, ease(P('ukur')), siap ? 1 : 0, [nJ, nI]);
       if (tr.j === 'translasi' && ada(P, 'sama')) pts.forEach(p => { const m = ease(P('sama')), e = im[pts.indexOf(p)]; s += q.panah(p, [p[0] + (e[0] - p[0]) * m, p[1] + (e[1] - p[1]) * m], 'tx-anak h'); });
       s += tr.j === 'translasi' ? (ada(P, 'sama') ? '' : bantu(tr, v, q, pts, 1, g)) : bantu(tr, v, q, pts, ease(P('alat')), g);
-      if (jalan) s += q.bentuk(pts.map(p => tr.at(p, g)), 'tx-im', siap ? 'P′' : '', siap ? huruf : null, '′');
-      if (tr.j === 'pembesaran' && jalan) s += `<g class="tx-kira"><rect x="${S - 150}" y="${S - 42}" width="138" height="30" rx="8"/>${q.teks(S - 81, S - 21, `jarak × ${nm(Math.round((1 + (k - 1) * g) * 10) / 10)}`, 'b')}</g>`;
+      if (jalan) s += q.bentuk(pts.map(p => tr.at(p, g)), 'tx-im', '', siap ? huruf : null, '′');
+      if (!siap || !sama) { const [x, y] = siap ? nJ : nO; s += `<g class="tx-obj" opacity="${jalan ? .7 : 1}">${q.teks(x, y + 7, 'P', 'n')}</g>`; }
+      if (siap) s += `<g class="tx-im">${q.teks(nI[0], nI[1] + 7, 'P′', 'n')}</g>`;
+      if (tr.j === 'pembesaran' && jalan) s += `<g class="tx-kira"><rect x="${kT[0]}" y="${kT[1]}" width="138" height="30" rx="8"/>${q.teks(kT[0] + 69, kT[1] + 21, `jarak × ${nm(Math.round((1 + (k - 1) * g) * 10) / 10)}`, 'b')}</g>`;
       return s;
     };
     return { F, lukis, pts, im, tr, huruf };
@@ -452,9 +487,9 @@
       const t = st.tab, z = st[t], h = BENTUK[st.bentuk].h, luar = KX.bina(t, z); if (luar) { A = window.ANIM.rentak(luar); A.luar = true; }
       if (KES[t] && !luar) {
         const x = KES[t][st.asas[t] || 0], tr = t === 'translasi' ? T.translasi(z.a, z.b) : t === 'pantulan' ? cermin(z.g) : t === 'putaran' ? T.putaran(z.s, z.r, [z.x, z.y]) : T.pembesaran(z.k, [z.x, z.y]);
-        A = tunggal(tr, objek(st.bentuk, x.v, x.o), h, uid, st.kes[t] >= 0 ? x.n : '');
+        A = window.ANIM.rentak(tunggal(tr, objek(st.bentuk, x.v, x.o), h, uid, st.kes[t] >= 0 ? x.n : ''), KX.baca);
       }
-      if (t === 'gabungan') A = gabungan(st.gab === 'cipta' ? cipta(st.c1, st.c2) : GAB.find(g => g.id === st.gab), uid);
+      if (t === 'gabungan') A = window.ANIM.rentak(gabungan(st.gab === 'cipta' ? cipta(st.c1, st.c2) : GAB.find(g => g.id === st.gab), uid), KX.baca);
       if (t === 'cam') { soalan(); }
       kapLama = '';
       if (t !== 'cam') { st.i = mod === 'akhir' ? A.F.length - 1 : 0; st.u = mod === 'akhir' ? 1 : 0; $('.tx-mula').hidden = mod === 'akhir'; }

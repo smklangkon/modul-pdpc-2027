@@ -31,6 +31,13 @@
     }
     return `<g clip-path="url(#${P.id})"><path class="${kelas}" d="${d}"/></g>`;
   }
+  // letak label [x, y, teks] di tempat yang tidak dilintasi lengkung LK = [[f, a, b, c]], garis G atau nombor paksi
+  const LB = 9;
+  function lapang(P, LK, G, x, y, t, C, B = []) {
+    const { tempat, kotakL, kotakTik } = window.ALAT, x0 = P.px(0), x1 = P.px(360), R = [...G, [x0, P.py(0), x1, P.py(0)], [x0, P.py(P.had), x0, P.py(-P.had)]], w = t.length * LB;
+    LK.forEach(([f, a, b, c]) => { let l = null; for (let d = 0; d <= 360; d += 3) { const v = a * FN[f](b * d) + c, q = Math.abs(v) > P.had * 1.4 ? null : [P.px(d), P.py(v)]; if (l && q) R.push([...l, ...q]); l = q; } });
+    const c = tempat(x, y, w, 13, R, [...kotakTik(P.s), ...B], C, [x0 + 2, 2, W - 2, H - 14]); return { x: x + c[0], y: y + c[1], a: c[2], k: kotakL(x, y, c, w, 13) };
+  }
   const asimptot = (P, b, c = 'tx-asim') => { let s = ''; for (let x = 90 / b; x <= 360.01; x += 180 / b) s += ln(P.px(x), P.py(P.had), P.px(x), P.py(-P.had), c); return s; };
   const mata = (P, x, y, c = 'tx-im') => `<g class="${c}"><circle class="isi" cx="${f1(P.px(x))}" cy="${f1(P.py(y))}" r="5"/></g>`;
 
@@ -94,12 +101,13 @@
       if (k === 'c') s += [0, 90, 180, 270, 360].filter(x => !T || (x * b) % 180 !== 90).map(x => { const y = a * FN[f](b * x); return Math.abs(y) < P.had ? anak(x, y, y + C) : ''; }).join('');
       if (siap && !T) { // amplitud
         const x = mx / b + (f === 'kos' ? 360 / b : 0), X = Math.min(x, 360), y = c + a * FN[f](b * X);
-        if (langkah !== 'b' && Math.abs(y - c) > .1) s += anak(X, c, y) + teks(P.px(X) + (X > 300 ? -9 : 9), (P.py(c) + P.py(y)) / 2 + 5, `amplitud ${p5(a)}`, 'o', X > 300 ? 'end' : 'start');
-        if (langkah !== 'b' && c) s += teks(P.px(352), P.py(c) + (c > 0 || f === 'kos' ? 18 : -8), `y = ${nm(c)}`, 'o', 'end');
+        const LK = [[f, a, b, c], ...(kuiz ? [] : [[f, 1, 1, 0]])], xp = P.px(X), ya = P.py(c), yt = P.py(y), m = (ya + yt) / 2, h = Math.abs(ya - yt), gc = c ? [[P.px(0), ya, P.px(360), ya]] : []; let KB = [];
+        if (langkah !== 'b' && Math.abs(y - c) > .1) { const t = `amplitud ${p5(a)}`, d = X > 300 ? -1 : 1, s1 = d > 0 ? 'start' : 'end', s2 = d > 0 ? 'end' : 'start', q = lapang(P, LK, [...gc, [xp, ya, xp, yt]], xp, m, t, [[9 * d, 5, s1], [-9 * d, 5, s2], [9 * d, 5 + h / 4, s1], [9 * d, 5 - h / 4, s1], [30 * d, yt - m + 3, s1], [-30 * d, yt - m + 3, s2], [40 * d, yt - m + 3, s1], [0, yt - m - 9, 'middle'], [0, P.py(0) + 38 - m, s1], [-9, P.py(0) + 38 - m, 'end']]); s += anak(X, c, y) + teks(q.x, q.y, t, 'o', q.a); KB = [q.k, [xp - 7, Math.min(ya, yt), xp + 7, Math.max(ya, yt)]]; }
+        if (langkah !== 'b' && c) { const t = `y = ${nm(c)}`, q = lapang(P, LK, gc, P.px(354), ya, t, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap(n => [[-n * 26, -8, 'end'], [-n * 26, 19, 'end']]), KB); s += teks(q.x, q.y, t, 'o', q.a); }
       }
       if ((siap && langkah !== 'a' && langkah !== 'c') || (k === 'b')) { // tempoh
         const t = tempoh(f, Bb), e = Math.min(360, t), y = 316;
-        s += ln(P.px(0), y - 14, P.px(0), y - 2, 'tx-tanda') + (t <= 360.5 ? ln(P.px(e), y - 14, P.px(e), y - 2, 'tx-tanda') : '') + ln(P.px(0), y - 8, P.px(e), y - 8, 'tx-tanda') + teks((P.px(0) + P.px(e)) / 2, y - 3, Math.abs(Bb - b) < .001 ? `tempoh ${dj(t)}` : 'tempoh', 'o');
+        s += ln(P.px(0), y - 14, P.px(0), y - 2, 'tx-tanda') + (t <= 360.5 ? ln(P.px(e), y - 14, P.px(e), y - 2, 'tx-tanda') : '') ; const tt = Math.abs(Bb - b) < .001 ? `tempoh ${dj(t)}` : 'tempoh', xm = (P.px(0) + P.px(e)) / 2, wt = tt.length * LB / 2 + 5; s += ln(P.px(0), y - 8, Math.max(P.px(0), xm - wt), y - 8, 'tx-tanda') + ln(Math.min(P.px(e), xm + wt), y - 8, P.px(e), y - 8, 'tx-tanda') + teks(xm, y - 3, tt, 'o');
       }
       return s;
     };

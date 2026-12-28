@@ -144,7 +144,7 @@
 
   // ---- Sambung pada animasi Bab 8 yang sedia ada ----
   const K = asal.K, lama = { bina: K.bina, panel: K.panel, sebut: K.sebut }, TAB = [['linear', 'straight-ruler', 'Lukis graf linear'], ['kuadratik', 'grinning-face', 'Lukis graf kuadratik'], ['kubik', 'water-wave', 'Lukis graf kubik'], ['salingan', 'shuffle-tracks-button', 'Lukis graf salingan y = a/x'], ['salingan2', 'mirror', 'Lukis graf salingan y = ax⁻²']];
-  K.tab.splice(1, 0, ...TAB); K.tab = K.tab.map(t => t[0] === 's1' ? ['s1', t[1], 'Mengenal graf fungsi'] : t);
+  K.baca = true; K.tab.splice(1, 0, ...TAB); K.tab = K.tab.map(t => t[0] === 's1' ? ['s1', t[1], 'Mengenal graf fungsi'] : t);
   K.rujukan = 'Rujukan: Buku Teks Matematik T2, Bab 8, m/s 144–163';
   for (const [t, J] of Object.entries(D)) K.kes[t] = J.K.map((q, n) => ({ l: biasa(q.t), s: q.r, z: { n } }));
   K.bina = (t, z) => D[t] ? lukisGraf(t, z) : lama.bina(t, z);
