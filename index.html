@@ -92,7 +92,7 @@ function utama(t){
   ++req;$("#utama").hidden=false;$("#baca").hidden=true;document.title="Modul PdPc 2027";
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
   if(t==="spm"){$("#babs").innerHTML=SPM.map(k=>`<article class="bab"><b>${k.slice(0,4)}</b><span>${nSPM(k)}</span><div class="a"><a class="b go" href="#spm-${k}-k1">Kertas 1</a><a class="b nota" href="#spm-${k}-k2">Kertas 2</a></div></article>`).join("");return}
-  $("#babs").innerHTML=BAB[t].map((n,i)=>`<article class="bab"><b>${i+1}</b><span>${n}</span><div class="a">${JENIS[t][i+1]?`<a class="b go" href="#${t}-${i+1}">Soalan</a>`:""}<a class="b nota" href="nota/#${t}-${i+1}">Nota</a></div></article>`).join("");
+  $("#babs").innerHTML=BAB[t].map((n,i)=>`<article class="bab"><b>${i+1}</b><span>${n}</span><div class="a"><a class="b nota" href="nota/#${t}-${i+1}">Nota</a>${JENIS[t][i+1]?`<a class="b go" href="#${t}-${i+1}">Soalan</a>`:""}</div></article>`).join("");
 }
 async function baca(t,b){
   kaki(KM);$("#mod").dataset.id="";const my=++req,j=JENIS[t][b],nm=`Tingkatan ${t[1]} · Bab ${b}: ${BAB[t][b-1]}`;
