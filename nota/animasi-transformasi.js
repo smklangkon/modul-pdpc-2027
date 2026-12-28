@@ -337,20 +337,22 @@
   const IK = { main: '<path d="M7 4.5v15l12.5-7.5z"/>', jeda: '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>', ulang: '<path d="M12 5a7 7 0 1 1-6.7 5H7.6A4.8 4.8 0 1 0 12 7.2V10L7 6l5-4z"/>', undur: '<path d="M17 5v14L7.5 12zM5 5h2.4v14H5z"/>', maju: '<path d="M7 5v14l9.5-7zM16.6 5H19v14h-2.4z"/>', suara: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', senyap: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', penuh: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' };
   const ik = n => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${IK[n]}</svg>`;
   let bil = 0;
+  // Tab tambahan (melukis di atas grid) disambung oleh animasi-lukis-t5b5.js melalui KX, sama seperti bab lain
+  const KX = { tab: TAB, kes: KES, rujukan: 'Rujukan: Buku Teks Matematik T5, m/s 137–158', bina: () => null, panel: () => '', sebut: null };
 
   function pasang(el, N, mula) {
-    const uid = 'tx' + (++bil), fx = N.fx, kaya = s => fx(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), lamban = matchMedia('(prefers-reduced-motion: reduce)');
+    const uid = 'tx' + (++bil), fx = N.fx, pcn = s => String(s).replace(/⟪(.+?)\|(.+?)⟫/g, '<span class="n-pc" role="math" aria-label="$1 per $2"><span>$1</span><i>/</i><span>$2</span></span>'), kaya = s => pcn(fx(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')), lamban = matchMedia('(prefers-reduced-motion: reduce)');
     const st = {
-      tab: mula || 'translasi', suara: true, bentuk: 'tiga', main: false, i: 0, u: 0, sentuh: false,
-      kes: { translasi: 0, pantulan: 0, putaran: 0, pembesaran: 0 }, asas: {}, semua: false,
+      tab: mula || TAB[0][0], suara: true, bentuk: 'tiga', main: false, i: 0, u: 0, sentuh: false,
+      kes: Object.fromEntries(Object.keys(KES).map(k => [k, 0])), asas: {}, semua: false,
       ...Object.fromEntries(Object.entries(KES).map(([k, a]) => [k, { ...a[0].z }])), gab: 'AB', c1: 'pantulan', c2: 'putaran', cam: { sus: [], n: 0, betul: 0, jawab: null }
     };
     let A = null;
     el.classList.add('tx');
-    el.innerHTML = `<div class="tx-h">${N.pic('cinema')}<div><b>Animasi: 4 jenis transformasi</b><small>Rujukan: Buku Teks Matematik T5, m/s 137–158</small></div></div>
+    el.innerHTML = `<div class="tx-h">${N.pic('cinema')}<div><b>Animasi: 4 jenis transformasi</b><small>${KX.rujukan}</small></div></div>
       <div class="tx-tabs" role="tablist" aria-label="Pilih animasi">${TAB.map(([k, g, n]) => `<button type="button" role="tab" class="tx-tab" data-k="${k}">${N.pic(g)}<span>${n}</span></button>`).join('')}</div>
       <div class="tx-galeri"></div>
-      <div class="tx-main"><div class="tx-kiri"><div class="tx-tertib" hidden></div>
+      <div class="tx-main"><div class="tx-kiri"><div class="tx-tertib" hidden></div><div class="tx-pers" hidden></div>
         <div class="tx-satah"><svg viewBox="0 0 ${S} ${S}" role="img"></svg><button type="button" class="tx-mula">${ik('main')}<span>Mula animasi</span></button></div>
         <div class="tx-kawal"><button type="button" class="tx-b" data-a="undur" aria-label="Langkah sebelum">${ik('undur')}</button><button type="button" class="tx-b utama" data-a="main" aria-label="Main">${ik('main')}</button><button type="button" class="tx-b" data-a="maju" aria-label="Langkah seterusnya">${ik('maju')}</button>
           <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">
@@ -362,7 +364,7 @@
     const P = k => { const n = A.F.findIndex(f => f.k === k); return n < 0 ? 0 : n < st.i ? 1 : n === st.i ? st.u : 0; };
     let kapLama = '';
     function lukis() {
-      svg.innerHTML = A.lukis(P); tulis.set(st.i, st.i === A.F.length - 1 && st.u >= 1);
+      svg.innerHTML = A.luar ? A.lukis(st.i, st.u) : A.lukis(P); const at = A.atas ? A.atas(st.i, st.u) : '', pr = $('.tx-pers'); if (pr._h !== at) { pr._h = at; pr.hidden = !at; pr.innerHTML = pcn(at); } tulis.set(st.i, st.i === A.F.length - 1 && st.u >= 1);
       const f = A.F[st.i], kunci = st.tab + st.i + f.c;
       garis.value = Math.round((st.i + st.u) / A.F.length * 1000);
       if (kapLama !== kunci) {
@@ -375,7 +377,7 @@
       }
     }
     const sebut = s => s.replace(/\*\*/g, '').replace(/⟦\s*(\S+)\s*\/\s*(\S+)\s*⟧/g, 'vektor $1, $2').replace(/P″/g, 'imej akhir').replace(/P′/g, 'imej').replace(/→/g, ' menjadi ').replace(/k²/g, 'k kuasa dua').replace(/unit²/g, 'unit persegi').replace(/−½/g, 'negatif setengah').replace(/−(?=[\dx])/g, 'negatif ').replace(/paksi-/g, 'paksi ');
-    const bicara = () => { if (st.suara) N.cakap([{ t: sebut(A.F[st.i].c) }]); };
+    const bicara = () => { if (st.suara) N.cakap([{ t: A.luar && KX.sebut ? KX.sebut(A.F[st.i].c).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2').replace(/\*\*/g, '') : sebut(A.F[st.i].c) }]); };
     const bercakap = () => st.suara && 'speechSynthesis' in window && speechSynthesis.speaking;
     let raf = 0, lama = 0, tahan = 0;
     function detik(t) {
@@ -406,7 +408,7 @@
     const cip = (k, v, n, on) => `<button type="button" class="tx-cip" data-c="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`;
     const kump = (l, h) => `<div class="tx-kump"><small>${l}</small><div>${h}</div></div>`;
     function panel() {
-      const p = $('.tx-panel'), t = st.tab, z = st[t]; let h = '';
+      const p = $('.tx-panel'), t = st.tab, z = st[t]; let h = ''; if (A.luar) { p.innerHTML = pcn(KX.panel(t, z, A)); return; }
       if (t === 'gabungan') {
         h = kump('Pilih gabungan', GAB.map(g => cip('gab', g.id, g.n, st.gab === g.id)).join('') + cip('gab', 'cipta', 'Cipta sendiri', st.gab === 'cipta'));
         if (st.gab === 'cipta') h += kump('Dahulu (B)', JENIS.map(j => cip('c1', j, NAMA[j], st.c1 === j)).join('')) + kump('Kemudian (A)', JENIS.map(j => cip('c2', j, NAMA[j], st.c2 === j)).join(''));
@@ -440,15 +442,15 @@
     function galeri() {
       const g = $('.tx-galeri'), a = KES[st.tab]; g.hidden = !a; if (!a) return;
       const k = st.kes[st.tab];
-      g.innerHTML = `<div class="tx-gh"><b>Semua kemungkinan ${NAMA[st.tab].toLowerCase()} <small>${a.length} contoh</small></b><button type="button" class="tx-semua" data-a="semua">${ik(st.semua ? 'jeda' : 'main')}<span>${st.semua ? 'Berhenti' : 'Main semua'}</span></button></div><div class="tx-kes">${a.map((x, i) => `<button type="button" data-k2="${i}" aria-pressed="${i === k}"><b>${x.l}</b><small>${x.s}</small></button>`).join('')}</div>`;
+      g.innerHTML = `<div class="tx-gh"><b>${NAMA[st.tab] ? 'Semua kemungkinan ' + NAMA[st.tab].toLowerCase() : 'Pilih contoh'} <small>${a.length} contoh</small></b><button type="button" class="tx-semua" data-a="semua">${ik(st.semua ? 'jeda' : 'main')}<span>${st.semua ? 'Berhenti' : 'Main semua'}</span></button></div><div class="tx-kes">${a.map((x, i) => `<button type="button" data-k2="${i}" aria-pressed="${i === k}"><b>${x.l}</b><small>${x.s}</small></button>`).join('')}</div>`;
       const s = g.querySelector('.tx-kes'), b = s.children[k]; if (b) s.scrollLeft = b.offsetLeft - s.offsetLeft - 12;
     }
     const nampak = () => $('.tx-kawal').scrollIntoView({ block: 'nearest', behavior: lamban.matches ? 'auto' : 'smooth' });
     function pilih(i) { const t = st.tab, x = KES[t][i]; st.kes[t] = st.asas[t] = i; st[t] = { ...x.z }; if (x.x) st.bentuk = 'tiga'; bina('mula'); }
     function bina(mod) { // mod: 'mula' = sebelum main, 'akhir' = terus tunjuk hasil
       jeda();
-      const t = st.tab, z = st[t], h = BENTUK[st.bentuk].h;
-      if (KES[t]) {
+      const t = st.tab, z = st[t], h = BENTUK[st.bentuk].h, luar = KX.bina(t, z); if (luar) { A = luar; A.luar = true; }
+      if (KES[t] && !luar) {
         const x = KES[t][st.asas[t] || 0], tr = t === 'translasi' ? T.translasi(z.a, z.b) : t === 'pantulan' ? cermin(z.g) : t === 'putaran' ? T.putaran(z.s, z.r, [z.x, z.y]) : T.pembesaran(z.k, [z.x, z.y]);
         A = tunggal(tr, objek(st.bentuk, x.v, x.o), h, uid, st.kes[t] >= 0 ? x.n : '');
       }
@@ -456,7 +458,8 @@
       if (t === 'cam') { soalan(); }
       kapLama = '';
       if (t !== 'cam') { st.i = mod === 'akhir' ? A.F.length - 1 : 0; st.u = mod === 'akhir' ? 1 : 0; $('.tx-mula').hidden = mod === 'akhir'; }
-      svg.setAttribute('aria-label', t === 'cam' ? 'Objek P dan imej P′ pada satah Cartes' : 'Satah Cartes: ' + (A.tr ? A.tr.h.replace(/[⟦⟧]/g, '') : 'gabungan transformasi ' + A.G.n));
+      svg.setAttribute('viewBox', '0 0 ' + (A.vb || [S, S]).join(' ')); svg.classList.toggle('kertas', !!A.vb); el.classList.toggle('tx-lebar', !!luar);
+      svg.setAttribute('aria-label', luar ? A.label : t === 'cam' ? 'Objek P dan imej P′ pada satah Cartes' : 'Satah Cartes: ' + (A.tr ? A.tr.h.replace(/[⟦⟧]/g, '') : 'gabungan transformasi ' + A.G.n));
       $('.tx-kawal').hidden = t === 'cam' && !st.cam.jawab;
       el.querySelectorAll('.tx-tab').forEach(b => { const on = b.dataset.k === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
       tulis.bina(A, t === 'cam' && !st.cam.jawab); galeri(); panel(); lukis(); butang();
@@ -501,5 +504,5 @@
     bina('mula');
     return { buka: t => { st.tab = t; bina('mula'); } };
   }
-  window.ANIM = Object.assign(window.ANIM || {}, { transformasi: pasang, _uji: { T, cermin, imej, luas, GAB, CAM, gabungan, tunggal, KES, BENTUK, objek, petua, cipta, JENIS } });
+  window.ANIM = Object.assign(window.ANIM || {}, { transformasi: pasang, _trf: { K: KX }, _uji: { T, cermin, imej, luas, GAB, CAM, gabungan, tunggal, KES, BENTUK, objek, petua, cipta, JENIS } });
 })();
