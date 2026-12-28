@@ -386,7 +386,7 @@
       if (st.u < 1) { st.u = lamban.matches ? 1 : Math.min(1, st.u + dt / A.F[st.i].d); if (lamban.matches) tahan = -A.F[st.i].d; lukis(); }
       else {
         tahan += dt;
-        if (tahan > (st.semua && st.i === A.F.length - 1 ? 1500 : 350) && (!bercakap() || tahan > 12000)) {
+        if (tahan > (st.i === A.F.length - 1 ? (st.semua ? Math.max(1500, A.F[st.i].h || 0) : 350) : A.F[st.i].h || 350) && (!bercakap() || tahan > 14000)) {
           if (st.i < A.F.length - 1) { st.i++; st.u = 0; tahan = 0; lukis(); bicara(); } else if (st.semua && st.kes[st.tab] + 1 < KES[st.tab].length) { pilih(st.kes[st.tab] + 1); st.semua = true; main(); galeri(); return; } else { jeda(true); galeri(); return; }
         }
       }
@@ -449,7 +449,7 @@
     function pilih(i) { const t = st.tab, x = KES[t][i]; st.kes[t] = st.asas[t] = i; st[t] = { ...x.z }; if (x.x) st.bentuk = 'tiga'; bina('mula'); }
     function bina(mod) { // mod: 'mula' = sebelum main, 'akhir' = terus tunjuk hasil
       jeda();
-      const t = st.tab, z = st[t], h = BENTUK[st.bentuk].h, luar = KX.bina(t, z); if (luar) { A = luar; A.luar = true; }
+      const t = st.tab, z = st[t], h = BENTUK[st.bentuk].h, luar = KX.bina(t, z); if (luar) { A = window.ANIM.rentak(luar); A.luar = true; }
       if (KES[t] && !luar) {
         const x = KES[t][st.asas[t] || 0], tr = t === 'translasi' ? T.translasi(z.a, z.b) : t === 'pantulan' ? cermin(z.g) : t === 'putaran' ? T.putaran(z.s, z.r, [z.x, z.y]) : T.pembesaran(z.k, [z.x, z.y]);
         A = tunggal(tr, objek(st.bentuk, x.v, x.o), h, uid, st.kes[t] >= 0 ? x.n : '');
