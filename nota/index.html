@@ -60,6 +60,7 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 .pmn ul{margin:0;padding-left:18px}.pmn li{margin:3px 0;font-size:15px;line-height:1.4}
 .pmn .fig{display:block;width:200px;max-width:100%;height:auto;color:var(--c);margin:2px 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{justify-content:center;text-align:center;line-height:1.25;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var
 <p>Setiap subtopik ada Nota, Animasi, Contoh dan Latihan. Tekan 🔊 untuk dengar. <a href="../" id="kem">← Soalan modul</a></p>
 </div></header>
 <main class="wrap">
-<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4" aria-pressed="true">Tingkatan 4</button><button type="button" class="tab" data-t="t5" aria-pressed="false">Tingkatan 5</button><button type="button" class="tab" data-t="t1" aria-pressed="false">Ulang Kaji T1</button><button type="button" class="tab" data-t="t2" aria-pressed="false">Ulang Kaji T2</button><button type="button" class="tab" data-t="t3" aria-pressed="false">Ulang Kaji T3</button></div>
+<div class="tabs" role="group" aria-label="Tingkatan"><button type="button" class="tab" data-t="t4" aria-pressed="true">Tingkatan 4</button><button type="button" class="tab" data-t="t5" aria-pressed="false">Tingkatan 5</button><button type="button" class="tab" data-t="t1" aria-pressed="false">Ulang Kaji Tingkatan 1</button><button type="button" class="tab" data-t="t2" aria-pressed="false">Ulang Kaji Tingkatan 2</button><button type="button" class="tab" data-t="t3" aria-pressed="false">Ulang Kaji Tingkatan 3</button></div>
 <button type="button" class="tukar" id="tukar" aria-expanded="false" aria-controls="babs"></button>
 <div class="babs" id="babs" role="group" aria-label="Pilih bab"></div>
 <h2 id="tt"></h2>
