@@ -37,7 +37,7 @@
   const ing = s => `<div class="tx-ingat">${s}</div>`, jad = (R, kepala) => `<table class="tx-jad">${kepala ? `<thead><tr>${kepala.map(h => `<th>${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${R.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const kunci = a => `<ol class="tx-kunci">${a.map(x => `<li>${x}</li>`).join('')}</ol>`, kes = (l, s, z) => ({ l, s, z });
   const ep = (a, b) => { while (b) [a, b] = [b, a % b]; return Math.abs(a); };
-  const lukisSoal = (q, W, H, L) => ({ F: [{ c: 'Fikir dahulu, kemudian pilih jawapan.', d: 1 }], lukis: () => L ? L() : teks(W / 2, H / 2 + 40, '?', 'o', 120), atas: () => `<span class="tx-soal">${q}</span>`, label: 'Soalan' });
+  const lukisSoal = (q, W, H, L) => ({ F: [{ c: 'Fikir dahulu, kemudian pilih jawapan.', d: 1 }], lukis: () => L ? L() : teks(W / 2, H / 2 + 40, '?', 'o', 120), kosong: !L, atas: () => `<div class="as-soal tx-soal"><small>Soalan</small><b>${q}</b></div>`, label: 'Soalan' });
   // carta air terjun: R = [{t, v, j: 'm' jumlah | 't' tolak | 'b' baki, k: langkah}]
   const terjun = (R, i, u, { y = 16, h = 44, x0 = 176, x1 = 364, wl = 160 } = {}) => {
     let b = 0, lo = 0, hi = 1; const P = R.map(r => { const a = r.j === 'm' ? 0 : r.j === 't' ? b : 0; b = r.j === 'm' ? r.v : r.j === 't' ? b - r.v : b; if (r.j === 'b') r.v = bul(b); lo = Math.min(lo, b); hi = Math.max(hi, b); return r.j === 't' ? [b, a] : [0, b]; }), px = v => x0 + (v - lo) / (hi - lo) * (x1 - x0); let s = '';

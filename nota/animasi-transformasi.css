@@ -145,3 +145,6 @@
 .ck-bl{fill:var(--kt);stroke:#9aa1ab;stroke-width:2.4}.ck-bl.on{stroke:var(--al);stroke-width:4.5}.ck-is{fill:color-mix(in srgb,var(--i2) 52%,var(--kt))}.ck-is.a{fill:color-mix(in srgb,var(--al) 48%,var(--kt))}.ck-n{fill:var(--ink);font-weight:800}.ck-bk{fill:color-mix(in srgb,var(--al) 26%,var(--kt));stroke:var(--al);stroke-width:2.6;stroke-dasharray:7 4}.ck-tn{fill:color-mix(in srgb,var(--i2) 45%,var(--kt))}.ck-t1{fill:var(--i)}
 /* Pemodelan */
 .pm-jl{stroke:#6b7280;stroke-width:16}.pm-gr{stroke:#fff;stroke-width:2;stroke-dasharray:12 9}.pm-tn{fill:color-mix(in srgb,var(--al) 24%,var(--kt))}.pm-ar{fill:color-mix(in srgb,var(--o) 38%,var(--kt));stroke:var(--o);stroke-width:2}
+/* Soalan kekal di atas papan sepanjang animasi (T1 hingga T3) */
+.as-soal{width:100%;box-sizing:border-box;text-align:start;padding:10px 14px;border-radius:12px;background:light-dark(#fff1cf,#33270f);border:2px solid light-dark(#e5b04a,#8a6a28);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}.as-soal small{display:block;font-size:14px;font-weight:700;color:light-dark(#7a4300,#f0c060)}.as-soal>b{display:block;font-size:19px;line-height:1.45;font-weight:700}.tx:fullscreen .as-soal>b{font-size:26px}
+.tx-tanya .tx-satah{display:none}.as-soal .n-pc,.as-soal .mx{vertical-align:middle}

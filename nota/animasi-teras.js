@@ -87,6 +87,7 @@
         if (!c.q) { const q = K.kuiz[c.sus[c.n - 1]], o = q.opsi.map((x, i) => [Math.random(), x, i]).sort((a, b) => a[0] - b[0]); c.q = { ...q, opsi: o.map(x => x[1]), betul: o.findIndex(x => x[2] === 0) }; }
         A = K.kuizAdegan(c.q, c.jawab !== null); if (c.jawab === null) A.tajuk = `Soalan ${c.n} daripada ${K.kuiz.length}`;
       } else A = K.bina(t, st.z[t]);
+      el.classList.toggle('tx-tanya', !!A.kosong); // soalan tanpa rajah: sembunyikan papan "?" supaya soalan rapat dengan pilihan jawapan
       kap = ''; const h = mod === 'akhir' || (kuiz && c.jawab === null);
       st.i = h ? A.F.length - 1 : 0; st.u = h ? 1 : 0; $('.tx-mula').hidden = h || kuiz;
       svg.setAttribute('aria-label', A.label || K.tajuk);

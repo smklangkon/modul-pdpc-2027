@@ -11,8 +11,8 @@
   function papan(x, g) {
     const [t, q, f, l, a] = x, n = l.length, jr = Math.min(62, 268 / n);
     const F = [{ c: pk(q), d: 3600 }, { c: '**Kunci:** ' + pk(f), d: 2600 }, ...l.map((s, i) => ({ c: `**Langkah ${i + 1}.** ` + pk(s), d: 2600 })), { c: '**Jawapan:** ' + pk(a), d: 2400 }];
-    return { F, label: t, atas: () => `<span class="gr-tj">${e(t)}</span>`, lukis: (i, u) => {
-      let s = kot(8, 52, '#e0a21a', .3 * (i ? 1 : sel(u, 0, .3))) + teksL(240, 34, e(f), 'o1', 20, 430, i > 1 ? 1 : i === 1 ? sel(u, 0, .35) : 0, 'middle', 2);
+    return { F, label: t, atas: () => `<div class="as-soal"><small>${t === 'Semak jawapan' ? 'Soalan' : 'Soalan · ' + e(t)}</small><b>${e(q)}</b></div>`, lukis: (i, u) => {
+      let s = kot(8, 52, '#e0a21a', .3 * (i ? 1 : sel(u, 0, .3))) + teksL(240, 34, 'Kunci: ' + e(f), 'o1', 20, 430, i > 1 ? 1 : i === 1 ? sel(u, 0, .35) : 0, 'middle', 2);
       if (!i) s += gbr(g, 240, 200, 110 + 18 * Math.sin(u * 6.28), sel(u, .1, .4)) + teks(240, 300, 'Jom selesaikan!', 'o', 26, sel(u, .4, .7));
       l.forEach((b, k) => { const o = i > k + 2 ? 1 : i === k + 2 ? sel(u, 0, .3) : 0, y = 86 + k * jr, kini = i === k + 2; if (!o) return;
         s += kot(y - jr * .42, jr * .84, '#0f8a83', (kini ? .3 : .1) * o) + teks(34, y + 7, k + 1, 'o', 20, o) + teksL(62 + (1 - o) * 40, y, e(b), kini ? 'h' : '', 20, 396, o, 'start', 2); });
