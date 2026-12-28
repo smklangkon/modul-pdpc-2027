@@ -392,7 +392,7 @@
     }
     // Selepas animasi tamat, butang di bawah rajah menjadi "Ulang animasi" (tidak menutup rajah)
     function mulaUlang(h) { const m = $('.tx-mula'), u = m.classList.contains('ulang'); if (h === u) { if (h) m.hidden = false; return; } m.classList.toggle('ulang', h); m.innerHTML = ik(h ? 'ulang' : 'main') + `<span>${h ? 'Ulang' : 'Mula'} animasi</span>`; if (h) m.hidden = false; }
-    function butang() { if (!A) return; const b = $('[data-a=main]'), habis = !st.main && st.i === A.F.length - 1 && st.u >= 1; b.innerHTML = ik(st.main ? 'jeda' : habis ? 'ulang' : 'main'); b.setAttribute('aria-label', st.main ? 'Jeda' : habis ? 'Ulang' : 'Main'); mulaUlang(habis && st.tab !== 'cam'); }
+    function butang() { if (!A) return; const b = $('[data-a=main]'), habis = !st.main && st.i === A.F.length - 1 && st.u >= 1; b.innerHTML = ik(st.main ? 'jeda' : habis ? 'ulang' : 'main'); b.setAttribute('aria-label', st.main ? 'Henti seketika' : habis ? 'Ulang' : 'Main'); mulaUlang(habis && st.tab !== 'cam'); }
     function main() {
       if (st.i === A.F.length - 1 && st.u >= 1) { st.i = 0; st.u = 0; }
       st.main = true; st.sentuh = true; tahan = 0; $('.tx-mula').hidden = true; lukis(); bicara(); butang();

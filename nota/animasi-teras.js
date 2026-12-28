@@ -55,7 +55,7 @@
     }
     // Selepas animasi tamat, butang di bawah rajah menjadi "Ulang animasi" (tidak menutup rajah)
     function mulaUlang(h) { const m = $('.tx-mula'), u = m.classList.contains('ulang'); if (h === u) { if (h) m.hidden = false; return; } m.classList.toggle('ulang', h); m.innerHTML = ik(h ? 'ulang' : 'main') + `<span>${h ? 'Ulang' : 'Mula'} animasi</span>`; if (h) m.hidden = false; }
-    function butang() { if (!A) return; const b = $('[data-a=main]'), h = !st.main && akhir(); b.innerHTML = ik(st.main ? 'jeda' : h ? 'ulang' : 'main'); b.setAttribute('aria-label', st.main ? 'Jeda' : h ? 'Ulang' : 'Main'); mulaUlang(h && st.tab !== 'cam'); }
+    function butang() { if (!A) return; const b = $('[data-a=main]'), h = !st.main && akhir(); b.innerHTML = ik(st.main ? 'jeda' : h ? 'ulang' : 'main'); b.setAttribute('aria-label', st.main ? 'Henti seketika' : h ? 'Ulang' : 'Main'); mulaUlang(h && st.tab !== 'cam'); }
     function main(senyap) { if (akhir()) { st.i = 0; st.u = 0; } st.main = true; tahan = 0; $('.tx-mula').hidden = true; lukis(); if (!senyap) bicara(); butang(); lama = performance.now(); if (!raf) raf = requestAnimationFrame(detik); }
     function jeda(biar) { const s = st.semua; st.main = false; st.semua = false; cancelAnimationFrame(raf); raf = 0; if (s) galeri(); if (!biar) N.henti(); butang(); }
     function pergi(i, u) { jeda(); st.i = Math.max(0, Math.min(A.F.length - 1, i)); st.u = u; $('.tx-mula').hidden = true; lukis(); butang(); }

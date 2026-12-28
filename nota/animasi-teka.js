@@ -153,10 +153,10 @@
       const b = e.target.closest('[data-tq]'), t = kini(); if (!b || st[t].j !== null) return;
       st[t].j = +b.dataset.tq; hasil.hidden = true; lukis();
       const k = el.querySelector('.tx-kes button'), m = el.querySelector('.tx-kawal [data-a=main]');
-      if (k && k.offsetParent) k.click(); else if (m && m.getAttribute('aria-label') !== 'Jeda') { m.click(); el.querySelector('.tx-kawal').scrollIntoView({ block: 'nearest' }); }
+      if (k && k.offsetParent) k.click(); else if (m && m.getAttribute('aria-label') !== 'Henti seketika') { m.click(); el.querySelector('.tx-kawal').scrollIntoView({ block: 'nearest' }); }
     });
     const mb = el.querySelector('.tx-kawal [data-a=main]');
-    new MutationObserver(() => { const s = mb.getAttribute('aria-label'); if (s === 'Ulang') dedah(); else if (s === 'Jeda') hasil.hidden = true; }).observe(mb, { attributes: true, attributeFilter: ['aria-label'] });
+    new MutationObserver(() => { const s = mb.getAttribute('aria-label'); if (s === 'Ulang') dedah(); else if (s === 'Henti seketika') hasil.hidden = true; }).observe(mb, { attributes: true, attributeFilter: ['aria-label'] });
     let lalu = kini();
     new MutationObserver(() => { const t = kini(); if (t && t !== lalu) { lalu = t; hasil.hidden = true; lukis(); } }).observe(el.querySelector('.tx-tabs'), { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
     lukis();

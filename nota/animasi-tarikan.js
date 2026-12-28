@@ -44,7 +44,7 @@
     host.appendChild(w); setTimeout(() => w.remove(), 1900);
   }
 
-  const MULA = ['Jom! Perhatikan setiap langkah dengan teliti.', 'Cuba teka jawapan sebelum animasi menunjukkannya.', 'Kamu boleh jeda atau undur bila-bila masa.', 'Fokus! Bintang menanti di hujung animasi.', 'Dengar suara dan baca kapsyen bersama-sama.'];
+  const MULA = ['Jom! Perhatikan setiap langkah dengan teliti.', 'Cuba teka jawapan sebelum animasi menunjukkannya.', 'Kamu boleh henti seketika atau undur bila-bila masa.', 'Fokus! Bintang menanti di hujung animasi.', 'Dengar suara dan baca kapsyen bersama-sama.'];
   const BETUL = ['Betul! Otak kamu panas! 🔥', 'Tepat sekali! Teruskan.', 'Hebat! Kamu memang faham.', 'Syabas! Satu lagi markah.'];
   const SALAH = ['Tak apa! Baca sebabnya, kemudian cuba yang seterusnya.', 'Hampir! Silap ialah sebahagian daripada belajar.', 'Jangan putus asa. Tonton penerangannya sekali lagi.'];
 
@@ -111,15 +111,15 @@
       }
     }
 
-    // Main/jeda/ulang: bintang hanya bila animasi dimainkan sampai habis
+    // Main/henti seketika/ulang: bintang hanya bila animasi dimainkan sampai habis
     const mb = el.querySelector('.tx-kawal [data-a=main]');
     if (mb) {
       lalu = mb.getAttribute('aria-label');
       new MutationObserver(() => {
         const s = mb.getAttribute('aria-label'); if (s === lalu) return; const p = lalu; lalu = s;
         const t = tabKini();
-        if (s === 'Jeda' && p !== 'Jeda' && t !== 'cam') cakap(ambil(MULA));
-        if (s === 'Ulang' && p === 'Jeda') selesai(t);
+        if (s === 'Henti seketika' && p !== 'Henti seketika' && t !== 'cam') cakap(ambil(MULA));
+        if (s === 'Ulang' && p === 'Henti seketika') selesai(t);
       }).observe(mb, { attributes: true, attributeFilter: ['aria-label'] });
     }
 
