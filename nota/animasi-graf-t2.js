@@ -11,6 +11,7 @@
   // pembaris: tepi atas bermula pada (x, y), sepanjang p piksel, berpusing a darjah; cm = piksel bagi 1 cm
   const pembaris = (x, y, p, a, cm, o = 1) => { if (o <= 0) return ''; let t = ''; for (let i = 0, q = 0; q <= p; i++, q = i * cm / 2) t += `M${f1(q)} 0v${i % 2 ? 6 : 11}`; let n = ''; for (let i = 1; i * cm < p - 6; i++) n += `<text x="${f1(i * cm)}" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#5a4300" font-family="system-ui,sans-serif">${i}</text>`; return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" opacity="${f1(o * .88)}"><rect x="-8" width="${f1(p + 16)}" height="34" rx="4" fill="#ffe28a" stroke="#b98a12"/><path d="${t}" stroke="#7a5b00"/>${n}</g>`; };
 
+  G.ALAT.pena = { T, L, pensel, pembaris }; // dikongsi dengan animasi-plot-t4.js
   // ---- Data contoh: r rujukan, t teks fungsi, f fungsi, X nilai x, h baris jalan kira bagi nilai yang perlu dicari, sx sy skala, J julat paksi-y, k kedudukan kanta (unit)
   const D = {
     linear: { nama: 'fungsi linear', kuasa: 1, bentuk: 'garis lurus', K: [
