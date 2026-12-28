@@ -118,7 +118,7 @@
       } else A = K.bina(t, st.z[t]);
       el.classList.toggle('tx-tanya', !!A.kosong); // soalan tanpa rajah: sembunyikan papan "?" supaya soalan rapat dengan pilihan jawapan
       tulis.bina(A, kuiz && c.jawab === null);
-      svg.setAttribute('viewBox', '0 0 ' + (A.vb || K.vb).join(' ')); svg.classList.toggle('kertas', !!A.vb);
+      svg.setAttribute('viewBox', '0 0 ' + (A.vb || K.vb).join(' ')); svg.classList.toggle('kertas', !!A.vb); svg.classList.toggle('tinggi', !!A.vb && A.vb[1] > 600);
       kap = ''; const h = mod === 'akhir' || (kuiz && c.jawab === null);
       st.i = h ? A.F.length - 1 : 0; st.u = h ? 1 : 0; $('.tx-mula').hidden = h || kuiz;
       svg.setAttribute('aria-label', A.label || K.tajuk);

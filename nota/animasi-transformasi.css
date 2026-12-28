@@ -169,7 +169,7 @@
 @media(prefers-reduced-motion:no-preference){.tl.kini{animation:tl-masuk .35s ease}}@keyframes tl-masuk{from{opacity:0;transform:translateX(14px)}}
 
 /* Melukis graf atas kertas graf (T2 Bab 8) */
-.tx-lebar .tx-satah svg.kertas{max-height:min(58vh,760px)}.tx:fullscreen .tx-satah svg.kertas{max-height:72vh}
+.tx-lebar .tx-satah svg.kertas{max-height:min(58vh,760px)}.tx-lebar .tx-satah svg.kertas.tinggi{max-height:min(78vh,900px)}.tx:fullscreen .tx-satah svg.kertas{max-height:72vh}
 .gj{width:100%;border-collapse:collapse;table-layout:fixed;font:700 17px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}.gj th,.gj td{border:1.5px solid var(--ink);padding:7px 1px;text-align:center;background:var(--card);color:var(--ink)}.gj th{background:light-dark(#d5eef5,#1d3a44);font-style:italic}
 .gj td.ko{background:light-dark(#e6e2de,#3a322d)}.gj td.on{background:#ffc23d;color:#1c1a19}
 @media(max-width:520px){.gj{font-size:14px;letter-spacing:-.02em}.gj-r{font-size:11.5px;letter-spacing:-.04em}}.gj-r th{width:22px}.tx:fullscreen .gj{font-size:24px}

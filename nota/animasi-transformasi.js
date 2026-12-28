@@ -458,7 +458,7 @@
       if (t === 'cam') { soalan(); }
       kapLama = '';
       if (t !== 'cam') { st.i = mod === 'akhir' ? A.F.length - 1 : 0; st.u = mod === 'akhir' ? 1 : 0; $('.tx-mula').hidden = mod === 'akhir'; }
-      svg.setAttribute('viewBox', '0 0 ' + (A.vb || [S, S]).join(' ')); svg.classList.toggle('kertas', !!A.vb); el.classList.toggle('tx-lebar', !!luar);
+      svg.setAttribute('viewBox', '0 0 ' + (A.vb || [S, S]).join(' ')); svg.classList.toggle('kertas', !!A.vb); svg.classList.toggle('tinggi', !!A.vb && A.vb[1] > 600); el.classList.toggle('tx-lebar', !!luar);
       svg.setAttribute('aria-label', luar ? A.label : t === 'cam' ? 'Objek P dan imej P′ pada satah Cartes' : 'Satah Cartes: ' + (A.tr ? A.tr.h.replace(/[⟦⟧]/g, '') : 'gabungan transformasi ' + A.G.n));
       $('.tx-kawal').hidden = t === 'cam' && !st.cam.jawab;
       el.querySelectorAll('.tx-tab').forEach(b => { const on = b.dataset.k === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
