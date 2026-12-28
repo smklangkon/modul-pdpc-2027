@@ -19,12 +19,12 @@
         F = A.F; papan = !!A.papan; lalu = ''; el.classList.toggle('tx-ditulis', !diam); el.classList.toggle('tx-papan', papan && !diam); r.innerHTML = '';
         if (diam) { d.innerHTML = ''; return; }
         const asal = F[0].c; if (!papan) F.forEach(f => { f.c = kemas(f.c); });
-        q = !papan && F.length > 1 && F[0].c === asal && /\?\**\s*$|\. Cari (\*\*|imej)|Ungkapkan/.test(F[0].c);
-        const L = F.map((f, i) => { const m = papan && f.c.match(/^\*\*(.+?)[.:]\*\* ?([\s\S]*)$/); return m ? [m[2], m[1], i] : [q && !i ? 'Baca soalan. Apa yang diberi? Apa yang dicari?' : f.c, q && !i ? 'Mula' : `Langkah ${i + (q ? 0 : 1)}`, i]; });
+        q = !papan && F.length > 1 && (A.soal || F[0].c === asal && /\?\**\s*$|\. Cari (\*\*|imej)|Ungkapkan/.test(F[0].c)); // A.soal: bingkai pertama ialah soalan
+        const L = F.map((f, i) => { const m = papan && f.c.match(/^\*\*(.+?)[.:]\*\* ?([\s\S]*)$/); return m ? [m[2], m[1], i] : [q && !i ? 'Baca soalan. Apa yang diberi? Apa yang dicari?' : f.c, f.l ? f.l : q && !i ? 'Mula' : `Langkah ${i + (q ? 0 : 1)}`, i]; });
         d.innerHTML = (q ? `<div class="as-soal"><small>Soalan</small><p>${kaya(F[0].c)}</p></div>` : '') + `<div class="${papan ? 'tl-susun' : 'tl-satu'}">${(papan ? L.slice(1) : L).map(x => baris(...x)).join('')}</div>`;
-        r._h = papan ? '' : `<b>Semua langkah</b>${L.slice(q ? 1 : 0).map(([c, , i]) => baris(c, i + (q ? 0 : 1), i)).join('')}`;
+        const R = A.ringkas; r._h = papan ? '' : `<b>Semua langkah</b>${R ? R.map((c, i) => baris(c, i + 1, i)).join('') : L.slice(q ? 1 : 0).map(([c, , i]) => baris(c, i + (q ? 0 : 1), i)).join('')}`;
       },
-      label: i => papan ? 'Langkah kerja' : q ? (i ? `Langkah ${i} daripada ${F.length - 1}` : 'Soalan') : `Langkah ${i + 1} daripada ${F.length}`,
+      label: i => papan ? 'Langkah kerja' : F[i].l ? F[i].l : q ? (i ? `Langkah ${i} daripada ${F.length - 1}` : 'Soalan') : `Langkah ${i + 1} daripada ${F.length}`,
       set(i, habis) {
         const k = i + '|' + habis; if (k === lalu || !el.classList.contains('tx-ditulis')) return; lalu = k;
         d.querySelectorAll('.tl').forEach(x => { const n = +x.dataset.i; x.classList.toggle('kini', n === i); x.classList.toggle('siap', papan && n < i); });
@@ -118,6 +118,7 @@
       } else A = K.bina(t, st.z[t]);
       el.classList.toggle('tx-tanya', !!A.kosong); // soalan tanpa rajah: sembunyikan papan "?" supaya soalan rapat dengan pilihan jawapan
       tulis.bina(A, kuiz && c.jawab === null);
+      svg.setAttribute('viewBox', '0 0 ' + (A.vb || K.vb).join(' ')); svg.classList.toggle('kertas', !!A.vb);
       kap = ''; const h = mod === 'akhir' || (kuiz && c.jawab === null);
       st.i = h ? A.F.length - 1 : 0; st.u = h ? 1 : 0; $('.tx-mula').hidden = h || kuiz;
       svg.setAttribute('aria-label', A.label || K.tajuk);
@@ -128,7 +129,7 @@
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset, c = st.cam;
       if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); return; }
-      if (b.classList.contains('tx-mula')) { main(); return; }
+      if (b.classList.contains('tx-mula')) { main(); setTimeout(nampak, 700); return; }
       if (d.j) { c.jawab = +d.j; const ok = c.jawab === c.q.betul; if (ok) c.betul++; bina('mula'); if (st.suara) N.cakap([{ t: sebut((ok ? 'Betul! ' : 'Belum tepat. ') + c.q.sebab) }]); main(true); return; }
       if (d.k2) { pilih(+d.k2); main(); el.querySelector(`[data-k2="${d.k2}"]`)?.focus({ preventScroll: true }); nampak(); return; }
       if (d.a === 'lagi') { c.jawab = null; c.q = null; if (c.n < K.kuiz.length) c.n++; else c.sus = []; bina(); return; }

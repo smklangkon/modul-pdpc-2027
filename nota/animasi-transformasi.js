@@ -473,7 +473,7 @@
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset;
       if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); return; }
-      if (b.classList.contains('tx-mula')) { main(); return; }
+      if (b.classList.contains('tx-mula')) { main(); setTimeout(nampak, 700); return; }
       if (d.j) { const c = st.cam; c.jawab = d.j; if (d.j === A.tr.j) c.betul++; bina(); st.i = 0; st.u = 0; if (st.suara) { N.cakap([{ t: (d.j === A.tr.j ? 'Betul! ' : 'Belum tepat. ') + 'Ini ' + sebut(A.tr.h) }]); } A.F.shift(); tulis.bina(A); st.main = true; tahan = 0; lukis(); butang(); lama = performance.now(); raf = requestAnimationFrame(detik); return; }
       if (d.a === 'lagi') { const c = st.cam; c.jawab = null; if (c.n < CAM.length) c.n++; else c.sus = []; bina(); return; }
       if (d.a === 'main') { st.main ? jeda() : main(); return; }
