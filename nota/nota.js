@@ -197,7 +197,7 @@
       <div class="n-introtx"><b>Bayangkan…</b><p>${esc(d.inti)}</p></div>${btnSay(d.inti)}</section>`;
     if (!canSay) h += `<p class="n-nosay">Pelayar ini tidak menyokong suara. Cuba buka di Chrome atau Safari.</p>`;
     // Bar navigasi melekat di atas, dan tetapan paparan
-    h += `<nav class="n-nav" aria-label="Lompat ke bahagian"><button type="button" class="n-go n-cip" data-j="n-peta">Peta</button>${d.s.map(s => `<button type="button" class="n-go n-cip" data-j="${id(s)}" title="${esc(s.t)}">${esc(s.id)}</button>`).join('')}<button type="button" class="n-go n-cip" data-j="n-kata">Kata kunci</button><button type="button" class="n-go n-cip" data-j="n-kuiz">Kuiz</button></nav>`;
+    h += `<nav class="n-nav" aria-label="Lompat ke bahagian"><button type="button" class="n-go n-cip" data-j="n-peta">Peta</button>${d.s.some(s => s.anim) ? '<button type="button" class="n-go n-cip n-cipanim" data-j="n-animgo">Animasi</button>' : ''}${d.s.map(s => `<button type="button" class="n-go n-cip" data-j="${id(s)}" title="${esc(s.t)}">${esc(s.id)}</button>`).join('')}<button type="button" class="n-go n-cip" data-j="n-kata">Kata kunci</button><button type="button" class="n-go n-cip" data-j="n-kuiz">Kuiz</button></nav>`;
     h += `<div class="n-set"><div role="group" aria-label="Saiz tulisan"><span>Tulisan</span><button type="button" class="n-saiz" data-s="-1" aria-label="Kecilkan tulisan">A−</button><button type="button" class="n-saiz" data-s="1" aria-label="Besarkan tulisan">A+</button></div>
       <button type="button" class="n-semuabtn" aria-pressed="${semua}">Papar semua</button></div>`;
     // Peta minda. Bab yang ada satu subtopik sahaja: setiap kotak ialah satu konsep.
@@ -209,7 +209,7 @@
     h += `<section class="pm n-peta" id="n-peta"><div class="pmt">Peta minda · tekan satu kotak</div><div class="pmg"><svg class="pml" aria-hidden="true"></svg>
       <div class="pmc pmL">${nodes.slice(0, half).join('')}</div><div class="pmm">${pic(d.e, 'n-pmimg')}<b>Bab ${d.n}</b>${esc(ctx.tajuk)}</div><div class="pmc pmR">${nodes.slice(half).join('')}</div></div></section>`;
     const adaAnim = d.s.find(s => s.anim);
-    if (adaAnim) h += `<button type="button" class="tx-animgo" data-tab="">${pic('cinema')}<span>Tonton animasi: ${esc(adaAnim.animT)}</span></button>`;
+    if (adaAnim) h += `<button type="button" class="tx-animgo" id="n-animgo" data-tab="">${pic('cinema')}<span>Tonton animasi: ${esc(adaAnim.animT)}</span></button>`;
     // Subtopik
     d.s.forEach((s, i) => {
       const c = WARNA[i % WARNA.length];
@@ -383,6 +383,8 @@
         return;
       }
       if (b.classList.contains('tx-animgo')) { const a = box.querySelector('.n-anim'); if (a) { if (b.dataset.tab) animasi?.buka(b.dataset.tab); scr(a); } return; }
+      // Cip Animasi pada bar navigasi: sama seperti butang Tonton animasi, kemudian bawa ke animasi
+      if (b.classList.contains('n-cipanim')) { const g = box.querySelector('#n-animgo'); if (g) { g.click(); setTimeout(() => scr(box.querySelector('.n-anim')), 140); } return; }
       if (b.classList.contains('n-go')) { const t = document.getElementById(b.dataset.j); if (t?.classList.contains('n-card')) bukaPn(t.closest('.n-sec'), 'nota'); scr(t); return; }
     });
     const jejak = () => {

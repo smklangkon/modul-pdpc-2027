@@ -130,3 +130,6 @@
 .n-semua .n-p-nota>.n-ph{margin-top:14px;padding-top:0;border-top:0}
 /* Mod gelap: ikon berwarna gelap (contohnya tapak kaki) diletak pada petak cerah supaya jelas */
 .n-tile{background:light-dark(#fff,#efe6dc)}.n-pk .n-im{border-radius:9px;background:light-dark(transparent,#efe6dc);box-shadow:0 0 0 3px light-dark(transparent,#efe6dc)}
+
+/* Telefon: muatkan Peta, Animasi, subtopik, Kata kunci dan Kuiz dalam satu baris */
+@media(max-width:480px){.n-nav{gap:6px}.n-kotak .n-cip{padding:0 11px;font-size:15px}}
