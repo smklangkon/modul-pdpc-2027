@@ -356,18 +356,18 @@
           <input type="range" class="tx-garis" min="0" max="1000" value="0" aria-label="Kedudukan animasi">
           <button type="button" class="tx-b" data-a="suara" aria-label="Suara" aria-pressed="true">${ik('suara')}</button>${document.fullscreenEnabled ? `<button type="button" class="tx-b" data-a="penuh" aria-label="Skrin penuh">${ik('penuh')}</button>` : ''}</div></div>
       <div class="tx-kanan"><div class="tx-kap" aria-live="polite"><small></small><p></p></div><div class="tx-panel"></div></div></div>`;
-    const $ = s => el.querySelector(s), svg = $('.tx-satah svg'), garis = $('.tx-garis');
+    const $ = s => el.querySelector(s), svg = $('.tx-satah svg'), garis = $('.tx-garis'), tulis = window.ANIM.papanTulis(el, svg, kaya);
 
     // ---- Main balik ----
     const P = k => { const n = A.F.findIndex(f => f.k === k); return n < 0 ? 0 : n < st.i ? 1 : n === st.i ? st.u : 0; };
     let kapLama = '';
     function lukis() {
-      svg.innerHTML = A.lukis(P);
+      svg.innerHTML = A.lukis(P); tulis.set(st.i, st.i === A.F.length - 1 && st.u >= 1);
       const f = A.F[st.i], kunci = st.tab + st.i + f.c;
       garis.value = Math.round((st.i + st.u) / A.F.length * 1000);
       if (kapLama !== kunci) {
         kapLama = kunci;
-        $('.tx-kap small').textContent = A.senyap ? A.senyap : `Langkah ${st.i + 1} daripada ${A.F.length}`;
+        $('.tx-kap small').textContent = A.senyap ? A.senyap : tulis.label(st.i);
         $('.tx-kap p').innerHTML = kaya(f.c);
         const t = $('.tx-tertib');
         t.hidden = !A.G;
@@ -459,7 +459,7 @@
       svg.setAttribute('aria-label', t === 'cam' ? 'Objek P dan imej P′ pada satah Cartes' : 'Satah Cartes: ' + (A.tr ? A.tr.h.replace(/[⟦⟧]/g, '') : 'gabungan transformasi ' + A.G.n));
       $('.tx-kawal').hidden = t === 'cam' && !st.cam.jawab;
       el.querySelectorAll('.tx-tab').forEach(b => { const on = b.dataset.k === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-      galeri(); panel(); lukis(); butang();
+      tulis.bina(A, t === 'cam' && !st.cam.jawab); galeri(); panel(); lukis(); butang();
     }
     function soalan() {
       const c = st.cam;
@@ -474,7 +474,7 @@
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset;
       if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); b.scrollIntoView({ block: 'nearest', inline: 'center' }); return; }
       if (b.classList.contains('tx-mula')) { main(); return; }
-      if (d.j) { const c = st.cam; c.jawab = d.j; if (d.j === A.tr.j) c.betul++; bina(); st.i = 0; st.u = 0; if (st.suara) { N.cakap([{ t: (d.j === A.tr.j ? 'Betul! ' : 'Belum tepat. ') + 'Ini ' + sebut(A.tr.h) }]); } A.F.shift(); st.main = true; tahan = 0; lukis(); butang(); lama = performance.now(); raf = requestAnimationFrame(detik); return; }
+      if (d.j) { const c = st.cam; c.jawab = d.j; if (d.j === A.tr.j) c.betul++; bina(); st.i = 0; st.u = 0; if (st.suara) { N.cakap([{ t: (d.j === A.tr.j ? 'Betul! ' : 'Belum tepat. ') + 'Ini ' + sebut(A.tr.h) }]); } A.F.shift(); tulis.bina(A); st.main = true; tahan = 0; lukis(); butang(); lama = performance.now(); raf = requestAnimationFrame(detik); return; }
       if (d.a === 'lagi') { const c = st.cam; c.jawab = null; if (c.n < CAM.length) c.n++; else c.sus = []; bina(); return; }
       if (d.a === 'main') { st.main ? jeda() : main(); return; }
       if (d.a === 'undur') { pergi(st.u > .15 && st.i ? st.i : st.i - 1, st.u > .15 && st.i ? 0 : 1); if (st.i === 0) { st.u = 1; lukis(); } return; }

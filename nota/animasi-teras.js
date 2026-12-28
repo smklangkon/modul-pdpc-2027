@@ -6,6 +6,33 @@
   const ik = n => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${IK[n]}</svg>`;
   const nm = n => String(Math.round(n * 100) / 100).replace('-', '−');
 
+  // Papan tulis: langkah ditulis terus di dalam kotak animasi, kerana murid memandang animasi sahaja.
+  // T1 hingga T3 (A.papan): semua langkah kekal bersusun. T4 dan T5: langkah semasa di atas rajah, senarai penuh selepas tamat.
+  function papanTulis(el, svg, kaya) {
+    const d = document.createElement('div'), r = document.createElement('div'); d.className = 'tx-tulis'; r.className = 'tx-rumus'; svg.before(d); svg.after(r);
+    let F = [], papan = false, lalu = '', q = false;
+    // Buang nombor langkah lama dalam ayat supaya hanya ada satu nombor, sama pada papan, nota kanan dan suara
+    const kemas = c => { const s = c.replace(/^(\*\*)?(?:Langkah \d+[.,:]|\d\. )\s*/, '$1').replace(/^\*\*\*\*\s*/, ''); return s === c ? c : s.replace(/^(\*\*)?([a-z])(?=[a-z]{2})/, (m, b, h) => (b || '') + h.toUpperCase()); };
+    const baris = (c, l, i) => `<div class="tl" data-i="${i}"><span>${l}</span><p>${kaya(c)}</p></div>`;
+    return {
+      bina(A, diam) {
+        F = A.F; papan = !!A.papan; lalu = ''; el.classList.toggle('tx-ditulis', !diam); el.classList.toggle('tx-papan', papan && !diam); r.innerHTML = '';
+        if (diam) { d.innerHTML = ''; return; }
+        const asal = F[0].c; if (!papan) F.forEach(f => { f.c = kemas(f.c); });
+        q = !papan && F.length > 1 && F[0].c === asal && /\?\**\s*$|\. Cari (\*\*|imej)|Ungkapkan/.test(F[0].c);
+        const L = F.map((f, i) => { const m = papan && f.c.match(/^\*\*(.+?)[.:]\*\* ?([\s\S]*)$/); return m ? [m[2], m[1], i] : [q && !i ? 'Baca soalan. Apa yang diberi? Apa yang dicari?' : f.c, q && !i ? 'Mula' : `Langkah ${i + (q ? 0 : 1)}`, i]; });
+        d.innerHTML = (q ? `<div class="as-soal"><small>Soalan</small><p>${kaya(F[0].c)}</p></div>` : '') + `<div class="${papan ? 'tl-susun' : 'tl-satu'}">${(papan ? L.slice(1) : L).map(x => baris(...x)).join('')}</div>`;
+        r._h = papan ? '' : `<b>Semua langkah</b>${L.slice(q ? 1 : 0).map(([c, , i]) => baris(c, i + (q ? 0 : 1), i)).join('')}`;
+      },
+      label: i => papan ? 'Langkah kerja' : q ? (i ? `Langkah ${i} daripada ${F.length - 1}` : 'Soalan') : `Langkah ${i + 1} daripada ${F.length}`,
+      set(i, habis) {
+        const k = i + '|' + habis; if (k === lalu || !el.classList.contains('tx-ditulis')) return; lalu = k;
+        d.querySelectorAll('.tl').forEach(x => { const n = +x.dataset.i; x.classList.toggle('kini', n === i); x.classList.toggle('siap', papan && n < i); });
+        if (!papan) r.innerHTML = habis && F.length > 1 ? r._h : '';
+      }
+    };
+  }
+
   function teras(el, N, K, mula) {
     // pcn: ⟪atas|bawah⟫ → pecahan bertingkat. pch: juga nombor/nombor (kecuali nisbah seperti 75/25)
     const min = s => s.replace(/x\u0304/g, '<span role="math" aria-label="min" style="display:inline-block;line-height:.62;border-top:.08em solid">x</span>');
@@ -26,6 +53,7 @@
           <button type="button" class="tx-b" data-a="suara" aria-label="Suara" aria-pressed="true">${ik('suara')}</button>${document.fullscreenEnabled ? `<button type="button" class="tx-b" data-a="penuh" aria-label="Skrin penuh">${ik('penuh')}</button>` : ''}</div></div>
       <div class="tx-kanan"><div class="tx-kap" aria-live="polite"><small></small><p></p></div><div class="tx-panel"></div></div></div>`;
     const $ = s => el.querySelector(s), svg = $('.tx-satah svg'), garis = $('.tx-garis');
+    const tulis = papanTulis(el, svg, kaya);
     const akhir = () => st.i === A.F.length - 1 && st.u >= 1;
 
     function lukis() {
@@ -33,7 +61,8 @@
       const at = A.atas ? A.atas(st.i, st.u) : ''; if ($('.tx-pers')._h !== at) { $('.tx-pers')._h = at; $('.tx-pers').innerHTML = pch(at); }
       const f = A.F[st.i], k = st.i + '|' + f.c;
       garis.value = Math.round((st.i + st.u) / A.F.length * 1000);
-      if (k !== kap) { kap = k; $('.tx-kap small').textContent = A.tajuk || `Langkah ${st.i + 1} daripada ${A.F.length}`; $('.tx-kap p').innerHTML = kaya(f.c); }
+      tulis.set(st.i, akhir());
+      if (k !== kap) { kap = k; $('.tx-kap small').textContent = A.tajuk || tulis.label(st.i); $('.tx-kap p').innerHTML = kaya(f.c); }
     }
     const pecah = s => String(s).replace(/⟪(.+?)\|(.+?)⟫/g, '$1 per $2'), sebut = s => (K.sebut ? K.sebut(pecah(s)) : pecah(s)).replace(/\*\*/g, '').replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1').replace(/−½/g, 'negatif setengah').replace(/(^|[\s(=])−(?=\d)/g, '$1negatif ');
     const bicara = () => { if (st.suara) N.cakap([{ t: sebut(A.F[st.i].c) }]); };
@@ -88,6 +117,7 @@
         A = K.kuizAdegan(c.q, c.jawab !== null); if (c.jawab === null) A.tajuk = `Soalan ${c.n} daripada ${K.kuiz.length}`;
       } else A = K.bina(t, st.z[t]);
       el.classList.toggle('tx-tanya', !!A.kosong); // soalan tanpa rajah: sembunyikan papan "?" supaya soalan rapat dengan pilihan jawapan
+      tulis.bina(A, kuiz && c.jawab === null);
       kap = ''; const h = mod === 'akhir' || (kuiz && c.jawab === null);
       st.i = h ? A.F.length - 1 : 0; st.u = h ? 1 : 0; $('.tx-mula').hidden = h || kuiz;
       svg.setAttribute('aria-label', A.label || K.tajuk);
@@ -124,5 +154,5 @@
     bina('mula');
     return { buka: t => { st.tab = t; bina('mula'); } };
   }
-  window.ANIM = Object.assign(window.ANIM || {}, { teras });
+  window.ANIM = Object.assign(window.ANIM || {}, { teras, papanTulis });
 })();
