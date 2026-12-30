@@ -103,10 +103,25 @@
       const v = venn(4, 4, 292, 128, { r: 50, l: 'i', dy: 4, A: 'B', B: 'S' }), n = (x, y, a, t, c) => tk(x, y - 8, a, { z: 13, b: 700, c }) + tk(x, y + 14, t, { z: 19, b: 800, c });
       return svg(300, 160, 'Isi tengah 50 dahulu, kemudian B sahaja 15 dan S sahaja 20, akhir sekali luar 55', v.s + n(...v.i, '①', '50', M) + n(...v.a, '②', '15', H) + n(...v.b, '②', '20', H) + n(270, 106, '③', '55', B) + tk(150, 153, '15 + 50 + 20 + 55 = 140', { z: 16, b: 800 }));
     },
-    caraLorek() {
-      const k = (x, l, t, n) => { const v = venn(x, 4, 94, 72, { r: 23, l, x: 0, n: 0, c: M }); return v.s + tk(v.a[0], 46, 'A', { z: 13, b: 800 }) + tk(v.b[0], 46, 'B', { z: 13, b: 800 }) + tk(x + 47, 98, t, { z: 15, b: 800, c: M }) + tk(x + 47, 118, n, { z: 12.5, b: 700 }); };
-      return svg(300, 126, 'A silang B: lorek bahagian bertindih. A kesatuan B: lorek kedua-dua bulatan. Pelengkap A kesatuan B: lorek di luar bulatan', k(2, 'i', 'A ∩ B', 'bertindih') + k(103, 'aib', 'A ∪ B', 'semua') + k(204, 'l', '(A ∪ B)′', 'di luar'));
-    },
+    // Kaedah letak nombor: C bulatan [x, y, r], L senarai ruang (topeng) yang dilorek, N [topeng, x, y, nombor]
+    ...(() => {
+      const petaV = (C, L, N, nama, kot) => {
+        const id = 'rl' + (++bil), [x, y, w, h] = kot || [0, 0, 300, 200], bl = (c, f) => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${f}" stroke="none"/>`;
+        let s = C.map((c, i) => `<clipPath id="${id}c${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/></clipPath>`).join('');
+        L.forEach(m => { let e = `<mask id="${id}m${m}"><rect x="0" y="0" width="300" height="220" fill="#fff" stroke="none"/>${C.map((c, i) => m >> i & 1 ? '' : bl(c, '#000')).join('')}</mask><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${M}" fill-opacity=".34" stroke="none" mask="url(#${id}m${m})"/>`; C.forEach((c, i) => { if (m >> i & 1) e = `<g clip-path="url(#${id}c${i})">${e}</g>`; }); s += e; });
+        const W3 = [H, B, O]; if (kot) s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
+        s += C.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" stroke="${W3[i]}" stroke-width="2"/>` + tk(nama[i][1], nama[i][2], nama[i][0], { z: 17, b: 800, c: W3[i] })).join('');
+        return s + N.map(([m, a, b, n]) => `<circle cx="${a}" cy="${b}" r="9.5" fill="#fffdf8" stroke="${L.includes(m) ? M : K}" stroke-width="${L.includes(m) ? 2 : 1}"/>` + tk(a, b + 5, n, { z: 14, b: 800, c: L.includes(m) ? M : G })).join('');
+      };
+      const dua = L => petaV([[56, 60, 36], [98, 60, 36]], L, [[1, 40, 60, 1], [3, 77, 60, 2], [2, 114, 60, 3], [0, 140, 104, 4]], [['P', 20, 28], ['Q', 134, 28]], [4, 6, 148, 112]);
+      const kerja = (R, x = 164, y = 26, j = 26) => R.map(([t, c, z], i) => kr(x, y + i * j, t, { z: z || 15, b: 800, c })).join('');
+      return {
+        lorekInt: () => svg(300, 124, 'Ruang dinomborkan 1 hingga 4. P ialah 1, 2. Q ialah 2, 3. Nombor yang sama ialah 2, jadi lorek ruang 2', dua([3]) + kerja([['P = {1, 2}', H], ['Q = {2, 3}', B], ['∩ = sama', O], ['P ∩ Q = {2}', M, 17]])),
+        lorekUni: () => svg(300, 124, 'Ruang dinomborkan 1 hingga 4. P ialah 1, 2. Q ialah 2, 3. Semua nombor ialah 1, 2, 3, jadi lorek ruang 1, 2 dan 3', dua([1, 2, 3]) + kerja([['P = {1, 2}', H], ['Q = {2, 3}', B], ['∪ = semua', O], ['P ∪ Q = {1, 2, 3}', M, 15]])),
+        caraLorek: () => svg(300, 222, 'J ialah 1, 2, 4, 5. L ialah 4, 5, 6, 7. J kesatuan L ialah 1, 2, 4, 5, 6, 7. Pelengkap K ialah 1, 4, 7. Nombor yang sama ialah 1, 4, 7, jadi lorek ruang 1, 4 dan 7', petaV([[54, 60, 44], [98, 60, 44], [76, 100, 44]], [1, 5, 4], [[1, 32, 48, 1], [3, 76, 40, 2], [2, 120, 48, 3], [5, 45, 87, 4], [7, 76, 74, 5], [6, 107, 87, 6], [4, 76, 125, 7]], [['J', 12, 22], ['K', 142, 22], ['L', 126, 138]]) + kerja([['J = {1, 2, 4, 5}', H], ['L = {4, 5, 6, 7}', O], ['∪ = semua', G, 14], ['{1, 2, 4, 5, 6, 7}', M], ['K′ = {1, 4, 7}', B]], 164, 26, 27) + `<rect x="10" y="156" width="280" height="60" rx="9" fill="${M}" fill-opacity=".09" stroke="${M}" stroke-width="1.6"/>` + tk(150, 180, 'K′ ∩ (J ∪ L) = {1, 4, 7}', { z: 18, b: 800, c: M }) + tk(150, 205, '∩ = sama, lorek ruang 1, 4, 7', { z: 14.5, b: 700 })),
+        kunciLorek: () => svg(300, 122, 'Kesatuan bermaksud semua nombor. Persilangan bermaksud nombor yang sama. Pelengkap bermaksud nombor di luar', [['∪', 'semua', '{1,2} ∪ {2,3}', '{1, 2, 3}', H], ['∩', 'sama', '{1,2} ∩ {2,3}', '{2}', M], ['′', 'di luar', '{1, 2}′', '{3, 4}', B]].map(([a, b, c, d, w], i) => { const x = 4 + i * 99; return kt(x, 4, 94, 114, '', w) + tk(x + 47, 36, a, { z: 28, b: 800, c: w }) + tk(x + 47, 58, b, { z: 17, b: 800, c: w }) + tk(x + 47, 82, c, { z: 12.5, b: 700 }) + tk(x + 47, 105, '= ' + d, { z: 15, b: 800, c: w }); }).join(''))
+      };
+    })(),
     rantauX() {
       const v = venn(4, 4, 292, 122, { r: 48, dy: 4 });
       return svg(300, 156, 'A sahaja 8, persilangan 7, B sahaja x. n(A) 15 dan n(B) 22, jadi 7 tambah x sama dengan 22', v.s + tk(v.a[0], v.a[1] + 6, '8', { z: 19, b: 800, c: H }) + tk(v.i[0], v.i[1] + 6, '7', { z: 19, b: 800, c: M }) + tk(v.b[0], v.b[1] + 6, 'x', { z: 19, b: 800, c: H }) + tk(46, 116, 'n(A) = 15', { z: 13, b: 700 }) + tk(254, 116, 'n(B) = 22', { z: 13, b: 700 }) + tk(150, 149, '7 + x = 22', { z: 17, b: 800 }));
