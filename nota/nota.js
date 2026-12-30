@@ -209,13 +209,13 @@
     h += `<section class="pm n-peta" id="n-peta"><div class="pmt">Peta minda · tekan satu kotak</div><div class="pmg"><svg class="pml" aria-hidden="true"></svg>
       <div class="pmc pmL">${nodes.slice(0, half).join('')}</div><div class="pmm">${pic(d.e, 'n-pmimg')}<b>Bab ${d.n}</b>${esc(ctx.tajuk)}</div><div class="pmc pmR">${nodes.slice(half).join('')}</div></div></section>`;
     const adaAnim = d.s.find(s => s.anim);
-    if (adaAnim) h += `<button type="button" class="tx-animgo" id="n-animgo" data-tab="">${pic('cinema')}<span>Tonton animasi: ${esc(adaAnim.animT)}</span></button>`;
+    if (adaAnim) h += `<button type="button" class="tx-animgo" id="n-animgo" data-tab="">${pic('cinema')}<span>${d.s.filter(s => s.ani).length > 1 ? 'Animasi: pilih subtopik' : 'Tonton animasi: ' + esc(adaAnim.animT)}</span></button>`;
     // Subtopik
     d.s.forEach((s, i) => {
       const c = WARNA[i % WARNA.length];
-      h += `<section class="n-sec" id="${id(s)}" style="--c:${c}"><header class="n-shead"><span class="n-no">${esc(s.id)}</span><h4>${fx(s.t)}${s.hal ? `<small class="n-hal">Buku teks m/s ${esc(s.hal)}</small>` : ''}</h4>
+      h += `<section class="n-sec" id="${id(s)}" data-sub="${esc(s.id)}" style="--c:${c}"><header class="n-shead"><span class="n-no">${esc(s.id)}</span><h4>${fx(s.t)}${s.hal ? `<small class="n-hal">Buku teks m/s ${esc(s.hal)}</small>` : ''}</h4>
         ${canSay ? `<button type="button" class="n-main" aria-pressed="false">${SAY}<span>Dengar subtopik ini</span></button>` : ''}</header>`;
-      const ada = ['nota', (s.anim || s.animgo) && 'anim', s.kira.length && 'kira', s.latih.length && 'latih'].filter(Boolean);
+      const ada = ['nota', (s.anim || s.animgo || s.ani) && 'anim', s.kira.length && 'kira', s.latih.length && 'latih'].filter(Boolean);
       if (ada.length > 1) h += `<div class="n-tabs" role="tablist" aria-label="Bahagian ${esc(s.id)}" style="--n:${ada.length}">${ada.map((k, j) => `<button type="button" role="tab" class="n-tb" id="t-${i}-${k}" data-p="${k}" aria-controls="p-${i}-${k}" aria-selected="${!j}">${pic(TAB[k][0])}<span>${TAB[k][1]}</span></button>`).join('')}</div>`;
       const buka = k => `<div class="n-pn n-p-${k}" id="p-${i}-${k}" data-p="${k}"${k === 'nota' ? '' : ' hidden'}><p class="n-ph">${pic(TAB[k][0])}${TAB[k][1]}</p>`;
       const tutup = k => { const n = ada[ada.indexOf(k) + 1]; return (n ? `<button type="button" class="n-lagi" data-p="${n}">Seterusnya: ${TAB[n][1]} ▼</button>` : '') + '</div>'; };
@@ -232,8 +232,8 @@
       // 2. Animasi
       if (ada.includes('anim')) {
         h += buka('anim');
-        if (s.anim) h += `<div class="n-anim" data-anim="${esc(s.anim)}"></div>`;
-        if (s.animgo) h += `<button type="button" class="tx-animgo" data-tab="${esc(s.animgo[0])}">${pic('cinema')}<span>${esc(s.animgo[1])}</span></button>`;
+        if (s.anim) h += `<div class="n-anim" data-anim="${esc(s.anim)}" data-lbl="${esc('Tonton animasi: ' + s.t)}"></div>`;
+        else h += `<button type="button" class="tx-animgo" data-tab="${esc(s.animgo ? s.animgo[0] : Object.keys(s.ani)[0])}">${pic('cinema')}<span>${esc('Tonton animasi: ' + s.t)}</span></button>`;
         h += tutup('anim');
       }
       // 3. Contoh
@@ -283,6 +283,25 @@
     const el = box.querySelector('.n-anim');
     animasi = null;
     try { if (el) animasi = window.ANIM?.[el.dataset.anim]?.(el, window.NOTA) || null; } catch (e) { console.error(e); el.remove(); }
+    subtopik(el, d.s.filter(s => s.ani));
+  }
+
+  // Pemilih subtopik di atas tab animasi: hanya animasi dan contoh bagi subtopik itu ditunjukkan.
+  // s.ani dalam data: { tab: 0 (semua contoh) atau [nombor contoh] }. Tab pertama dibuka dahulu.
+  let pilihSub = () => {};
+  function subtopik(el, S) {
+    pilihSub = () => {}; const tabs = el?.querySelector('.tx-tabs'); if (!tabs || !animasi || S.length < 2) return;
+    const jum = s => Object.entries(s.ani).reduce((n, [t, a]) => n + (a ? a.length : animasi.bil?.(t) || 0), 0), kot = document.createElement('div'); let kini = null;
+    kot.className = 'tx-sub'; kot.setAttribute('role', 'group'); kot.setAttribute('aria-label', 'Pilih subtopik');
+    kot.innerHTML = `<b>Pilih subtopik</b>${S.map(s => `<button type="button" class="tx-subb" data-sub="${esc(s.id)}"><i>${esc(s.id)}</i><span>${fx(s.t)}<small>${Object.keys(s.ani).length} animasi · ${jum(s)} contoh</small></span></button>`).join('')}<button type="button" class="tx-subb kecil" data-sub="cam">${pic('trophy')}<span>Kuiz bab</span></button><button type="button" class="tx-subb kecil" data-sub="semua">${pic('cinema')}<span>Semua animasi</span></button>`;
+    tabs.before(kot);
+    pilihSub = v => {
+      if (!v || v === kini) return; const s = S.find(x => x.id === v); if (!s && v !== 'cam' && v !== 'semua') return; kini = v;
+      kot.querySelectorAll('.tx-subb').forEach(b => b.setAttribute('aria-pressed', b.dataset.sub === v));
+      const B = [...tabs.querySelectorAll('.tx-tab')]; tabs.hidden = v === 'cam'; B.forEach(b => { b.hidden = s ? !(b.dataset.k in s.ani) : false; });
+      animasi.buka(v === 'cam' ? 'cam' : s ? Object.keys(s.ani)[0] : B[0].dataset.k, s ? s.ani : null);
+    };
+    pilihSub(S[0].id);
   }
 
   function papar(box) {
@@ -300,6 +319,7 @@
     sec.querySelectorAll('.n-lagi').forEach(b => { b.hidden = !sec.querySelector(`.n-pn[data-p="${b.dataset.p}"]`).hidden; });
     // Satu animasi dikongsi oleh semua subtopik dalam bab: bawa ke bahagian yang dibuka
     if (k === 'anim' && !pn.querySelector('.n-anim')) { const g = pn.querySelector('.tx-animgo:not([hidden])'); if (g) g.click(); }
+    if (k === 'anim') pilihSub(sec.dataset.sub);
   }
 
   let ikat = false, animasi = null;
@@ -382,7 +402,8 @@
         cakap([{ t: (ok ? 'Betul! ' : 'Jawapan betul ialah ' + 'ABCD'[+m.dataset.a] + '. ') + m.dataset.e }]);
         return;
       }
-      if (b.classList.contains('tx-animgo')) { const a = box.querySelector('.n-anim'); if (a) { if (b.dataset.tab) animasi?.buka(b.dataset.tab); scr(a); } return; }
+      if (b.classList.contains('tx-subb')) { pilihSub(b.dataset.sub); return; }
+      if (b.classList.contains('tx-animgo')) { const a = box.querySelector('.n-anim'); if (a) { pilihSub(b.closest('.n-sec')?.dataset.sub); scr(a); } return; }
       // Cip Animasi pada bar navigasi: sama seperti butang Tonton animasi, kemudian bawa ke animasi
       if (b.classList.contains('n-cipanim')) { const g = box.querySelector('#n-animgo'); if (g) { g.click(); setTimeout(() => scr(box.querySelector('.n-anim')), 140); } return; }
       if (b.classList.contains('n-go')) { const t = document.getElementById(b.dataset.j); if (t?.classList.contains('n-card')) bukaPn(t.closest('.n-sec'), 'nota'); scr(t); return; }

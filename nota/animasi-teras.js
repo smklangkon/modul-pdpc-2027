@@ -88,9 +88,9 @@
       else {
         tahan += dt;
         if (tahan > (akhir() ? (st.semua ? Math.max(1500, A.F[st.i].h || 0) : 350) : A.F[st.i].h || 350) && (!bercakap() || tahan > 14000)) {
-          const a = K.kes[st.tab];
+          const a = boleh(st.tab), nx = a[a.indexOf(st.kes[st.tab]) + 1];
           if (!akhir()) { st.i++; st.u = 0; tahan = 0; lukis(); bicara(); }
-          else if (st.semua && a && st.kes[st.tab] + 1 < a.length) { pilih(st.kes[st.tab] + 1); st.semua = true; main(); galeri(); return; }
+          else if (st.semua && nx !== undefined) { pilih(nx); st.semua = true; main(); galeri(); return; }
           else { jeda(true); return; }
         }
       }
@@ -109,11 +109,14 @@
       kump: (l, h) => `<div class="tx-kump"><small>${l}</small><div>${h}</div></div>`,
       cip: (k, v, n, on) => `<button type="button" class="tx-cip" data-c="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`
     };
+    // Contoh yang dibenarkan bagi tab ini (ditapis ikut subtopik yang dipilih murid)
+    const boleh = t => st.tapis && st.tapis[t] ? st.tapis[t] : (K.kes[t] || []).map((x, i) => i);
+    function masuk(t) { st.tab = t; const L = boleh(t); if (L.length && st.kes[t] >= 0 && !L.includes(st.kes[t])) pilih(L[0]); else bina('mula'); }
     function galeri() {
       const g = $('.tx-galeri'), a = K.kes[st.tab]; g.hidden = !a; if (!a) return;
-      const k = st.kes[st.tab];
-      g.innerHTML = `<div class="tx-gh"><b>Pilih contoh <small>${a.length} contoh</small></b><button type="button" class="tx-semua" data-a="semua">${ik(st.semua ? 'jeda' : 'main')}<span>${st.semua ? 'Berhenti' : 'Main semua'}</span></button></div><div class="tx-kes">${a.map((x, i) => `<button type="button" data-k2="${i}" aria-pressed="${i === k}"><b>${x.l}</b><small>${x.s}</small></button>`).join('')}</div>`;
-      const s = g.querySelector('.tx-kes'), b = s.children[k]; if (b) s.scrollLeft = b.offsetLeft - s.offsetLeft - 12;
+      const k = st.kes[st.tab], L = boleh(st.tab);
+      g.innerHTML = `<div class="tx-gh"><b>Pilih contoh <small>${L.length} contoh</small></b><button type="button" class="tx-semua" data-a="semua">${ik(st.semua ? 'jeda' : 'main')}<span>${st.semua ? 'Berhenti' : 'Main semua'}</span></button></div><div class="tx-kes">${L.map(i => `<button type="button" data-k2="${i}" aria-pressed="${i === k}"><b>${a[i].l}</b><small>${a[i].s}</small></button>`).join('')}</div>`;
+      const s = g.querySelector('.tx-kes'), b = s.children[L.indexOf(k)]; if (b) s.scrollLeft = b.offsetLeft - s.offsetLeft - 12;
     }
     const nampak = () => $('.tx-kawal').scrollIntoView({ block: 'nearest', behavior: lamban.matches ? 'auto' : 'smooth' });
     function pilih(i) { st.kes[st.tab] = i; st.z[st.tab] = { ...K.kes[st.tab][i].z }; bina('mula'); }
@@ -142,12 +145,12 @@
     }
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !el.contains(b)) return; const d = b.dataset, c = st.cam;
-      if (b.classList.contains('tx-tab')) { st.tab = d.k; bina('mula'); return; }
+      if (b.classList.contains('tx-tab')) { masuk(d.k); return; }
       if (b.classList.contains('tx-mula')) { main(); setTimeout(nampak, 700); return; }
       if (d.j) { c.jawab = +d.j; const ok = c.jawab === c.q.betul; if (ok) c.betul++; bina('mula'); if (st.suara) N.cakap([{ t: sebut((ok ? 'Betul! ' : 'Belum tepat. ') + c.q.sebab), r: laju.kali }]); main(true); return; }
       if (d.k2) { pilih(+d.k2); main(); el.querySelector(`[data-k2="${d.k2}"]`)?.focus({ preventScroll: true }); nampak(); return; }
       if (d.a === 'lagi') { c.jawab = null; c.q = null; if (c.n < K.kuiz.length) c.n++; else c.sus = []; bina(); return; }
-      if (d.a === 'semua') { if (st.semua) { jeda(); return; } const n = K.kes[st.tab].length, k = st.kes[st.tab]; pilih(k < 0 || k === n - 1 ? 0 : k); st.semua = true; main(); galeri(); nampak(); return; }
+      if (d.a === 'semua') { if (st.semua) { jeda(); return; } const L = boleh(st.tab), k = L.indexOf(st.kes[st.tab]); pilih(L[k < 0 || k === L.length - 1 ? 0 : k]); st.semua = true; main(); galeri(); nampak(); return; }
       if (d.a === 'main') { st.main ? jeda() : main(); return; }
       if (d.a === 'undur') { st.u > .15 && st.i ? pergi(st.i, 0) : pergi(st.i - 1, 1); return; }
       if (d.a === 'maju') { pergi(st.u < 1 ? st.i : st.i + 1, 1); bicara(); return; }
@@ -162,13 +165,13 @@
     });
     $('.tx-tabs').addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault();
-      const n = (K.tab.findIndex(t => t[0] === st.tab) + d + K.tab.length) % K.tab.length; st.tab = K.tab[n][0]; bina('mula'); el.querySelectorAll('.tx-tab')[n].focus();
+      const T = [...el.querySelectorAll('.tx-tab:not([hidden])')], b = T[(T.findIndex(t => t.dataset.k === st.tab) + d + T.length) % T.length]; masuk(b.dataset.k); b.focus();
     });
     garis.addEventListener('input', () => { const x = garis.value / 1000 * A.F.length, i = Math.min(A.F.length - 1, Math.floor(x)); pergi(i, Math.min(1, x - i)); });
     document.addEventListener('click', e => { if (st.main && e.target.closest('.n-say,.n-main,.n-flip,.n-opt')) jeda(true); });
     if ('IntersectionObserver' in window) new IntersectionObserver(x => { if (!x[0].isIntersecting && st.main) jeda(); }).observe(el);
     bina('mula');
-    return { buka: t => { st.tab = t; bina('mula'); } };
+    return { buka: (t, tapis) => { if (tapis !== undefined) st.tapis = tapis; masuk(t); }, bil: t => (K.kes[t] || []).length };
   }
   // Rentak langkah bagi animasi melukis (A.soal) dan semua tab dalam bab yang ada animasi melukis (K.baca): masa setiap langkah ikut panjang ayatnya, supaya murid sempat membaca sebelum langkah seterusnya.
   // Langkah yang mengulang corak ayat yang sama (contohnya tanda titik satu demi satu) kekal pantas. f.h = masa berhenti selepas lukisan langkah itu siap.

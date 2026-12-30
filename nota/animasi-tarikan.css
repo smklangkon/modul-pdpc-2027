@@ -59,3 +59,16 @@
 .tk-tempat{opacity:.92}
 @media (prefers-reduced-motion:no-preference){.tk-sorot{animation:tk-sorot 1.2s ease}}
 @keyframes tk-sorot{0%{box-shadow:0 0 0 0 #ffc23d}30%{box-shadow:0 0 0 6px #ffc23d}100%{box-shadow:0 0 0 0 transparent}}
+/* Pemilih subtopik */
+.tx-tabs[hidden],.tx-tab[hidden]{display:none}
+.tx-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;padding:12px 12px 4px}
+.tx-sub>b{grid-column:1/-1;font-size:17px}
+.tx-subb{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;text-align:start;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:700;line-height:1.25}
+.tx-subb i{flex:none;font-style:normal;font-size:16px;padding:5px 9px;border-radius:8px;background:#0f6e6a;color:#fff}
+.tx-subb small{display:block;margin-top:2px;font-size:13.5px;font-weight:600;opacity:.8}
+.tx-subb .n-im{width:28px;height:28px}
+.tx-subb[aria-pressed=true]{background:#0f6e6a;border-color:#0f6e6a;color:#fff}.tx-subb[aria-pressed=true] i{background:#fff;color:#0f6e6a}
+@media(max-width:620px){.tx-sub{grid-template-columns:1fr 1fr}.tx-subb:not(.kecil){grid-column:1/-1}.tx-subb.kecil{min-height:48px;font-size:15px}}
+@media print{.tx-sub{display:none}}
+/* Teka dahulu ialah tentang contoh pertama: sembunyi jika contoh itu tiada dalam subtopik yang dipilih */
+.tx:has(.tx-kes):not(:has(.tx-kes [data-k2="0"])) .tq{display:none}

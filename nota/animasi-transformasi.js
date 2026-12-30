@@ -536,14 +536,14 @@
     });
     el.querySelector('.tx-tabs').addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault();
-      const n = (TAB.findIndex(t => t[0] === st.tab) + d + TAB.length) % TAB.length; st.tab = TAB[n][0]; bina('mula'); el.querySelectorAll('.tx-tab')[n].focus();
+      const T = [...el.querySelectorAll('.tx-tab:not([hidden])')], b = T[(T.findIndex(t => t.dataset.k === st.tab) + d + T.length) % T.length]; st.tab = b.dataset.k; bina('mula'); b.focus();
     });
     garis.addEventListener('input', () => { const x = garis.value / 1000 * A.F.length, i = Math.min(A.F.length - 1, Math.floor(x)); pergi(i, Math.min(1, x - i)); });
     // Berhenti jika butang suara nota lain ditekan atau animasi keluar daripada skrin.
     document.addEventListener('click', e => { if (st.main && e.target.closest('.n-say,.n-main,.n-flip,.n-opt')) jeda(true); });
     if ('IntersectionObserver' in window) new IntersectionObserver(x => { if (!x[0].isIntersecting && st.main) jeda(); }).observe(el);
     bina('mula');
-    return { buka: t => { st.tab = t; bina('mula'); } };
+    return { buka: t => { st.tab = t; bina('mula'); }, bil: t => (KES[t] || []).length };
   }
   window.ANIM = Object.assign(window.ANIM || {}, { transformasi: pasang, _trf: { K: KX }, _uji: { T, cermin, imej, luas, GAB, CAM, gabungan, tunggal, KES, BENTUK, objek, petua, cipta, JENIS } });
 })();

@@ -167,14 +167,14 @@
     if (b.nextElementSibling !== a) {
       if (!a._asal) {
         const t = document.createElement('button'); t.type = 'button'; t.className = 'tx-animgo tk-tempat'; t.dataset.tab = '';
-        t.innerHTML = b.innerHTML; a._asal = t; a.before(t);
+        t.innerHTML = b.innerHTML; if (a.dataset.lbl) t.querySelector('span').textContent = a.dataset.lbl; a._asal = t; a.before(t);
       }
       a._asal.hidden = b === a._asal; b.after(a);
       a.querySelectorAll('.tk-ralat').forEach(x => x.remove());
     }
     setTimeout(() => {
       try { a.scrollIntoView({ block: 'nearest' }); } catch (x) { }
-      const m = a.querySelector('.tx-mula'); if (m && !m.hidden) m.click();
+      const m = a.querySelector('.tx-mula'); if (m && !m.hidden && !(b.id === 'n-animgo' && a.querySelector('.tx-sub'))) m.click(); // butang utama: murid pilih subtopik dahulu
       if (!lamban.matches) { a.classList.remove('tk-sorot'); void a.offsetWidth; a.classList.add('tk-sorot'); }
     }, 60);
   }, true);
