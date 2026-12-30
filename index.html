@@ -50,6 +50,11 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 @media screen{.mod math{font-size:1.25em}}
 @media print{.mod .tuju{background:none;box-shadow:none}.mod .sq{break-after:avoid}@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{justify-content:center;text-align:center;line-height:1.25;padding:8px 10px}}
+.sk{border:2px solid #0f6e6a;border-radius:10px;margin:14px 0 26px;background:#f1f8f6}.sk summary{cursor:pointer;font-weight:700;color:#0b5a56;padding:10px 14px;min-height:44px;display:flex;align-items:center;list-style:none}.sk summary::-webkit-details-marker{display:none}.sk summary::before{content:"▸";margin-right:8px}.sk[open] summary::before{content:"▾"}.sk>div{padding:0 14px 12px;overflow-x:auto}.sk p{margin:7px 0}.sk b{color:#8c1d2c}.sk .hu{color:inherit;margin-right:3px}
+.pch{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px;font-size:.93em}.pch>span:first-child{border-bottom:1.5px solid;padding:0 4px}.pch>span:last-child{padding:0 4px}.pch>i{position:absolute;opacity:0;font-size:1px}
+.mtk{display:inline-table;vertical-align:middle;border:solid;border-width:0 2px;border-radius:9px;margin:2px 4px;padding:0 3px}.mtk>span{display:table-row}.mtk i{display:table-cell;font-style:normal;text-align:center;padding:1px 6px}
+.skn{background:#ffeeb8;border-radius:10px;padding:10px 14px;margin:0 0 14px!important}
+@media print{.sk:not([open]),.skn{display:none}.sk{break-inside:avoid;background:none}}
 </style>
 <style id="kakiCetak"></style>
 </head>
@@ -68,7 +73,7 @@ dialog h2{font-size:24px}dialog p{margin:12px 0}
 <div class="babs" id="babs"></div>
 </section>
 <section id="baca" hidden>
-<div class="bar"><a class="b ghost" href="#t4" id="balik">← Semua bab</a><a class="b nota" id="nota">Nota bab ini</a><button type="button" class="go" id="cetak">Cetak / Simpan PDF</button></div>
+<div class="bar"><a class="b ghost" href="#t4" id="balik">← Semua bab</a><a class="b nota" id="nota">Nota bab ini</a><button type="button" class="ghost" id="skm" hidden>Buka semua skema</button><button type="button" class="go" id="cetak">Cetak / Simpan PDF</button></div>
 <h2 id="tt"></h2>
 <div class="jj" id="jj" role="group" aria-label="Jenis soalan"></div>
 <div class="mod" id="mod"></div>
@@ -99,21 +104,29 @@ async function baca(t,b){
   kaki(KM);$("#mod").dataset.id="";const my=++req,j=JENIS[t][b],nm=`Tingkatan ${t[1]} · Bab ${b}: ${BAB[t][b-1]}`;
   $("#utama").hidden=true;$("#baca").hidden=false;scrollTo(0,0);
   $("#tt").textContent=nm;document.title=`Modul PdPc 2027 - T${t[1]} Bab ${b}`;
-  $("#balik").href="#"+t;$("#balik").textContent="← Semua bab";$("#nota").hidden=false;$("#nota").href=`nota/#${t}-${b}`;$("#cetak").disabled=true;
+  $("#balik").href="#"+t;$("#balik").textContent="← Semua bab";$("#nota").hidden=false;$("#skm").hidden=true;$("#nota").href=`nota/#${t}-${b}`;$("#cetak").disabled=true;
   $("#jj").innerHTML=[...j].map(x=>`<button type="button" class="ghost" data-j="${x}">Jenis ${x}</button>`).join("");
   $("#mod").textContent="Memuatkan soalan…";
   try{const r=await fetch(`modul/${t}-${b}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#cetak").disabled=false}
   catch{if(my===req)$("#mod").textContent="Soalan tidak dapat dimuatkan. Semak internet, kemudian muat semula laman."}
 }
+async function skema(k,my){
+  let d;try{const r=await fetch(`spm/skema/${k}.json`);if(!r.ok)throw 0;d=await r.json()}catch{return}
+  if(my!==req)return;const m=$("#mod"),H=[...m.querySelectorAll(".sq,.jenis")];
+  H.forEach((h,i)=>{const n=h.id.slice(2);if(!h.classList.contains("sq")||!d[n])return;
+    const e=document.createElement("details");e.className="sk";e.innerHTML=`<summary>Skema soalan ${n}</summary><div>${d[n]}</div>`;
+    let t=H[i+1];if(t)t.before(e);else m.append(e)});
+  m.insertAdjacentHTML("afterbegin",'<p class="skn"><b>Cuba dahulu, kemudian semak.</b> Tekan “Skema soalan” di bawah setiap soalan. Skema ini disediakan untuk ulang kaji, bukan skema rasmi Lembaga Peperiksaan.</p>');
+  $("#skm").hidden=false;$("#skm").textContent="Buka semua skema"}
 async function spm(k,q){
   const id="spm-"+k;kaki(KS);
   if($("#mod").dataset.id!==id||$("#baca").hidden){
     const my=++req,[,th,kt]=k.match(/^(.*)-k([12])$/),nm=`${nSPM(th)} · Kertas ${kt}`;
     $("#utama").hidden=true;$("#baca").hidden=false;scrollTo(0,0);
     $("#tt").textContent=nm;document.title=`Modul PdPc 2027 - ${nm}`;
-    $("#balik").href="#spm";$("#balik").textContent="← Semua set SPM";$("#nota").hidden=true;$("#cetak").disabled=true;
+    $("#balik").href="#spm";$("#balik").textContent="← Semua set SPM";$("#nota").hidden=true;$("#skm").hidden=true;$("#cetak").disabled=true;
     $("#jj").innerHTML="";$("#mod").textContent="Memuatkan soalan…";$("#mod").dataset.id="";
-    try{const r=await fetch(`spm/${k}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#mod").dataset.id=id;$("#cetak").disabled=false;
+    try{const r=await fetch(`spm/${k}.html`);if(!r.ok)throw 0;const h=await r.text();if(my!==req)return;$("#mod").innerHTML=h;$("#mod").dataset.id=id;$("#cetak").disabled=false;await skema(k,my);if(my!==req)return;
       $("#jj").innerHTML=[...document.querySelectorAll("#mod .jenis")].map(x=>`<button type="button" class="ghost" data-j="${x.id.slice(2)}">${x.textContent}</button>`).join("")}
     catch{if(my===req)$("#mod").textContent="Soalan tidak dapat dimuatkan. Semak internet, kemudian muat semula laman.";return}
   }
@@ -129,6 +142,7 @@ function laluan(){const x=location.hash.match(/^#spm(?:-(\d{4}(?:-sept|-ogos)?)-
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.t)location.hash=b.dataset.t;
   else if(b.dataset.j)$("#mod #j-"+b.dataset.j)?.scrollIntoView({block:"start"});
+  else if(b.id==="skm"){const L=[...document.querySelectorAll("#mod .sk")],o=!L.every(x=>x.open);L.forEach(x=>x.open=o);b.textContent=o?"Tutup semua skema":"Buka semua skema"}
   else if(b.id==="cetak")print()});
 addEventListener("hashchange",laluan);laluan();
 
