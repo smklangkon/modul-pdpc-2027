@@ -47,6 +47,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 .app button{background:var(--sun);color:#2a1a00}.app .lt{background:transparent;color:#fff6ea;box-shadow:inset 0 0 0 2px #fff6ea}.app small{flex:1 1 100%;font-size:14px}.app small:empty{display:none}
 dialog{border:0;border-radius:16px;padding:22px;width:min(480px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
 dialog h2{font-size:24px}dialog p{margin:12px 0}
+@media screen{.mod math{font-size:1.25em}}
 @media print{.mod .tuju{background:none;box-shadow:none}.mod .sq{break-after:avoid}@page{size:A4;margin:15mm 14mm}header,.bar,.jj,footer{display:none!important}body{font:11pt/1.45 "Times New Roman",serif;background:#fff;color:#000}.wrap{max-width:none;padding:0}.mod{padding:0;overflow:visible;margin:0}#tt{font-size:14pt;margin-bottom:8px}.mod tr,.mod img{break-inside:avoid}.mod .jenis{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{justify-content:center;text-align:center;line-height:1.25;padding:8px 10px}}
 </style>
@@ -83,7 +84,7 @@ t2:["Pola dan Jujukan","Pemfaktoran dan Pecahan Algebra","Rumus Algebra","Poligo
 t3:["Indeks","Bentuk Piawai","Matematik Pengguna: Simpanan dan Pelaburan, Kredit dan Hutang","Lukisan Berskala","Nisbah Trigonometri","Sudut dan Tangen bagi Bulatan","Pelan dan Dongakan","Lokus dalam Dua Dimensi","Garis Lurus"]};
 const JENIS={"t4": {"1": "ABC", "2": "ABC", "3": "ABCDEFGH", "4": "ABCDEF", "5": "ABCDE", "6": "ABCD", "7": "ABCD", "8": "ABC", "9": "ABCD", "10": "AB"}, "t5": {"1": "ABC", "2": "ABCDE", "3": "ABCDE", "4": "ABCDE", "5": "ABCDE", "6": "ABCD", "7": "ABCD"}, "t1": {"1": "AB", "2": "AB", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB", "10": "AB", "11": "AB", "12": "AB", "13": "AB"}, "t2": {"1": "AB", "2": "ABC", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB", "10": "AB", "11": "AB", "12": "AB", "13": "AB"}, "t3": {"1": "AB", "2": "AB", "3": "AB", "4": "AB", "5": "AB", "6": "AB", "7": "AB", "8": "AB", "9": "AB"}};
 const SPM=["2021","2021-sept","2022","2022-sept","2023","2023-sept","2024","2024-ogos","2025"];
-const nSPM=k=>"SPM "+k.replace("-sept"," September").replace("-ogos"," Ogos");
+const nSPM=k=>"SPM "+k.replace("-sept"," September").replace("-ogos"," Ogos")+(k==="2021-sept"?" (format lama KBSM)":"");
 const $=s=>document.querySelector(s);let req=0;
 // Baris hak cipta di jidar bawah setiap helaian bercetak; tidak mengubah bilangan halaman
 const kaki=x=>{$("#kakiCetak").textContent=`@page{@bottom-center{content:"${x}";font:8pt Arial,sans-serif;color:#555}}`};

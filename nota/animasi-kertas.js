@@ -40,7 +40,7 @@
     const K = asal.K, lama = { bina: K.bina, panel: K.panel, sebut: K.sebut }; K.baca = true; K.tab.unshift(...tab); if (rujukan) K.rujukan = rujukan;
     for (const t in BN) K.kes[t] = D[t].map((q, n) => ({ l: q.l, s: q.r, z: { n } }));
     K.bina = (t, z) => BN[t] ? BN[t](z) : lama.bina(t, z);
-    K.panel = (t, z, A, B) => { if (!BN[t]) return lama.panel(t, z, A, B); const q = D[t][z.n]; return `<div class="tx-huraian"><small>${q.r}</small><b>${q.l}</b></div><div class="tx-ingat"><b>${langkah[t].length} langkah ${nama[t]}</b><br>${langkah[t].map((c, i) => `${i + 1}. ${c}`).join('<br>')}</div><div class="tx-ingat"><b>Ingat:</b> ${ingat[t]}</div>${q.nota ? `<div class="tx-ingat">${nota[q.nota]}</div>` : ''}`; };
+    K.panel = (t, z, A, B) => { if (!BN[t]) return lama.panel(t, z, A, B); const q = D[t][z.n]; return `<div class="tx-huraian"><small>${q.r}</small><b>${q.l}</b></div><div class="tx-ingat"><b>${langkah[t].length} langkah ${nama[t]}</b><br>${langkah[t].map((c, i) => `${i + 1}. ${c}`).join('<br>')}</div><div class="tx-ingat"><b>Ingat:</b> ${ingat[t]}</div>${q.nota ? `<div class="tx-ingat">${nota[q.nota] || B.kaya(q.nota)}</div>` : ''}`; };
     K.sebut = s => { const a = lama.sebut ? lama.sebut(s) : s; return sebut ? sebut(a) : a; };
     const Q = G.TARIKAN_DATA && G.TARIKAN_DATA[kunciTarikan]; if (Q) Object.assign(Q, tarikan);
   }
