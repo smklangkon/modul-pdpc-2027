@@ -42,7 +42,7 @@
   };
   // Kaedah letak nombor: nombor ruang ikut topeng rantau, sama dengan tab Lorek
   const NR = { 2: [1, 3, 2, 0], 3: [1, 3, 2, 5, 7, 6, 4, 0] }, ruang = (n, f) => NR[n].map((m, i) => f(m & 1, m >> 1 & 1, m >> 2 & 1) ? i + 1 : 0).filter(Boolean), sen = L => `{${L.join(', ')}}`;
-  const nomborR = (n, M) => NR[n].map((m, i) => { const [x, y] = m ? PS[n][m] : [434, 298]; return `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#1c1a19" stroke-width="${M.includes(m) ? 2.4 : 1}"/><text x="${x}" y="${y + 7}" text-anchor="middle" style="font-size:20px;font-weight:800" fill="${M.includes(m) ? '#c2185b' : '#1c1a19'}">${i + 1}</text>`; }).join('');
+  const nomborR = (n, M) => NR[n].map((m, i) => { const [x, y] = m ? PS[n][m] : [434, 298]; return `<text x="${x}" y="${y + 9}" text-anchor="middle" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" style="font-size:26px;font-weight:800" fill="${M.includes(m) ? '#c2185b' : '#1c1a19'}">${i + 1}</text>`; }).join('');
   const caraNombor = q => ['P', 'Q', 'R'].slice(0, q.n).map((h, i) => `${h} = ${sen(ruang(q.n, (...a) => a[i]))}`).join(', ') + '. ' + OP[q.o].L.filter((l, i, A) => i === A.length - 1 || /[∩∪]/.test(l[0])).map(l => `**${l[0]} = ${sen(ruang(q.n, l[1]))}**`).join(', kemudian ') + '.';
   // ---------- Masalah bilangan ----------
   function bilangan(z) {

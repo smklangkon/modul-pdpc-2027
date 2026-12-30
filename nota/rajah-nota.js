@@ -111,7 +111,7 @@
         L.forEach(m => { let e = `<mask id="${id}m${m}"><rect x="0" y="0" width="300" height="220" fill="#fff" stroke="none"/>${C.map((c, i) => m >> i & 1 ? '' : bl(c, '#000')).join('')}</mask><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${M}" fill-opacity=".34" stroke="none" mask="url(#${id}m${m})"/>`; C.forEach((c, i) => { if (m >> i & 1) e = `<g clip-path="url(#${id}c${i})">${e}</g>`; }); s += e; });
         const W3 = [H, B, O]; if (kot) s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
         s += C.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" stroke="${W3[i]}" stroke-width="2"/>` + tk(nama[i][1], nama[i][2], nama[i][0], { z: 17, b: 800, c: W3[i] })).join('');
-        return s + N.map(([m, a, b, n]) => `<circle cx="${a}" cy="${b}" r="9.5" fill="#fffdf8" stroke="${L.includes(m) ? M : K}" stroke-width="${L.includes(m) ? 2 : 1}"/>` + tk(a, b + 5, n, { z: 14, b: 800, c: L.includes(m) ? M : G })).join('');
+        return s + N.map(([m, a, b, n]) => tk(a, b + 6, n, { z: 17, b: 800, c: L.includes(m) ? M : G })).join('');
       };
       const dua = L => petaV([[56, 60, 36], [98, 60, 36]], L, [[1, 40, 60, 1], [3, 77, 60, 2], [2, 114, 60, 3], [0, 140, 104, 4]], [['P', 20, 28], ['Q', 134, 28]], [4, 6, 148, 112]);
       const kerja = (R, x = 164, y = 26, j = 26) => R.map(([t, c, z], i) => kr(x, y + i * j, t, { z: z || 15, b: 800, c })).join('');
